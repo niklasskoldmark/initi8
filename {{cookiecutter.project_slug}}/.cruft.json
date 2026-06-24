@@ -1,0 +1,17 @@
+{
+  "template": "https://github.com/{{cookiecutter.github_username}}/initi8",
+  "commit": "",
+  "checkout": null,
+  "context": {
+    "cookiecutter": {
+      "project_slug": "{{cookiecutter.project_slug}}",
+      "project_description": "{{cookiecutter.project_description}}",
+      "author_name": "{{cookiecutter.author_name}}",
+      "github_username": "{{cookiecutter.github_username}}",
+      "python_requires": "{{cookiecutter.python_requires}}",
+      "initial_version": "{{cookiecutter.initial_version}}",
+      "license": "{{cookiecutter.license}}"
+    }
+  },
+  "directory": null
+}

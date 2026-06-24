@@ -1,0 +1,163 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "{{cookiecutter.project_slug}}"
+version = "{{cookiecutter.initial_version}}"
+description = "{{cookiecutter.project_description}}"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = "{{cookiecutter.python_requires}}"
+authors = [
+  { name = "{{cookiecutter.author_name}}" },
+]
+keywords = []
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/{{cookiecutter.github_username}}/{{cookiecutter.project_slug}}"
+Repository = "https://github.com/{{cookiecutter.github_username}}/{{cookiecutter.project_slug}}"
+Issues = "https://github.com/{{cookiecutter.github_username}}/{{cookiecutter.project_slug}}/issues"
+Changelog = "https://github.com/{{cookiecutter.github_username}}/{{cookiecutter.project_slug}}/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/{{cookiecutter.project_slug}}"]
+
+# ==============================================================================
+# VERSIONING — bump-my-version
+# ==============================================================================
+[tool.bumpversion]
+current_version = "{{cookiecutter.initial_version}}"
+parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
+serialize = ["{major}.{minor}.{patch}"]
+search = "{current_version}"
+replace = "{new_version}"
+commit = true
+tag = true
+tag_name = "v{new_version}"
+tag_message = "Release v{new_version}"
+commit_args = ""
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "src/{{cookiecutter.project_slug}}/__init__.py"
+search = '__version__ = "{current_version}"'
+replace = '__version__ = "{new_version}"'
+
+# ==============================================================================
+# CHANGELOG — git-cliff
+# ==============================================================================
+[tool.git-cliff.changelog]
+header = """
+# Changelog\n
+All notable changes to this project will be documented in this file.\n
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n
+"""
+body = """
+{% if version %}\
+## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+## [Unreleased]
+{% endif %}\
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim | upper_first }}
+{% for commit in commits %}
+- {{ commit.message | upper_first }}\
+{% endfor %}
+{% endfor %}\n
+"""
+footer = ""
+trim = true
+
+[tool.git-cliff.git]
+conventional_commits = true
+filter_unconventional = true
+split_commits = false
+commit_parsers = [
+  { message = "^feat", group = "Added" },
+  { message = "^fix", group = "Fixed" },
+  { message = "^perf", group = "Performance" },
+  { message = "^refactor", group = "Changed" },
+  { message = "^docs", group = "Documentation" },
+  { message = "^chore", skip = true },
+  { message = "^ci", skip = true },
+]
+protect_breaking_commits = false
+filter_commits = false
+tag_pattern = "v[0-9]*"
+skip_tags = ""
+ignore_tags = ""
+topo_order = false
+sort_commits = "oldest"
+
+# ==============================================================================
+# TESTING — pytest
+# ==============================================================================
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# ==============================================================================
+# LINTING & FORMATTING — ruff
+# ==============================================================================
+[tool.ruff]
+line-length = 100
+indent-width = 2
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "ANN401",  # Any is sometimes legitimate
+  "CPY001",  # no copyright notice needed for MIT
+  "D100",    # missing docstring in public module — document in __init__.py
+  "D203",    # conflicts with D211
+  "D213",    # conflicts with D212
+  "COM812",  # formatter handles trailing commas
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+  "INP001",  # tests don't need __init__.py
+  "ANN001",  # no type annotations needed in tests
+  "ANN201",  # no return type annotations needed in tests
+  "D103",    # no docstrings needed in test functions
+  "D100",    # no module docstring needed in test files
+  "PT012",   # pytest.raises can have multiple statements
+  "PGH003",  # allow bare type: ignore in tests
+  "PLC0415", # allow imports inside test functions
+  "PLR2004", # magic values fine in tests
+  "S101",    # assert is correct in tests
+]
+
+# ==============================================================================
+# DEV DEPENDENCIES
+# ==============================================================================
+[dependency-groups]
+dev = [
+  "bump-my-version>=0.32",
+  "git-cliff>=2.8",
+  "pip-audit>=2.10",
+  "pre-commit>=4.6",
+  "pytest>=9.1",
+  "ruff>=0.15",
+]
+docs = [
+  "mkdocs-material>=9.5",
+  "mkdocstrings[python]>=0.25",
+]

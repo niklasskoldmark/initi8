@@ -1,0 +1,10 @@
+{
+  "project_slug": "mypackage",
+  "project_description": "A short description of the project",
+  "author_name": "Niklas Sköldmark",
+  "github_username": "niklasskoldmark",
+  "python_requires": ">=3.10",
+  "initial_version": "0.1.0",
+  "license": "MIT",
+  "use_mkdocs": "false"
+}
