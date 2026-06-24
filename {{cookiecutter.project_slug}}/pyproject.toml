@@ -123,27 +123,49 @@ indent-width = 2
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
-  "ANN401",  # Any is sometimes legitimate
+  # style conflicts — must pick one of each pair
+  "D203",    # conflicts with D211 (no-blank-line-before-class)
+  "D213",    # conflicts with D212 (multi-line-summary-first-line)
+  "COM812",  # conflicts with ruff formatter
+  "ISC001",  # conflicts with ruff formatter
+  # intentional
+  "ANN401",  # Any is legitimate for generic handling
   "CPY001",  # no copyright notice needed for MIT
-  "D100",    # missing docstring in public module — document in __init__.py
-  "D203",    # conflicts with D211
-  "D213",    # conflicts with D212
-  "COM812",  # formatter handles trailing commas
+  "FBT001",  # bool params are fine for flags
+  "FBT002",  # bool defaults are fine for flags
+  # todos tracked in code
+  "FIX002",
+  "TD002",
+  "TD003",
+  "TD005",
 ]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = [
-  "INP001",  # tests don't need __init__.py
-  "ANN001",  # no type annotations needed in tests
-  "ANN201",  # no return type annotations needed in tests
-  "D103",    # no docstrings needed in test functions
-  "D100",    # no module docstring needed in test files
-  "PT012",   # pytest.raises can have multiple statements
-  "PGH003",  # allow bare type: ignore in tests
-  "PLC0415", # allow imports inside test functions
-  "PLR2004", # magic values fine in tests
-  "S101",    # assert is correct in tests
+  "INP001",   # tests don't need __init__.py
+  "ANN001",   # no type annotations in tests
+  "ANN201",   # no return type annotations in tests
+  "D100",     # no module docstring in test files
+  "D101",     # no class docstring in test classes
+  "D102",     # no method docstring in test methods
+  "D103",     # no function docstring in test functions
+  "PT012",    # pytest.raises can have multiple statements
+  "PGH003",   # allow bare type: ignore in tests
+  "PLC0415",  # allow imports inside test functions
+  "PLR2004",  # magic values fine in tests
+  "S101",     # assert is correct in tests
+  "S105",     # hardcoded passwords fine in tests
+  "S106",     # hardcoded passwords fine in tests
+  "SLF001",   # private member access fine in tests
 ]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["{{cookiecutter.project_slug}}"]
+
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "double"
 
 # ==============================================================================
 # DEV DEPENDENCIES
