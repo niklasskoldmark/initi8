@@ -112,6 +112,8 @@ sort_commits = "oldest"
 # ==============================================================================
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts    = "-v --cov={{ cookiecutter.project_slug }} --cov-report=term-missing"
+pythonpath = ["src"]
 
 # ==============================================================================
 # LINTING & FORMATTING — ruff
@@ -178,6 +180,7 @@ dev = [
   "pre-commit>=4.6",
   "pytest>=9.1",
   "ruff>=0.15",
+  "cruft>=2.16",
 ]
 docs = [
   "mkdocs-material>=9.5",
