@@ -1,0 +1,2 @@
+# Placeholder — prevents Ruff from parsing the template pyproject.toml
+exclude = ["*"]

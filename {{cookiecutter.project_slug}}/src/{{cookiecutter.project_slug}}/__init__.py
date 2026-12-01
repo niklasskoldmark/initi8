@@ -2,6 +2,6 @@
 
 __version__ = "{{cookiecutter.initial_version}}"
 
-from {{cookiecutter.project_slug}}.core import {{cookiecutter.project_slug}}
+from {{cookiecutter.project_slug}}.core import {{cookiecutter.class_name}}
 
-__all__ = ["{{cookiecutter.project_slug}}"]
+__all__ = ["{{cookiecutter.class_name}}", "__version__"]

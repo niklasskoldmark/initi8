@@ -71,7 +71,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n
 """
 body = """
-{% if version %}\
+{% raw %}{% if version %}\
 ## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
 {% else %}\
 ## [Unreleased]
@@ -81,7 +81,7 @@ body = """
 {% for commit in commits %}
 - {{ commit.message | upper_first }}\
 {% endfor %}
-{% endfor %}\n
+{% endfor %}\n{% endraw %}
 """
 footer = ""
 trim = true
@@ -111,7 +111,7 @@ sort_commits = "oldest"
 # TESTING — pytest
 # ==============================================================================
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths  = ["tests"]
 addopts    = "-v --cov={{ cookiecutter.project_slug }} --cov-report=term-missing"
 pythonpath = ["src"]
 
@@ -179,6 +179,7 @@ dev = [
   "pip-audit>=2.10",
   "pre-commit>=4.6",
   "pytest>=9.1",
+  "pytest-cov>=6.0",
   "ruff>=0.15",
   "cruft>=2.16",
 ]

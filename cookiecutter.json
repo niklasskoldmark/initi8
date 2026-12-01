@@ -1,5 +1,6 @@
 {
   "project_slug": "mypackage",
+  "class_name": "{{ cookiecutter.project_slug.replace('-', '_').split('_') | map('capitalize') | join('') }}",
   "project_description": "A short description of the project",
   "author_name": "Niklas Sköldmark",
   "github_username": "niklasskoldmark",
@@ -7,7 +8,5 @@
   "initial_version": "0.1.0",
   "license": "MIT",
   "use_mkdocs": "false",
-  "_copy_without_render": [
-    "pyproject.toml"
-  ]
+  "_copy_without_render": []
 }

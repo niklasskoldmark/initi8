@@ -4,15 +4,15 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 
 ## Stack
 
-- **uv** — dependency management and virtual environments
-- **hatchling** — build backend
-- **ruff** — linting and formatting (2-space indent, line length 100)
-- **pytest** — testing
-- **bump-my-version** — semver version bumping (syncs pyproject.toml + `__init__.py`)
-- **git-cliff** — changelog generation from conventional commits
-- **pre-commit** — ruff check, ruff format, pytest on commit
-- **pip-audit** — dependency vulnerability scanning
-- **GitHub Actions** — CI (test matrix 3.10–3.13) + publish (OIDC trusted publishing)
+- **uv**                — dependency management and virtual environments
+- **hatchling**         — build backend
+- **ruff**              — linting and formatting (2-space indent, line length 100)
+- **pytest**            — testing
+- **bump-my-version**   — semver version bumping (syncs pyproject.toml + `__init__.py`)
+- **git-cliff**         — changelog generation from conventional commits
+- **pre-commit**        — ruff check, ruff format, pytest on commit
+- **pip-audit**         — dependency vulnerability scanning
+- **GitHub Actions**    — CI (test matrix 3.10–3.13) + publish (OIDC trusted publishing)
 
 ## Usage
 
@@ -28,15 +28,15 @@ cruft create gh:niklasskoldmark/initi8
 
 ### Variables
 
-| Variable | Default | Description |
-|---|---|---|
-| `project_slug` | `mypackage` | Package name (PyPI slug, repo name) |
-| `project_description` | `A short description` | One-line description |
-| `author_name` | `Niklas Sköldmark` | Author name for pyproject.toml and LICENSE |
-| `github_username` | `niklasskoldmark` | GitHub username for URLs |
-| `python_requires` | `>=3.10` | Minimum Python version |
-| `initial_version` | `0.1.0` | Starting version |
-| `license` | `MIT` | License |
+| Variable              | Default               | Description                                |
+|-----------------------|-----------------------|--------------------------------------------|
+| `project_slug`        | `mypackage`           | Package name (PyPI slug, repo name)        |
+| `project_description` | `A short description` | One-line description                       |
+| `author_name`         | `Niklas Sköldmark`    | Author name for pyproject.toml and LICENSE |
+| `github_username`     | `niklasskoldmark`     | GitHub username for URLs                   |
+| `python_requires`     | `>=3.10`              | Minimum Python version                     |
+| `initial_version`     | `0.1.0`               | Starting version                           |
+| `license`             | `MIT`                 | License                                    |
 
 ### First-time setup after generation
 
@@ -74,9 +74,9 @@ cruft update   # apply template updates as a diff
 ## PyPI trusted publishing setup
 
 In your PyPI project settings, add a trusted publisher:
-- Owner: `<github_username>`
-- Repository: `<project_slug>`
-- Workflow: `publish.yml`
-- Environment: `pypi`
+- Owner:        `<github_username>`
+- Repository:   `<project_slug>`
+- Workflow:     `publish.yml`
+- Environment:  `pypi`
 
 No API tokens needed.
