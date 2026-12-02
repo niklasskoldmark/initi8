@@ -6,6 +6,12 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.23.0] - 2026-12-02
+
+### Added
+
+- Documentation-only changes skip the slow CI jobs
+
 ## [0.22.2] - 2026-12-02
 
 ### Fixed
