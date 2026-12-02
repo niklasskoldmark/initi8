@@ -19,6 +19,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Create a new project](#create-a-new-project)
   - [Variables](#variables)
   - [First-time setup after generation](#first-time-setup-after-generation)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
@@ -42,6 +43,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -77,6 +79,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - **Stack**
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -136,6 +139,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
   - [How template updates reach a project](#how-template-updates-reach-a-project)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -175,6 +179,7 @@ The diagrams use three kinds of boxes:
   - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
   - [How template updates reach a project](#how-template-updates-reach-a-project)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -279,6 +284,7 @@ Read it from the top:
   - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
   - [How template updates reach a project](#how-template-updates-reach-a-project)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -341,6 +347,7 @@ flowchart LR
   - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
   - [How template updates reach a project](#how-template-updates-reach-a-project)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -405,6 +412,7 @@ flowchart TB
   - **What happens on a commit and a push**
   - [How template updates reach a project](#how-template-updates-reach-a-project)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -477,6 +485,7 @@ sequenceDiagram
   - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
   - **How template updates reach a project**
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -533,6 +542,7 @@ The section [Staying in sync with the template](#staying-in-sync-with-the-templa
   - [Create a new project](#create-a-new-project)
   - [Variables](#variables)
   - [First-time setup after generation](#first-time-setup-after-generation)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -562,6 +572,7 @@ The section [Staying in sync with the template](#staying-in-sync-with-the-templa
   - **Create a new project**
   - [Variables](#variables)
   - [First-time setup after generation](#first-time-setup-after-generation)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -599,6 +610,7 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
   - [Create a new project](#create-a-new-project)
   - **Variables**
   - [First-time setup after generation](#first-time-setup-after-generation)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -643,6 +655,7 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
   - [Create a new project](#create-a-new-project)
   - [Variables](#variables)
   - **First-time setup after generation**
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -693,6 +706,68 @@ The `grep` matters. In a project made before the message check, every hook would
 
 Find the folder with `git config --show-origin --get-all core.hooksPath`.
 
+## Project layout
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- **Project layout**
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+A generated project looks like this. Optional parts depend on the [variables](#variables).
+
+```text
+mypackage/
+├── pyproject.toml          metadata, dependencies and tool settings
+├── uv.lock                 exact versions, written by uv
+├── README.md
+├── LICENSE
+├── CHANGELOG.md            written by git-cliff
+├── src/
+│   └── mypackage/
+│       ├── __init__.py     the public API and __version__
+│       ├── core.py         the main code
+│       ├── helpers.py      scratch space while the structure takes shape
+│       └── py.typed
+├── tests/
+│   ├── test_core.py        one test file per module
+│   ├── test_init.py
+│   └── integration/        optional
+├── docs/                   optional, with mkdocs
+├── private/                your own files, kept out of git
+└── .github/, .vscode/ and the other tool settings
+```
+
+It follows the layout [Real Python recommends](https://realpython.com/ref/best-practices/project-layout/):
+
+- **The `src/` layout.** The package lives in `src/`, not at the root. Tests then import the installed package, not files that happen to be next to them. A missing file in the package shows up in the tests, not after publishing.
+- **Tests mirror the package.** `core.py` is tested in `tests/test_core.py`. A new module `parsing.py` gets `tests/test_parsing.py`.
+- **A clean root.** Only files that describe or configure the project.
+- **No catch-all module.** `helpers.py` is for the start of a project, before you know where things belong. Move each helper to a module named after what it does, like `parsing.py` or `storage.py`, as the structure grows. Keep `helpers.py` empty in a published version, or delete it.
+
+The older [Hitchhiker's Guide to Python](https://docs.python-guide.org/writing/structure/) shows a flat layout with `setup.py`, `requirements.txt`, a `Makefile` and a `tests/context.py` path workaround.
+That was standard before `pyproject.toml`. Here, `pyproject.toml` and `uv.lock` replace the first two, pre-commit runs the checks, and the `src/` layout with uv makes the path workaround unnecessary.
+Its advice on code still holds: avoid circular imports, hidden coupling and global state. ruff checks some of that. The rest is in [TODO](#todo).
+
 ## Checks in a generated project
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -703,6 +778,7 @@ Find the folder with `git config --show-origin --get-all core.hooksPath`.
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - **Checks in a generated project**
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
@@ -757,6 +833,7 @@ Run all of them by hand with `uv run pre-commit run --all-files`.
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - **Docstrings**
   - [Doctests](#doctests)
@@ -798,6 +875,7 @@ A function that raises needs `Raises:`.
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - [Docstrings](#docstrings)
   - **Doctests**
@@ -838,6 +916,7 @@ If a module needs an optional dependency that isn't installed, add its path to `
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
@@ -880,6 +959,7 @@ Doctests count too, so a high number doesn't prove the important code is tested.
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
@@ -922,6 +1002,7 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
@@ -968,6 +1049,7 @@ The template follows its advice:
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
@@ -1014,6 +1096,7 @@ The checksum is in `gitleaks_<version>_checksums.txt` on the gitleaks release pa
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
@@ -1066,6 +1149,7 @@ To fix a bad message:
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
@@ -1106,6 +1190,7 @@ When a new Python version comes out, add it to the matrix in `ci.yml` and to the
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
@@ -1147,6 +1232,7 @@ hatchling puts it in the wheel by itself.
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
@@ -1187,6 +1273,7 @@ Markdown keeps trailing spaces, since two spaces at the end of a line are a line
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - **Private folder**
 - [Integration tests](#integration-tests)
@@ -1228,6 +1315,7 @@ It only exists on your machine, so put conclusions that matter to others in the 
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - **Integration tests**
@@ -1274,6 +1362,7 @@ RUN_INTEGRATION_TESTS=1 uv run pytest tests/integration --no-cov
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1310,6 +1399,7 @@ Use it for projects with Swedish APIs, field names or documentation.
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1359,6 +1449,7 @@ This table is a summary, not legal advice. For work code, check your organizatio
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1421,6 +1512,7 @@ Good to know about the boxes:
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1460,6 +1552,7 @@ It needs a GitHub Copilot subscription and the Copilot Chat extension, which VS 
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1503,6 +1596,7 @@ gh release create v0.1.1 --generate-notes
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1538,6 +1632,7 @@ No API tokens needed.
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1570,6 +1665,7 @@ cruft compares that commit with the newest one in initi8, and turns the differen
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1613,6 +1709,7 @@ Good to know:
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1668,6 +1765,7 @@ Good to know:
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1678,6 +1776,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -1704,7 +1803,7 @@ Good to know:
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
 
-### 2026-12-02 — commit message check, Python 3.14 and 3.15
+### 2026-12-02 — project layout
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -1714,6 +1813,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1724,6 +1824,58 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - **2026-12-02 — project layout**
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- New section [Project layout](#project-layout): the file tree, and how it follows Real Python's recommendations.
+- Tests mirror the package: `tests/test_core.py` for `core.py`, and `tests/test_init.py` for what `__init__.py` exposes. They replace `tests/test_<project>.py`.
+- `helpers.py` stays, as scratch space for the start of a project. Its docstring now says to move helpers out as the structure grows, and to keep it empty in a published version.
+- TODO: deptry for dependency checks, import-linter against circular imports.
+- In an existing project, `cruft update` deletes `tests/test_<project>.py` if you haven't changed it. If you have, move your tests to `test_core.py` and `test_init.py` by hand.
+
+### 2026-12-02 — commit message check, Python 3.14 and 3.15
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - **2026-12-02 — commit message check, Python 3.14 and 3.15**
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -1765,6 +1917,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1775,6 +1928,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - **2026-12-02 — CI for initi8 itself**
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -1814,6 +1968,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1824,6 +1979,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - **2026-12-02 — mirror checklist**
@@ -1859,6 +2015,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1869,6 +2026,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -1905,6 +2063,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1915,6 +2074,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -1950,6 +2110,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -1960,6 +2121,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -1996,6 +2158,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2006,6 +2169,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -2042,6 +2206,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2052,6 +2217,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -2087,6 +2253,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2097,6 +2264,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -2133,6 +2301,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2143,6 +2312,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -2183,6 +2353,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2193,6 +2364,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -2229,6 +2401,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2239,6 +2412,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -2279,6 +2453,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2289,6 +2464,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -2325,6 +2501,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2335,6 +2512,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -2377,6 +2555,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2387,6 +2566,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -2422,6 +2602,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2432,6 +2613,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -2475,6 +2657,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2485,6 +2668,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
@@ -2524,6 +2708,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2572,6 +2757,8 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 | 4 | VM appliances: Packer builds, Vagrant boxes in a box registry | For full virtual machines, not packages. Dev containers cover development environments. |
 | 4 | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
 | 4 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
+| 3 | deptry in pre-commit and CI | Finds dependencies that are used but not declared in `pyproject.toml`, declared but never used, or only installed through another package. Nothing checks that today. pip-audit only looks for vulnerabilities. |
+| 3 | import-linter, with a contract against circular imports. Layer contracts for bigger projects: interface, domain, persistence | Both layout guides warn about modules that import each other. ruff can't see the import graph. Fits with project sizes: a medium or complex project gets layer contracts. |
 | 4 | Optional test tools: hypothesis for property-based tests, pytest-xdist for parallel tests | Only for projects with complex data or slow tests. Add them in the project that needs them first. |
 
 ### Notes on the bigger ideas
@@ -2584,6 +2771,7 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2781,6 +2969,7 @@ An OpenTofu module template would follow the registry's rules from the start: a 
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
@@ -2823,6 +3012,7 @@ When you change the template:
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
 - [Usage](#usage)
+- [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
