@@ -47,6 +47,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2141,6 +2142,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2180,6 +2182,64 @@ A generated project gets these changes with the Template update workflow, when t
 This section explains what a change means for your project, and what to do about it.
 [CHANGELOG.md](CHANGELOG.md) lists every change, sorted by release. git-cliff writes it from the commit messages.
 
+### 2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5**
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
+  - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
+  - [2026-12-02 — releases](#2026-12-02--releases)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
+  - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
+  - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- Effort uses 1 to 5, like priority. 1 is about an hour, 5 a month or more.
+- New TODO rows: `gh` commands for releases and pull requests, a project description for people and coding assistants, ignore rules and an agent workflow for the assistants, and mirroring of external documents.
+
 ### 2026-12-02 — template updates that can push
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2201,6 +2261,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - **2026-12-02 — template updates that can push**
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2263,6 +2324,7 @@ Existing projects: nothing to do for the issue level. For pull requests, set up 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - **2026-12-02 — fixes for the optional TOC**
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2320,6 +2382,7 @@ Existing projects: nothing to do for the issue level. For pull requests, set up 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - **2026-12-02 — dependency check, system files, security policy, optional TOC**
@@ -2387,6 +2450,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2445,6 +2509,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2502,6 +2567,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2561,6 +2627,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2619,6 +2686,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2682,6 +2750,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2742,6 +2811,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2802,6 +2872,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2864,6 +2935,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2924,6 +2996,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -2980,6 +3053,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3037,6 +3111,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3093,6 +3168,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3150,6 +3226,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3207,6 +3284,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3263,6 +3341,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3320,6 +3399,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3381,6 +3461,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3438,6 +3519,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3499,6 +3581,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3556,6 +3639,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3619,6 +3703,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3675,6 +3760,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3739,6 +3825,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
@@ -3807,44 +3894,50 @@ Existing projects:
 <!-- TOC end -->
 
 Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
-Effort: S about an hour, M about half a day, L a few days, XL weeks.
+Effort: 1 about an hour, 2 about half a day, 3 a few days, 4 a week or two, 5 a month or more.
+For both, 1 is the one to pick first: most important, or quickest.
 
 | Priority | Effort | Idea | Why |
 |----------|--------|------|-----|
-| 2 | M | Setup checklist: `SETUP.md` built from the chosen options, a workflow that turns its steps into issues on the first push, and a `gh` setup script that does the steps with an API, closes their issues, and checks the rest | Every new project needs a few one-time settings, and missing one breaks things quietly. `SETUP.md` works on any host. Where a handler exists, its steps become issues that can be closed as done or as not planned. |
-| 2 | M | Create the GitHub App from a manifest: a small script that opens the form with the permissions filled in, and stores the App's client ID and key as repo variables and secrets with `gh` | Today the App is created by hand, see [Automatically, every week](#automatically-every-week). With a manifest it's a few clicks, for you and for anyone else who uses initi8. |
-| 2 | M | Push a template release to every project at once: after an initi8 release, a workflow lists the repos the App is installed on, and starts their Template update workflow | Projects get a release the same day, not on the next Monday. Needs the App. |
-| 2 | M | Sync files from other repos: a list in the project, empty by default, of files to copy from other repos, like sweidentipy's test files from spar-upstream. Opens a pull request when one changes | Copies stay up to date without anyone remembering them. Private sources need the App or a token. |
-| 3 | S | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. With the GitHub App, the release it creates also starts the Publish workflow. One made with the built-in token doesn't. |
-| 3 | S | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |
-| 3 | S | A task runner, like poethepoet in `pyproject.toml`: `uv run poe release` | One named command for the release steps. `uv run pre-commit run --all-files` already covers "check everything". poethepoet installs with the dev tools. just would need a separate install. |
-| 3 | S | Turn on GitHub's own security features in the README checklist: secret scanning push protection, private vulnerability reporting, CodeQL | Free for public repos, and they cover more than gitleaks and pip-audit. |
-| 3 | S | cspell in CI and pre-commit | Spelling is only checked in VS Code today. |
-| 3 | S | An optional dev container: `use_devcontainer`, one `.devcontainer/devcontainer.json` with Python and uv | Codespaces and VS Code's "Reopen in Container", with every tool in place. Changes nothing when off, and leaves CI as it is. Do it before the Docker deployment option, so both share one base image. See [Shared environment](#shared-environment). |
-| 3 | S | import-linter, with a contract against circular imports. Layer contracts for bigger projects: interface, domain, persistence | Both layout guides warn about modules that import each other. ruff can't see the import graph. Fits with project sizes: a medium or complex project gets layer contracts. |
-| 3 | S | Git submodules: a `gitsubmodule` entry for Dependabot, when the project has a `.gitmodules` | Dependabot already knows how to update submodules. It only needs the entry. |
-| 3 | S | Standard README sections in generated projects: badges for CI, Python versions and license, Features, Configuration, Contributing and Security | A new project's README then has the usual parts from the start. |
-| 3 | S | Auto-merge for template updates and Dependabot pull requests, once CI is green | Routine updates merge by themselves. Needs a ruleset that requires CI, so nothing merges on red. |
-| 3 | M | Template update workflow: copy answers for new variables from a settings file | New variables get defaults in automatic updates today. |
-| 3 | M | `container_registry` choice: ghcr (default), dockerhub with README sync, acr, ecr or gar | One place to pick where images go. See [Publishing targets](#publishing-targets). |
-| 3 | M | Apply repo settings from CI: a second GitHub App, with the Administration permission, that does the setup steps on the first push | No setup script to run. A separate App, since Administration is a big permission to keep in the update App. |
-| 3 | L | Project sizes: a `project_size` choice of simple, medium or complex | A small package shouldn't carry the structure of a big application, and a big one needs more than a small package. See [Project sizes](#project-sizes). |
-| 3 | L | Migration paths from a smaller size to a bigger one | A project that starts small can grow without starting over. See [Growing a project](#growing-a-project). Depends on project sizes. |
-| 3 | L | Deployment options: Docker, and Kubernetes or other targets | Services, like a FastAPI app, need an image and a way to run it. See [Deployment](#deployment). |
-| 3 | L | One shared environment for development, CI and deployment, built on the dev container | The same container in CI on any platform, and as the base of the deployed image. Depends on the dev container. See [Shared environment](#shared-environment). |
-| 3 | L | Publishing skeleton: every publish target ships switched off, with an instruction page. Turn one on with a secret and a repository variable | Adding a target becomes: follow the page, add the secret, flip the variable. No code changes. See [Publishing targets](#publishing-targets). |
-| 3 | L | Project bootstrap with OpenTofu: GitHub repo settings, registry repository and cloud OIDC trust, created once | Automates the manual setup steps this README lists. See [Publishing targets](#publishing-targets). |
-| 3 | XL | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
-| 3 | XL | Project types as separate templates in this repo: Python package (today), container service, compose stack, OpenTofu module | A compose stack or an OpenTofu module isn't a Python package, but shares the same CI, security and README conventions. See [Project types](#project-types). |
-| 4 | S | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
-| 4 | S | Optional test tools: hypothesis for property-based tests, pytest-xdist for parallel tests | Only for projects with complex data or slow tests. Add them in the project that needs them first. |
-| 4 | M | Fleet housekeeping with the App: the same labels in every repo, stale branches removed, one overview of open security alerts | Saves doing the same chores per repo, once there are many. |
-| 4 | L | Marketplace kits for Azure, AWS and Google Cloud: the artifacts and a checklist | Marketplaces need a business account and a review, so only the preparation can be automated. See [Publishing targets](#publishing-targets). |
-| 4 | L | VM appliances: Packer builds, Vagrant boxes in a box registry | For full virtual machines, not packages. Dev containers cover development environments. |
-| 4 | L | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
-| 4 | XL | Moving between Git hosts: the template and its projects can each move between GitHub, GitLab, Bitbucket and Azure Repos, and projects follow the template to its new home | A template collection that works on any host, and moves without breaking its projects. See [Moving between hosts](#moving-between-hosts). Depends on `git_platform`. |
-| 4 | XL | Cloud deployment targets as OpenTofu modules: Azure, AWS, Google Cloud, OpenStack | One language for every cloud. See [Deployment](#deployment). |
-| 4 | XL | App store targets for templates in other languages: Apple App Store, Google Play, Microsoft Store | Same skeleton: an API key or service account, an upload step, an instruction page. See [Publishing targets](#publishing-targets). |
+| 2 | 1 | Release and pull request steps with `gh`: wait for CI with `gh run watch`, then release. `gh pr create --fill`, `gh pr checks --watch` and `gh pr merge --squash --delete-branch` for updates. As tasks for the task runner | The whole release, or a whole template update, becomes one command instead of a visit to the Actions tab. |
+| 2 | 2 | Setup checklist: `SETUP.md` built from the chosen options, a workflow that turns its steps into issues on the first push, and a `gh` setup script that does the steps with an API, closes their issues, and checks the rest | Every new project needs a few one-time settings, and missing one breaks things quietly. `SETUP.md` works on any host. Where a handler exists, its steps become issues that can be closed as done or as not planned. |
+| 2 | 2 | Create the GitHub App from a manifest: a small script that opens the form with the permissions filled in, and stores the App's client ID and key as repo variables and secrets with `gh` | Today the App is created by hand, see [Automatically, every week](#automatically-every-week). With a manifest it's a few clicks, for you and for anyone else who uses initi8. |
+| 2 | 2 | Push a template release to every project at once: after an initi8 release, a workflow lists the repos the App is installed on, and starts their Template update workflow | Projects get a release the same day, not on the next Monday. Needs the App. |
+| 2 | 2 | Sync files from other repos: a list in the project, empty by default, of files to copy from other repos, like sweidentipy's test files from spar-upstream. Opens a pull request when one changes | Copies stay up to date without anyone remembering them. Private sources need the App or a token. |
+| 2 | 2 | `docs/PROJECT.md`: purpose, features, architecture, decisions and references to standards and documentation. Plus `AGENTS.md`, which points every coding assistant to it, and the tool-specific files that link to it: `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` | One description of the project, written together with the assistants over time. Every tool, and every person, starts from the same picture. |
+| 3 | 1 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. With the GitHub App, the release it creates also starts the Publish workflow. One made with the built-in token doesn't. |
+| 3 | 1 | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |
+| 3 | 1 | A task runner, like poethepoet in `pyproject.toml`: `uv run poe release` | One named command for the release steps. `uv run pre-commit run --all-files` already covers "check everything". poethepoet installs with the dev tools. just would need a separate install. |
+| 3 | 1 | Turn on GitHub's own security features in the README checklist: secret scanning push protection, private vulnerability reporting, CodeQL | Free for public repos, and they cover more than gitleaks and pip-audit. |
+| 3 | 1 | cspell in CI and pre-commit | Spelling is only checked in VS Code today. |
+| 3 | 1 | An optional dev container: `use_devcontainer`, one `.devcontainer/devcontainer.json` with Python and uv | Codespaces and VS Code's "Reopen in Container", with every tool in place. Changes nothing when off, and leaves CI as it is. Do it before the Docker deployment option, so both share one base image. See [Shared environment](#shared-environment). |
+| 3 | 1 | import-linter, with a contract against circular imports. Layer contracts for bigger projects: interface, domain, persistence | Both layout guides warn about modules that import each other. ruff can't see the import graph. Fits with project sizes: a medium or complex project gets layer contracts. |
+| 3 | 1 | Git submodules: a `gitsubmodule` entry for Dependabot, when the project has a `.gitmodules` | Dependabot already knows how to update submodules. It only needs the entry. |
+| 3 | 1 | Standard README sections in generated projects: badges for CI, Python versions and license, Features, Configuration, Contributing and Security | A new project's README then has the usual parts from the start. |
+| 3 | 1 | Auto-merge for template updates and Dependabot pull requests, once CI is green | Routine updates merge by themselves. Needs a ruleset that requires CI, so nothing merges on red. |
+| 3 | 2 | Template update workflow: copy answers for new variables from a settings file | New variables get defaults in automatic updates today. |
+| 3 | 2 | `container_registry` choice: ghcr (default), dockerhub with README sync, acr, ecr or gar | One place to pick where images go. See [Publishing targets](#publishing-targets). |
+| 3 | 2 | Apply repo settings from CI: a second GitHub App, with the Administration permission, that does the setup steps on the first push | No setup script to run. A separate App, since Administration is a big permission to keep in the update App. |
+| 3 | 2 | Ignore rules for each coding assistant, so secrets, `private/` and test data stay out of their context | Each tool has its own mechanism. Check each tool's current documentation when building it. |
+| 3 | 2 | An optional agent workflow for issues and pull requests, like `@claude` in an issue. Triggers limited to the repo owner, with the smallest permissions | An assistant can pick up an issue and open a pull request. Anyone who can write an issue could try to steer it, hence the limits. Off by default. |
+| 3 | 2 | Mirroring external documents: a source list, empty by default, of OpenAPI files, PDFs, Excel sheets and pages. Converted to text with markitdown, and a pull request when one changes. Built on spar-upstream's experience | Changes in external specifications show up as diffs. The text is also good context for the assistants. |
+| 3 | 3 | Project sizes: a `project_size` choice of simple, medium or complex | A small package shouldn't carry the structure of a big application, and a big one needs more than a small package. See [Project sizes](#project-sizes). |
+| 3 | 3 | Migration paths from a smaller size to a bigger one | A project that starts small can grow without starting over. See [Growing a project](#growing-a-project). Depends on project sizes. |
+| 3 | 3 | Deployment options: Docker, and Kubernetes or other targets | Services, like a FastAPI app, need an image and a way to run it. See [Deployment](#deployment). |
+| 3 | 3 | One shared environment for development, CI and deployment, built on the dev container | The same container in CI on any platform, and as the base of the deployed image. Depends on the dev container. See [Shared environment](#shared-environment). |
+| 3 | 3 | Publishing skeleton: every publish target ships switched off, with an instruction page. Turn one on with a secret and a repository variable | Adding a target becomes: follow the page, add the secret, flip the variable. No code changes. See [Publishing targets](#publishing-targets). |
+| 3 | 3 | Project bootstrap with OpenTofu: GitHub repo settings, registry repository and cloud OIDC trust, created once | Automates the manual setup steps this README lists. See [Publishing targets](#publishing-targets). |
+| 3 | 4 | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
+| 3 | 4 | Project types as separate templates in this repo: Python package (today), container service, compose stack, OpenTofu module | A compose stack or an OpenTofu module isn't a Python package, but shares the same CI, security and README conventions. See [Project types](#project-types). |
+| 4 | 1 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
+| 4 | 1 | Optional test tools: hypothesis for property-based tests, pytest-xdist for parallel tests | Only for projects with complex data or slow tests. Add them in the project that needs them first. |
+| 4 | 2 | Fleet housekeeping with the App: the same labels in every repo, stale branches removed, one overview of open security alerts | Saves doing the same chores per repo, once there are many. |
+| 4 | 3 | Marketplace kits for Azure, AWS and Google Cloud: the artifacts and a checklist | Marketplaces need a business account and a review, so only the preparation can be automated. See [Publishing targets](#publishing-targets). |
+| 4 | 3 | VM appliances: Packer builds, Vagrant boxes in a box registry | For full virtual machines, not packages. Dev containers cover development environments. |
+| 4 | 3 | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
+| 4 | 5 | Moving between Git hosts: the template and its projects can each move between GitHub, GitLab, Bitbucket and Azure Repos, and projects follow the template to its new home | A template collection that works on any host, and moves without breaking its projects. See [Moving between hosts](#moving-between-hosts). Depends on `git_platform`. |
+| 4 | 5 | Cloud deployment targets as OpenTofu modules: Azure, AWS, Google Cloud, OpenStack | One language for every cloud. See [Deployment](#deployment). |
+| 4 | 5 | App store targets for templates in other languages: Apple App Store, Google Play, Microsoft Store | Same skeleton: an API key or service account, an upload step, an instruction page. See [Publishing targets](#publishing-targets). |
 
 ### Notes on the bigger ideas
 
