@@ -20,6 +20,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      # One failing Python version doesn't cancel the others. You see every version's result.
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
@@ -73,6 +75,42 @@ jobs:
           echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
           "$RUNNER_TEMP/gitleaks" git --redact --verbose
+
+  # Builds the wheel and the source archive, the same way the Publish workflow does, and checks them.
+  # Tests run against src/. This proves the built package works on its own, before a release.
+  package:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: false
+          python-version: "3.11"
+
+      - name: Build
+        run: uv build
+
+      # The metadata PyPI checks on upload, like whether the README renders on the package page.
+      - name: Metadata check
+        run: uvx twine check --strict dist/*
+
+      - name: py.typed in the wheel
+        run: |
+          if ! unzip -l dist/*.whl | grep -q "{{cookiecutter.project_slug}}/py.typed"; then
+            echo "The wheel has no py.typed. Type checkers in other projects would ignore the type hints."
+            exit 1
+          fi
+
+      # A clean environment with only the wheel installed. No src/, no dev tools.
+      - name: Import the installed wheel
+        run: uv run --isolated --no-project --with dist/*.whl python -c "import {{cookiecutter.project_slug}}; print({{cookiecutter.project_slug}}.__version__)"
 
   # Pushes and pull requests: every new commit message must follow Conventional Commits, and so must the PR title.
   # The commit-msg hook does the same locally. This also covers commits made on GitHub's website.

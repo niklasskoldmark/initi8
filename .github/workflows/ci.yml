@@ -233,6 +233,14 @@ jobs:
         working-directory: ${{ env.PROJECT }}
         run: uv run zizmor --offline .github
 
+      - name: Package
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          uv build
+          uvx twine check --strict dist/*
+          unzip -l dist/*.whl | grep -q "$SLUG/py.typed"
+          uv run --isolated --no-project --with dist/*.whl python -c "import $SLUG"
+
       - name: Tables of contents up to date
         working-directory: ${{ env.PROJECT }}
         run: find . -name "*.md" -not -path "./.venv/*" -print0 | xargs -0 uv run python .github/scripts/markdown_toc.py --check --details --sections

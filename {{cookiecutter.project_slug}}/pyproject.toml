@@ -59,6 +59,15 @@ tag = true
 tag_name = "v{new_version}"
 tag_message = "Release v{new_version}"
 commit_args = ""
+# A Conventional Commit, so it passes the commit message check. git-cliff skips chore commits in the changelog.
+message = "chore(release): v{new_version}"
+# Run after the version is changed in the files, before the commit and the tag.
+# So the tagged commit has its own changelog entry, and uv.lock with the new version.
+pre_commit_hooks = [
+  "uv lock",
+  "uv run git-cliff --tag v{new_version} --output CHANGELOG.md",
+  "git add CHANGELOG.md uv.lock",
+]
 
 [[tool.bumpversion.files]]
 filename = "pyproject.toml"

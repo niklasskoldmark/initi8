@@ -23,21 +23,20 @@ git clone https://github.com/{{cookiecutter.github_username}}/{{cookiecutter.pro
 cd {{cookiecutter.project_slug}}
 uv sync
 uv run pytest
-uv run ruff check src/ tests/
+uv run pre-commit run --all-files
 ```
 
 ### Release workflow
 
 ```bash
-# bump version (patch / minor / major)
 uv run bump-my-version bump patch
-
-# generate / update changelog
-uv run git-cliff -o CHANGELOG.md
-
-# push tag — GitHub Actions publishes to PyPI automatically
 git push --follow-tags
+gh release create v0.1.1 --generate-notes
 ```
+
+`bump-my-version` raises the version, writes `CHANGELOG.md`, commits and tags.
+Use `patch`, `minor` or `major`.
+The GitHub release starts the Publish workflow, which uploads to PyPI.
 
 ## Changelog
 
@@ -45,4 +44,4 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+{% if cookiecutter.license == "Proprietary" %}Proprietary. All rights reserved. See [LICENSE](LICENSE).{% else %}{{cookiecutter.license}}. See [LICENSE](LICENSE).{% endif %}
