@@ -6,6 +6,21 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.33.0] - 2026-12-02
+
+### Added
+
+- Template updates skip README.md
+- CONTRIBUTING.md holds what the template keeps current
+
+### Fixed
+
+- Template-update.sh --continue accepts a fixed file before it's added
+
+### Documentation
+
+- The template owns whole files, never a project's own text
+
 ## [0.32.0] - 2026-12-02
 
 ### Added

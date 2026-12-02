@@ -46,10 +46,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
-  - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
   - [Scripts for initi8](#scripts-for-initi8)
@@ -2154,10 +2153,9 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
-  - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2168,7 +2166,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.33.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2192,10 +2190,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.33.0 — 2026-12-02**
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
-  - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2245,10 +2242,9 @@ Existing projects: the update adds `CONTRIBUTING.md`, and changes `AGENTS.md`. A
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - **v0.32.0 — 2026-12-02**
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
-  - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2293,10 +2289,9 @@ Existing projects: the update adds the `.env` lines to `.gitignore`. Check that 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - **v0.31.0 — 2026-12-02**
-  - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2310,51 +2305,6 @@ Existing projects: the update adds the `.env` lines to `.gitignore`. Check that 
 - initi8's README keeps a short License section that links to the guide.
 
 Existing projects: nothing changes.
-
-### v0.30.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Secrets](#secrets)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
-  - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
-  - **v0.30.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### A shorter README, and lessons learned
-
-- initi8's README is about 700 lines shorter. The diagrams of how a project fits together moved to [ARCHITECTURE.md](ARCHITECTURE.md), next to a new diagram of initi8's own parts. The TODO list and the notes on the bigger ideas moved to [ROADMAP.md](ROADMAP.md).
-- `ARCHITECTURE.md` gets a Lessons learned list: mistakes that got past the checks once, what to do instead, and the test that guards it now. initi8's has ten from its own history.
-- `AGENTS.md` asks assistants to turn a mistake into a guard: a test if one can catch it, otherwise a line under Lessons learned.
-- A project's `ARCHITECTURE.md` starts with a Mermaid diagram to replace with the real parts, and an empty Lessons learned table.
-- A test checks every link between the README, `ARCHITECTURE.md`, `ROADMAP.md` and `AGENTS.md`, headings included. CI renders the diagrams in all three files.
-- `wait_for_ci.sh` takes the run's URL from the same list it finds the run in. Asking for it separately could fail right after GitHub created the run.
-
-Existing projects: the update changes `AGENTS.md`, `ARCHITECTURE.md` and `wait_for_ci.sh`. If you filled in `ARCHITECTURE.md`, check the merge.
 
 <!-- releases end -->
 
