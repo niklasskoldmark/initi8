@@ -53,10 +53,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.37.2 — 2026-12-02](#v0372--2026-12-02)
   - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
-  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
   - [Scripts for initi8](#scripts-for-initi8)
@@ -2693,10 +2692,9 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.37.2 — 2026-12-02](#v0372--2026-12-02)
   - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
-  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2707,7 +2705,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.37.2 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2732,10 +2730,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.37.2 — 2026-12-02**
   - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
-  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2773,10 +2770,9 @@ Existing projects: the update adds the line at the top of `.github/sync-files.to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.37.2 — 2026-12-02](#v0372--2026-12-02)
   - **v0.37.1 — 2026-12-02**
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
-  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2818,10 +2814,9 @@ Existing projects: the update adds `exclude_type_checking_imports = true` to `[t
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.37.2 — 2026-12-02](#v0372--2026-12-02)
   - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - **v0.37.0 — 2026-12-02**
-  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2874,66 +2869,6 @@ Existing projects: the update adds `exclude_type_checking_imports = true` to `[t
 - A private source needs the GitHub App installed on it. The workflow reads sources with a token that can only read.
 
 Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it. It also adds the CI passed job to `ci.yml`, the Auto-merge workflow, and `.github/rulesets/`. `template-update.yml` gets the `initi8-release` event. The File sync workflow, its script and an empty `.github/sync-files.toml` are new.
-
-### v0.36.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Secrets](#secrets)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [File sync](#file-sync)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
-  - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
-  - **v0.36.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### zizmor without the wait (R12)
-
-- CI runs zizmor itself, and shows its findings as annotations on the run. A finding still fails the job. The job takes seconds instead of about three minutes, so `scripts/ship.sh` and `scripts/release.sh` are faster too. See [Workflow security](#workflow-security).
-- A new Code scanning workflow sends the findings to the Security tab on public repos: after a push to main that changes a workflow, and every Monday.
-- initi8's own CI runs zizmor the same way, without the Security tab.
-
-#### Spelling in pre-commit and CI (R7)
-
-- cspell now checks spelling in pre-commit and in a CI `spelling` job too, not only in VS Code. Same words list: `cspell.config.yaml`. See [Spell checking](#spell-checking).
-- `.github/cspell-cli.yaml` adds the Swedish dictionary for the command line, in projects with `en,sv`.
-
-#### CodeQL, and steps that cost money (R6)
-
-- `SETUP.md` gets a step for CodeQL code scanning. `scripts/setup.sh` turns on GitHub's default setup where the plan allows it. See [Setup checklist](#setup-checklist).
-- On a private repo, push protection and CodeQL show NOT AVAILABLE instead of FALSE: GitHub only offers them for free on public repos.
-
-#### The GitHub App in a few clicks (R2)
-
-- `scripts/github-app.sh` creates the GitHub App for template updates from a manifest: it opens GitHub's page with the name and permissions filled in, and you click Create. It stores the client ID and the key in the repo, and opens the page to install the App. See [Automatically, every week](#automatically-every-week).
-- It keeps the App's key in `~/.config/initi8/github-app/`, readable only by you, so the next project reuses the same App. The key is never printed, and goes to `gh` through its input, never on the command line.
-
-Existing projects: the update changes `ci.yml` and `.pre-commit-config.yaml`, and adds `code-scanning.yml` and `.github/cspell-cli.yaml`. Words your project uses but its `cspell.config.yaml` lacks now fail pre-commit and CI. `scripts/template-update.sh` stops at pre-commit and lists them. Add the real ones to `words:`, then run `scripts/template-update.sh --continue`. `SETUP.md` is the project's own, so a project that has one gets the CodeQL step only if you add this line under Security:
-`- [ ] **CodeQL code scanning** (setup:codeql): GitHub analyzes the code for security bugs on every push and pull request. Free for public repos.`
-Then run `scripts/github-app.sh` once per project, to replace the "template updates" step's issue with automatic pull requests.
 
 <!-- releases end -->
 

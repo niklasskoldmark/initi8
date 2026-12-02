@@ -6,6 +6,17 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.37.2] - 2026-12-02
+
+### Fixed
+
+- Spelling skips the File sync list
+
+### Documentation
+
+- A template change applied by hand leaves a .rej file
+- The mirror template (R18), the template split, and where we left off
+
 ## [0.37.1] - 2026-12-02
 
 ### Fixed

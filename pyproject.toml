@@ -2,7 +2,7 @@
 # Not a package: uv only installs the dev tools. Run them with uv run.
 [project]
 name = "initi8"
-version = "0.37.1"
+version = "0.37.2"
 description = "initi8: a cookiecutter template for Python packages. This file holds the tools for the repo itself"
 requires-python = ">=3.11"
 dependencies = []
@@ -92,7 +92,7 @@ fail_under = 90
 # The same setup as a generated project. See Releasing initi8 in the README.
 # ==============================================================================
 [tool.bumpversion]
-current_version = "0.37.1"
+current_version = "0.37.2"
 parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
 serialize = ["{major}.{minor}.{patch}"]
 search = "{current_version}"
