@@ -6,6 +6,12 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.30.0] - 2026-12-02
+
+### Documentation
+
+- Move diagrams to ARCHITECTURE.md and ideas to ROADMAP.md, and add lessons learned
+
 ## [0.29.0] - 2026-12-02
 
 ### Added
