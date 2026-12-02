@@ -49,10 +49,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
-  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
   - [Scripts for initi8](#scripts-for-initi8)
@@ -2358,10 +2357,9 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
-  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2372,7 +2370,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.36.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2396,10 +2394,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.36.0 — 2026-12-02**
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
-  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2455,10 +2452,9 @@ Then run `scripts/github-app.sh` once per project, to replace the "template upda
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - **v0.35.1 — 2026-12-02**
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
-  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2495,10 +2491,9 @@ Existing projects: nothing to do.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - **v0.35.0 — 2026-12-02**
-  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2529,54 +2524,6 @@ Existing projects: nothing to do.
 - `scripts/new-project.sh` runs the setup before the first push.
 
 Existing projects: the update changes `cspell.config.yaml` and `.pre-commit-config.yaml`. pre-commit installs the new hooks on the next commit. The update also adds `SETUP.md`, `scripts/setup.sh` and the Setup workflow. Run `scripts/setup.sh`, then add `"SETUP.md"` to `"skip"` in `.cruft.json`.
-
-### v0.34.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Secrets](#secrets)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
-  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
-  - **v0.34.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Turning on an option
-
-- `scripts/template-update.sh --enable <option>` turns on a template option in an existing project, as a pull request of its own. It stays on the project's current release, so the pull request holds only that option. Like `use_settings` or `use_devcontainer`. See [Turning on an option](#turning-on-an-option).
-- `--continue` works for both kinds of branch, `template-update` and `enable-<option>`, with a commit message to match.
-
-#### Template blocks
-
-- A file can now be the project's own and still have parts the template keeps current. `AGENTS.md` marks each template section with `<!-- initi8:begin name -->` and `<!-- initi8:end name -->`. After an update, `.github/scripts/template_blocks.py` replaces only the text inside the blocks, in files on the skip list. See [Template blocks](#template-blocks).
-- Text outside the blocks never changes. A new block is added after the one before it. A block the template dropped is kept and reported. `<!-- initi8:own name -->` keeps a block as your own.
-- New projects skip `AGENTS.md` and `ARCHITECTURE.md` on updates too, besides `README.md` and `CHANGELOG.md`.
-- `scripts/template-update.sh` and the weekly Template update workflow both run the block sync.
-
-Existing projects: the update changes `scripts/template-update.sh`, `scripts/README.md`, `CONTRIBUTING.md` and the Template update workflow, and adds the markers to `AGENTS.md`. After that update, add `"AGENTS.md"` and `"ARCHITECTURE.md"` to `"skip"` in `.cruft.json`.
 
 <!-- releases end -->
 

@@ -6,6 +6,14 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.36.0] - 2026-12-02
+
+### Added
+
+- Spelling in pre-commit and CI, not only in VS Code (R7)
+- CodeQL in the setup checklist, and NOT AVAILABLE for paid steps (R6)
+- Create the GitHub App for template updates from a manifest (R2)
+
 ## [0.35.1] - 2026-12-02
 
 ### Documentation
