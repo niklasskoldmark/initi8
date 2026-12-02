@@ -1,0 +1,11 @@
+# Weekly PRs for outdated GitHub Actions and packages in uv.lock. CI runs on each PR.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "weekly"

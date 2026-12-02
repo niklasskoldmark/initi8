@@ -1,0 +1,29 @@
+# Spell checking for the Code Spell Checker extension (cSpell) and the cspell CLI.
+# Add a language with e.g. "language: en,sv" and its dictionary extension.
+version: "0.2"
+language: en
+ignorePaths:
+  - .venv/**
+  - uv.lock
+  - "*.db"
+words:
+  # Tools and libraries in this template
+  - addopts
+  - bumpversion
+  - charliermarsh
+  - cruft
+  - endfor
+  - hatchling
+  - isort
+  - mkdocs
+  - mkdocstrings
+  - pydocstyle
+  - pymdownx
+  - pyproject
+  - pytest
+  - pythonpath
+  - striptags
+  - testpaths
+  - topo
+  - venv
+  - Sköldmark

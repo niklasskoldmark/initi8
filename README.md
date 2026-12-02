@@ -6,24 +6,26 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 
 - **uv**                — dependency management and virtual environments
 - **hatchling**         — build backend
-- **ruff**              — linting and formatting (2-space indent, line length 100)
-- **pytest**            — testing
+- **ruff**              — linting and formatting (2-space indent, line length 140, Google-style docstrings enforced)
+- **pytest**            — testing, including doctests from the docstrings' Examples sections
 - **bump-my-version**   — semver version bumping (syncs pyproject.toml + `__init__.py`)
 - **git-cliff**         — changelog generation from conventional commits
 - **pre-commit**        — ruff check, ruff format, pytest on commit
 - **pip-audit**         — dependency vulnerability scanning
-- **GitHub Actions**    — CI (test matrix 3.10–3.13) + publish (OIDC trusted publishing)
+- **GitHub Actions**    — CI (test matrix 3.11–3.13) + publish (OIDC trusted publishing)
+- **Dependabot**        — weekly PRs for outdated GitHub Actions and packages in uv.lock
+- **cSpell**            — spell checking in VS Code, project words in `cspell.config.yaml`
 
 ## Usage
 
 ### Create a new project
 
 ```bash
-# with cookiecutter
-cookiecutter gh:niklasskoldmark/initi8
-
 # with cruft (recommended — tracks template updates)
-cruft create gh:niklasskoldmark/initi8
+uvx cruft create https://github.com/niklasskoldmark/initi8
+
+# with cookiecutter
+uvx cookiecutter https://github.com/niklasskoldmark/initi8
 ```
 
 ### Variables
@@ -31,10 +33,11 @@ cruft create gh:niklasskoldmark/initi8
 | Variable              | Default               | Description                                |
 |-----------------------|-----------------------|--------------------------------------------|
 | `project_slug`        | `mypackage`           | Package name (PyPI slug, repo name)        |
+| `class_name`          | from `project_slug`   | Main class name, e.g. `my_package` → `MyPackage` |
 | `project_description` | `A short description` | One-line description                       |
 | `author_name`         | `Niklas Sköldmark`    | Author name for pyproject.toml and LICENSE |
 | `github_username`     | `niklasskoldmark`     | GitHub username for URLs                   |
-| `python_requires`     | `>=3.10`              | Minimum Python version                     |
+| `python_requires`     | `>=3.11`              | Minimum Python version                     |
 | `initial_version`     | `0.1.0`               | Starting version                           |
 | `license`             | `MIT`                 | License                                    |
 
@@ -43,10 +46,10 @@ cruft create gh:niklasskoldmark/initi8
 ```bash
 cd <project_slug>
 git init
+uv sync --all-extras
+uv run pre-commit install
 git add .
 git commit -m "chore: initial project from initi8 template"
-uv sync
-uv run pre-commit install
 ```
 
 ### Release workflow
@@ -66,9 +69,11 @@ git push --follow-tags
 
 ### Syncing with template updates (cruft)
 
+Cruft needs the full URL. It does not expand `gh:` shortcuts.
+
 ```bash
-cruft check    # see if template has updates
-cruft update   # apply template updates as a diff
+uvx cruft check    # see if template has updates
+uvx cruft update   # apply template updates as a diff
 ```
 
 ## PyPI trusted publishing setup
