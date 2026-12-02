@@ -1,0 +1,194 @@
+name: CI
+
+# Checks initi8 itself, with the same tools it gives its projects.
+# 1. lint: ruff and ty on the hook and the scripts.
+# 2. security: gitleaks on all of git history.
+# 3. zizmor: initi8's own workflows.
+# 4. template: generates projects with different options, and runs each project's own checks.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+# A new push to the same branch or PR cancels the run that is still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: true
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Lint
+        run: uv run ruff check
+
+      - name: Format check
+        run: uv run ruff format --check
+
+      - name: Type check
+        run: uv run ty check
+
+      # The script exists twice: for initi8's README, and in the template. Both copies must be the same.
+      - name: Shared script in step
+        run: diff .github/scripts/markdown_toc.py "{{cookiecutter.project_slug}}/.github/scripts/markdown_toc.py"
+
+  security:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # full history, so the secret scan sees every commit
+          persist-credentials: false
+
+      # Same pinned binary and checksum as the template's ci.yml. Update both together.
+      - name: Secret scan
+        env:
+          GITLEAKS_VERSION: "8.30.1"
+          GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tgz" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact --verbose
+
+  zizmor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write  # findings go to the repo's Security tab
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Only initi8's own workflows. The template's workflows are checked in each generated project, after rendering.
+      - name: Workflow lint
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          inputs: .github
+          advanced-security: ${{ !github.event.repository.private }}
+
+  template:
+    name: template (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: defaults
+            python: "3.11"
+            options: ""
+          - name: everything on
+            python: "3.13"
+            options: "license=Apache-2.0 use_mkdocs=true use_integration_tests=true spell_languages=en,sv copilot_commit_messages=false"
+          - name: internal
+            python: "3.11"
+            options: "license=Proprietary use_integration_tests=true spell_languages=en,sv"
+          - name: copyleft and docs
+            python: "3.12"
+            options: "license=GPL-3.0-or-later use_mkdocs=true"
+          - name: EUPL, no Copilot
+            python: "3.11"
+            options: "license=EUPL-1.2 copilot_commit_messages=false"
+
+    env:
+      SLUG: generated
+      OPTIONS: ${{ matrix.options }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No cache: each matrix entry makes a new uv.lock, so a cache would rarely match.
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: false
+          python-version: ${{ matrix.python }}
+
+      # OPTIONS is unquoted on purpose: it splits into one key=value argument per option.
+      - name: Generate a project
+        run: |
+          uv sync
+          # shellcheck disable=SC2086
+          uv run cookiecutter --no-input . -o "$RUNNER_TEMP" project_slug="$SLUG" $OPTIONS
+          echo "PROJECT=$RUNNER_TEMP/$SLUG" >> "$GITHUB_ENV"
+
+      # .cruft.json is meant to keep the template's variable names.
+      - name: Nothing left unrendered
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          if grep -rnI --exclude=.cruft.json "cookiecutter\." .; then
+            echo "These lines still have template variables in them."
+            exit 1
+          fi
+
+      - name: Install the project's dependencies
+        working-directory: ${{ env.PROJECT }}
+        run: uv sync --all-extras
+
+      - name: Lint
+        working-directory: ${{ env.PROJECT }}
+        run: uv run ruff check
+
+      - name: Format check
+        working-directory: ${{ env.PROJECT }}
+        run: uv run ruff format --check
+
+      - name: Type check
+        working-directory: ${{ env.PROJECT }}
+        run: uv run ty check
+
+      - name: Test
+        working-directory: ${{ env.PROJECT }}
+        run: uv run pytest --tb=short -q
+
+      - name: Audit
+        working-directory: ${{ env.PROJECT }}
+        run: uv run pip-audit
+
+      - name: Workflow lint
+        working-directory: ${{ env.PROJECT }}
+        run: uv run zizmor --offline .github
+
+      - name: Tables of contents up to date
+        working-directory: ${{ env.PROJECT }}
+        run: find . -name "*.md" -not -path "./.venv/*" -print0 | xargs -0 uv run python .github/scripts/markdown_toc.py --check --details --sections
+
+      # Only when use_mkdocs is on. hashFiles can't see outside the checkout, so the shell checks instead.
+      - name: Docs build
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          if [ ! -f mkdocs.yml ]; then
+            echo "No mkdocs in this project."
+            exit 0
+          fi
+          uv sync --group docs
+          uv run mkdocs build --strict

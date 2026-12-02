@@ -1,0 +1,49 @@
+# initi8's own checks. The template's checks are in {{cookiecutter.project_slug}}/.pre-commit-config.yaml.
+# Generating test projects takes a minute, so that part only runs in CI.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check
+        language: system
+        pass_filenames: false
+
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format --check
+        language: system
+        pass_filenames: false
+
+      - id: ty
+        name: ty check
+        entry: uv run ty check
+        language: system
+        pass_filenames: false
+
+      - id: zizmor
+        name: zizmor
+        entry: uv run zizmor --offline .github
+        language: system
+        pass_filenames: false
+        files: ^\.github/
+
+      - id: markdown-toc
+        name: markdown table of contents
+        entry: uv run python .github/scripts/markdown_toc.py --if-github --details --sections
+        language: system
+        files: \.md$
+        exclude: ^\{\{cookiecutter\.project_slug\}\}/
+
+      - id: shared-script
+        name: markdown_toc.py in step with the template's copy
+        entry: diff .github/scripts/markdown_toc.py "{{cookiecutter.project_slug}}/.github/scripts/markdown_toc.py"
+        language: system
+        pass_filenames: false
+        files: markdown_toc\.py$
+
+  # Same rev as the template. Then update GITLEAKS_VERSION and GITLEAKS_SHA256 in .github/workflows/ci.yml.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks

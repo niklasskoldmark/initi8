@@ -1,8 +1,8 @@
 """Post-generation hook — cleans up optional features."""
 
 import json
-import shutil
 from pathlib import Path
+import shutil
 
 ROOT = Path.cwd()
 
@@ -60,7 +60,8 @@ if "{{cookiecutter.copilot_commit_messages}}" == "true":  # noqa: PLR0133  rende
   settings_path = ROOT / ".vscode" / "settings.json"
   settings = json.loads(settings_path.read_text(encoding="utf-8"))
   settings["github.copilot.chat.commitMessageGeneration.instructions"] = [
-    {"text": "Use Conventional Commits: feat, fix, docs, refactor, perf, test, ci or chore, then a colon and a short summary in lowercase imperative, max 72 characters."},
+    {"text": "Use Conventional Commits: feat, fix, docs, refactor, perf, test, ci or chore, then a colon and a short summary."},
+    {"text": "Write the summary in lowercase imperative, max 72 characters."},
     {"text": "After a blank line, list the changes as short bullets. One idea per bullet. Say why, not only what."},
     {"text": "Never add Co-Authored-By or other trailers."},
   ]

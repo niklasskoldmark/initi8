@@ -38,6 +38,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -56,6 +57,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
+  - [Checks for initi8 itself](#checks-for-initi8-itself)
 
 </details>
 <!-- TOC end -->
@@ -1449,6 +1451,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -1473,6 +1476,54 @@ Good to know:
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
 
+### 2026-12-02 — CI for initi8 itself
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — CI for initi8 itself**
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- initi8 now runs the checks it gives its projects: ruff, ty, zizmor, gitleaks, and pre-commit at the root. See [Checks for initi8 itself](#checks-for-initi8-itself).
+- CI generates five test projects with different options, and runs each project's checks. A broken template now fails in initi8, not in a new project.
+- Dependabot updates the actions pinned in the template's workflows.
+- The first run found small things, now fixed: two quoting issues in `markdown_toc.py`, an import order and a long line in the hook. The Copilot commit instruction is now two short lines.
+- To start: run `uv sync` in your initi8 clone.
+
 ### 2026-12-02 — mirror checklist
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1493,6 +1544,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - **2026-12-02 — mirror checklist**
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -1536,6 +1588,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - **2026-12-02 — publishing ideas**
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -1580,6 +1633,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - **2026-12-02 — one Contents box open at a time**
@@ -1623,6 +1677,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -1667,6 +1722,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -1711,6 +1767,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -1754,6 +1811,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -1798,6 +1856,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -1846,6 +1905,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -1890,6 +1950,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -1938,6 +1999,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -1982,6 +2044,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -2032,6 +2095,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -2075,6 +2139,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -2126,6 +2191,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
@@ -2184,8 +2250,9 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 
 | Priority | Idea | Why |
 |----------|------|-----|
-| 2 | CI for initi8 itself: generate a project with each option on and off, and run all checks in it | Today that is done by hand before every change. A broken template would otherwise only show up in a new project. |
-| 2 | Tag initi8 releases with versions, and use them in What's new | cruft can then update to a named version instead of a commit, and What's new gets version numbers. |
+| 2 | Tests for `hooks/post_gen_project.py` and `markdown_toc.py` | Both have logic of their own. The template CI only shows that the result works, not which part broke. |
+| 2 | Tag initi8 releases with versions, and generate a `CHANGELOG.md` with git-cliff | cruft can then update to a named version instead of a commit. What's new stays the human summary, and links to the changelog. |
+| 3 | README check in CI: tables of contents, links to headings, Mermaid diagrams | Done by hand before every change today. |
 | 2 | Fix the release order: write the changelog before bump-my-version commits and tags | Today the tagged commit doesn't include its own changelog entry. |
 | 3 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. |
 | 3 | `SECURITY.md` and `CONTRIBUTING.md` in generated projects | Tells others how to report a vulnerability and how to contribute, before the project goes public. |
@@ -2430,14 +2497,17 @@ An OpenTofu module template would follow the registry's rules from the start: a 
 - [What's new](#whats-new)
 - [TODO](#todo)
 - **Maintaining this template**
+  - [Checks for initi8 itself](#checks-for-initi8-itself)
 
 </details>
 <!-- TOC end -->
 
 
+Once, after cloning: run `uv sync`. It installs initi8's own dev tools, and pre-commit runs them on every commit.
+
 When you change the template:
 
-1. Generate a test project with each option on and off, and run `uv run pre-commit run --all-files` in it.
+1. Push to a branch and open a pull request. CI generates test projects and runs their checks. See [Checks for initi8 itself](#checks-for-initi8-itself).
 2. Update this README in the same change, not later:
    - A new tool: a row in [Stack](#stack), with links to its home page, docs, GitHub and Wikipedia. If Wikipedia has no article on the tool, link the concept.
    - A new tool, file or service: add it to the diagrams in [How it fits together](#how-it-fits-together), with the right shape.
@@ -2445,3 +2515,89 @@ When you change the template:
    - A new check: a row and a section in [Checks](#checks-in-a-generated-project).
 3. Add an entry at the top of [What's new](#whats-new). Say what changed and why.
 4. Render the diagrams to check them, for example at [mermaid.live](https://mermaid.live).
+
+### Checks for initi8 itself
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+  - **Checks for initi8 itself**
+
+</details>
+<!-- TOC end -->
+
+initi8 uses the same tools it gives its projects.
+They run in two places.
+
+**On every commit**, through `.pre-commit-config.yaml` at the root:
+
+- ruff and ty on `hooks/post_gen_project.py` and `.github/scripts/markdown_toc.py`.
+- zizmor on initi8's own workflows.
+- The tables of contents in this README.
+- A check that the two copies of `markdown_toc.py` are the same. One is for this README, the other ships in the template.
+- gitleaks on the staged files.
+
+**On every push and pull request**, through `.github/workflows/ci.yml` at the root:
+
+- The same lint, type and copy checks.
+- gitleaks on all of git history.
+- zizmor through zizmor-action. Findings show up in the Security tab.
+- The template job. It generates five projects with different options, and runs each project's own checks in it:
+  - nothing left unrendered, like a stray `cookiecutter.` variable;
+  - ruff, ty, pytest with the coverage floor, and pip-audit;
+  - zizmor on the generated workflows;
+  - the tables of contents;
+  - `mkdocs build --strict` when `use_mkdocs` is on.
+
+| Test project | Python | Options |
+|--------------|--------|---------|
+| defaults | 3.11 | the defaults in `cookiecutter.json` |
+| everything on | 3.13 | Apache-2.0, mkdocs, integration tests, Swedish, no Copilot instructions |
+| internal | 3.11 | Proprietary, integration tests, Swedish |
+| copyleft and docs | 3.12 | GPL-3.0-or-later, mkdocs |
+| EUPL, no Copilot | 3.11 | EUPL-1.2, no Copilot instructions |
+
+A new option gets a value in at least one row, both on and off. Add it to the matrix in `.github/workflows/ci.yml`.
+
+The template's own workflows aren't checked in initi8 directly. They have Jinja in them until a project is generated, so zizmor checks them in the test projects instead.
+
+Dependabot keeps three things up to date: initi8's own actions, its dev tools in `uv.lock`, and the actions pinned in the template's workflows. Every generated project inherits those pins. If Dependabot can't read the template folder because of the braces in its name, remove that entry in `.github/dependabot.yml`.
+
+```mermaid
+flowchart LR
+  push{{"push or pull request<br>to initi8"}}:::service
+  ci{{"initi8 CI"}}:::service
+  own["hook and scripts<br>initi8's workflows"]:::file
+  cc("cookiecutter"):::tool
+  gen["five test projects<br>different options"]:::file
+  checks("ruff, ty, pytest, pip-audit,<br>zizmor, markdown_toc, mkdocs"):::tool
+  gl("gitleaks"):::tool
+
+  push --> ci
+  ci -- "ruff, ty, zizmor" --> own
+  ci -- "all of git history" --> gl
+  ci --> cc
+  cc -- "generates" --> gen
+  checks -- "run inside each" --> gen
+
+  classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
+  classDef file fill:#fef9c3,stroke:#a16207,color:#0b1220
+  classDef service fill:#dcfce7,stroke:#15803d,color:#0b1220
+```

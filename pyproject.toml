@@ -1,0 +1,63 @@
+# initi8's own tooling. The template itself is in {{cookiecutter.project_slug}}/.
+# Not a package: uv only installs the dev tools. Run them with uv run.
+[project]
+name = "initi8"
+version = "0.0.0"
+description = "Checks for the initi8 template repo itself"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+  "cookiecutter>=2.6",
+  "pre-commit>=4.6",
+  "ruff>=0.15",
+  "ty>=1.0",
+  "zizmor>=1.33",
+]
+
+# ==============================================================================
+# LINTING & FORMATTING — ruff
+# Same rules as a generated project. The template folder has its own .ruff.toml that skips it.
+# ==============================================================================
+[tool.ruff]
+line-length = 140
+indent-width = 2
+extend-exclude = ["{{cookiecutter.project_slug}}"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+preview = true
+explicit-preview-rules = true
+extend-select = ["DOC201", "DOC202", "DOC402", "DOC403", "DOC501", "DOC502"]
+ignore = [
+  "D203",    # conflicts with D211 (no-blank-line-before-class)
+  "D213",    # conflicts with D212 (multi-line-summary-first-line)
+  "COM812",  # conflicts with ruff formatter
+  "ISC001",  # conflicts with ruff formatter
+  "CPY001",  # no copyright header in every file
+]
+
+[tool.ruff.lint.per-file-ignores]
+".github/scripts/*" = ["INP001"]  # standalone scripts, not a package
+"hooks/*" = ["INP001"]            # cookiecutter hooks, not a package
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "double"
+
+# ==============================================================================
+# TYPE CHECKING — ty
+# Only initi8's own Python. The template's files have Jinja in them until rendered.
+# ==============================================================================
+[tool.ty.src]
+include = ["hooks", ".github/scripts"]

@@ -166,7 +166,7 @@ def wrap(items: list[str], *, details: bool) -> list[str]:
     >>> wrap(["- [A](#a)"], details=False)
     ['- [A](#a)']
   """
-  return ["<details name=\"toc\">", "<summary>Contents</summary>", "", *items, "", "</details>"] if details else items
+  return ['<details name="toc">', "<summary>Contents</summary>", "", *items, "", "</details>"] if details else items
 
 
 def split_heading_tags(lines: list[str]) -> list[str]:
@@ -279,7 +279,7 @@ def section_box(found: list[tuple[int, int, str, str]], current: int, levels: ra
     if level == top or (inside and level <= rest):
       item = f"**{text}**" if index == current else f"[{text}](#{slug})"
       lines.append(f"{'  ' * (level - top)}- {item}")
-  return [SECTION_START, "<details name=\"toc\">", "<summary>Contents</summary>", "", *lines, "", "</details>", END]
+  return [SECTION_START, '<details name="toc">', "<summary>Contents</summary>", "", *lines, "", "</details>", END]
 
 
 def without_sections(lines: list[str]) -> list[str]:
