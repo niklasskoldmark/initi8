@@ -49,10 +49,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
-  - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
@@ -2324,10 +2323,9 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
-  - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2338,7 +2336,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.26.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2360,10 +2358,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.26.0 — 2026-12-02**
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
-  - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2400,10 +2397,9 @@ Existing projects: nothing changes. To get the dev container: `uvx cruft update 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - **v0.25.1 — 2026-12-02**
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
-  - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2440,10 +2436,9 @@ Existing projects: nothing to do. Only initi8's README changed.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - **v0.25.0 — 2026-12-02**
-  - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2457,48 +2452,6 @@ Existing projects: nothing to do. Only initi8's README changed.
 - TODO: `database` (SQLModel) and `data` (dlt and DuckDB) choices at priority 2, `api` (FastAPI) and Supabase in the dev container at 3, dbt and Django at 4.
 
 Existing projects: after the update, run `uv run ruff check`. It lists any `import requests` to move to httpx.
-
-### v0.24.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
-  - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
-  - **v0.24.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Scripts for the common jobs
-
-- Every project gets `scripts/`: `check.sh` runs every check, `ship.sh` pushes and waits for CI, `release.sh` releases, and `template-update.sh` brings in the newest initi8 release through a pull request. See [Checks in a generated project](#checks-in-a-generated-project) and [By hand](#by-hand).
-- Each script stops at the first step that fails, and lists the steps it didn't run. `template-update.sh` stops when a file doesn't merge, and goes on with `--continue` once you fixed it.
-- initi8 has `release.sh`, `ship.sh`, `check.sh`, and `new-project.sh`, which creates a project from the newest release and puts it on GitHub. See [Scripts for initi8](#scripts-for-initi8).
-- shellcheck checks every script, in pre-commit and CI.
-- TODO: the issues that follow the repo get a design, a `meta` branch next to the code. The task runner moves to 4, since the scripts do the work.
-
-Existing projects: the scripts arrive with this update. From the next release on, run `scripts/template-update.sh` instead of the commands by hand.
 
 <!-- releases end -->
 
