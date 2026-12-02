@@ -1,3 +1,5 @@
 # Unreleased
 
-Nothing yet. Add a line for each change that matters to a project, and what to do about it.
+## A release without notes stops before it starts
+
+- `bump-my-version` checks for notes in `docs/releases/unreleased.md` before it changes the version. A refused release leaves nothing to undo.

@@ -36,6 +36,15 @@ def test_prepare_needs_notes(release_notes, repo):
     release_notes.prepare("1.0.0", "2026-12-02")
 
 
+def test_check(release_notes, repo):
+  unreleased = repo / "docs" / "releases" / "unreleased.md"
+  write(unreleased, f"# Unreleased\n\n{release_notes.PLACEHOLDER}\n")
+  with pytest.raises(SystemExit, match="Write the release notes"):
+    release_notes.check()
+  write(unreleased, "# Unreleased\n\n- A change\n")
+  release_notes.check()
+
+
 def test_prepare(release_notes, repo):
   releases = repo / "docs" / "releases"
   write(releases / "unreleased.md", "# Unreleased\n\n## A topic\n\n- A change. See [X](../../README.md#x).\n")

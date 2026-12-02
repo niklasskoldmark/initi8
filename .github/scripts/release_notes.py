@@ -129,20 +129,28 @@ def update_readme(text: str) -> str:
   return text[:start] + new + text[end:]
 
 
+def check() -> None:
+  """Stop a release that has no notes, before anything is changed.
+
+  bump-my-version runs this first, as a setup hook. So a refused release leaves no files to restore.
+
+  Raises:
+    SystemExit: When there are no notes for the release yet.
+  """
+  if not unreleased_body():
+    msg = f"Write the release notes in {UNRELEASED.relative_to(ROOT)} first. A release without them tells a project nothing."
+    raise SystemExit(msg)
+
+
 def prepare(version: str, date: str) -> None:
   """Turn unreleased.md into the file for this release, and start a new one.
 
   Args:
     version: The new version, like 0.22.0.
     date: The release date, like 2026-12-02.
-
-  Raises:
-    SystemExit: When there are no notes for the release yet.
   """
+  check()
   notes = unreleased_body()
-  if not notes:
-    msg = f"Write the release notes in {UNRELEASED.relative_to(ROOT)} first. A release without them tells a project nothing."
-    raise SystemExit(msg)
   (RELEASES / f"v{version}.md").write_text(f"# v{version} — {date}\n\n{notes}", encoding="utf-8")
   UNRELEASED.write_text(f"# Unreleased\n\n{PLACEHOLDER}\n", encoding="utf-8")
   README.write_text(update_readme(README.read_text(encoding="utf-8")), encoding="utf-8")
@@ -198,7 +206,7 @@ def notes(tag: str) -> str:
 
 
 def main() -> int:
-  """Run one of the commands: prepare, readme or notes.
+  """Run one of the commands: check, prepare, readme or notes.
 
   Returns:
     0 when all is well, 1 with readme --check when README.md is out of date.
@@ -210,10 +218,13 @@ def main() -> int:
   prepare_parser.add_argument("--date", default=dt.datetime.now(tz=dt.UTC).date().isoformat())
   readme_parser = commands.add_parser("readme", help="update the What's new block in README.md")
   readme_parser.add_argument("--check", action="store_true", help="change nothing, exit 1 if README.md would change")
+  commands.add_parser("check", help="fail if there are no notes for the next release")
   notes_parser = commands.add_parser("notes", help="print the GitHub Release body for a tag")
   notes_parser.add_argument("tag")
   args = parser.parse_args()
-  if args.command == "prepare":
+  if args.command == "check":
+    check()
+  elif args.command == "prepare":
     prepare(args.version, args.date)
   elif args.command == "notes":
     sys.stdout.write(notes(args.tag))
