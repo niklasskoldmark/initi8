@@ -26,7 +26,7 @@ LICENSES = {
 # Files that are only in a project with the option on. .ruff.toml and .licenses never reach a project.
 OPTIONAL = ["mkdocs.yml", "docs", ".github/workflows/docs.yml", "tests/integration", ".github/workflows/integration.yml"]
 OPTIONAL += [".github/scripts/markdown_toc.py", ".github/workflows/markdown-toc.yml"]
-OPTIONAL += [".ruff.toml", ".licenses"]
+OPTIONAL += [".ruff.toml", ".licenses", ".devcontainer"]
 PYTHON_CLASSIFIER = "Programming Language :: Python :: 3."
 
 
@@ -79,7 +79,7 @@ def test_names(generate, slug, package, class_name):
 
 
 def test_nothing_left_unrendered(generate):
-  project = generate(use_mkdocs="true", use_integration_tests="true", markdown_toc="true")
+  project = generate(use_mkdocs="true", use_integration_tests="true", markdown_toc="true", use_devcontainer="true")
   for path in project.rglob("*"):
     if path.is_file() and path.name != ".cruft.json":
       assert "cookiecutter." not in path.read_text(encoding="utf-8"), path
@@ -130,6 +130,21 @@ def test_markdown_toc(generate, enabled):
   assert ("id: markdown-toc" in config) is enabled
   assert "id: pytest" in config
   assert ("[TOC]" in (project / "README.md").read_text(encoding="utf-8")) is enabled
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_devcontainer(generate, enabled):
+  project = generate(use_devcontainer=str(enabled).lower(), spell_languages="en,sv")
+  dependabot = (project / ".github" / "dependabot.yml").read_text(encoding="utf-8")
+  assert ('package-ecosystem: "docker"' in dependabot) is enabled
+  assert dependabot.endswith("default-days: 7\n")
+  if enabled:
+    config = json.loads((project / ".devcontainer" / "devcontainer.json").read_text(encoding="utf-8"))
+    assert config["customizations"]["vscode"]["extensions"] == vscode(project, "extensions")["recommendations"]
+    assert "streetsidesoftware.code-spell-checker-swedish" in config["customizations"]["vscode"]["extensions"]
+    assert config["mounts"] == ["source=mypackage-venv,target=${containerWorkspaceFolder}/.venv,type=volume"]
+    assert (project / ".devcontainer" / "post-create.sh").stat().st_mode & 0o111
+    assert "FROM ghcr.io/astral-sh/uv:" in (project / ".devcontainer" / "Dockerfile").read_text(encoding="utf-8")
 
 
 def test_template_readme_keeps_the_tag():

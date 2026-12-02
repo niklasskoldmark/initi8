@@ -31,3 +31,13 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+
+  - package-ecosystem: "docker"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    directory: "/.devcontainer"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

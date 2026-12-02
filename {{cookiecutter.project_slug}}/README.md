@@ -27,6 +27,10 @@ git clone https://github.com/{{cookiecutter.github_username}}/{{cookiecutter.pro
 cd {{cookiecutter.project_slug}}
 uv sync
 ```
+{%- if cookiecutter.use_devcontainer == "true" %}
+
+Or open it in the dev container: **Dev Containers: Reopen in Container** in VS Code, or a Codespace on GitHub. It has uv and the extensions in place, and sees only this folder.
+{%- endif %}
 
 The scripts in `scripts/` run the common jobs. Each one stops at the first step that fails, and lists the steps it didn't run:
 

@@ -36,6 +36,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -48,6 +49,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
@@ -73,6 +75,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -116,6 +119,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 |  | **Dependabot** | Opens a pull request every week when a package or a GitHub Action is outdated. | [Docs](https://docs.github.com/code-security/dependabot) · [GitHub](https://github.com/dependabot/dependabot-core) · [Wikipedia: software bot](https://en.wikipedia.org/wiki/Software_bot) |
 |  | **Markdown TOC** (optional) | Turns `[TOC]` or `[[_TOC_]]` in a Markdown file into a table of contents, on GitHub only, with a small Contents box under every heading. A pre-commit hook and a workflow keep it up to date. With `markdown_toc=true`. See [Table of contents](#table-of-contents). | [Wikipedia: table of contents](https://en.wikipedia.org/wiki/Table_of_contents) |
 |  | **Scripts** | `scripts/` runs the common jobs: every check, push and wait for CI, release, template update. Each stops at the first failing step and lists the steps it didn't run. See [Release workflow](#release-workflow) and [By hand](#by-hand). | [gh run watch](https://cli.github.com/manual/gh_run_watch) |
+|  | **Dev container** (optional) | Runs the project in Docker: Debian, uv and the VS Code extensions, with only the project folder inside. VS Code's "Reopen in Container" and GitHub Codespaces use it. With `use_devcontainer=true`. See [Dev container](#dev-container). | [Spec](https://containers.dev) · [VS Code](https://code.visualstudio.com/docs/devcontainers/containers) · [CLI](https://github.com/devcontainers/cli) · [Wikipedia: OS-level virtualization](https://en.wikipedia.org/wiki/OS-level_virtualization) |
 | Release | **bump-my-version** | Raises the version number in pyproject.toml and `__init__.py`, commits and tags it. | [Docs](https://callowayproject.github.io/bump-my-version/) · [GitHub](https://github.com/callowayproject/bump-my-version) · [Wikipedia: software versioning](https://en.wikipedia.org/wiki/Software_versioning) |
 |  | **twine** | Checks the built package's metadata the way PyPI does, like whether the README renders. CI runs it on every push with `uvx`, so it isn't a dev dependency. | [Docs](https://twine.readthedocs.io) · [GitHub](https://github.com/pypa/twine) |
 |  | **git-cliff** | Writes `CHANGELOG.md` from the commit messages. bump-my-version runs it, so the changelog is part of the release commit. | [Home](https://git-cliff.org) · [GitHub](https://github.com/orhun/git-cliff) · [Wikipedia: changelog](https://en.wikipedia.org/wiki/Changelog) |
@@ -140,6 +144,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -180,6 +185,7 @@ The diagrams use three kinds of boxes:
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -285,6 +291,7 @@ Read it from the top:
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -325,6 +332,7 @@ flowchart LR
   cj[".cruft.json"]:::file --> cruft("cruft"):::tool
   wfs[".github/workflows/"]:::file --> actions{{"GitHub Actions"}}:::service
   dpb[".github/dependabot.yml"]:::file --> dep{{"Dependabot"}}:::service
+  dcj[".devcontainer/"]:::file --> devc{{"Docker, VS Code<br>and Codespaces"}}:::service
   scr["scripts/"]:::file --> steps("check, ship, release,<br>template update"):::tool
 
   classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
@@ -350,6 +358,7 @@ flowchart LR
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -416,6 +425,7 @@ flowchart TB
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -492,6 +502,7 @@ sequenceDiagram
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -553,6 +564,7 @@ The section [Staying in sync with the template](#staying-in-sync-with-the-templa
   - [First-time setup after generation](#first-time-setup-after-generation)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -583,6 +595,7 @@ The section [Staying in sync with the template](#staying-in-sync-with-the-templa
   - [First-time setup after generation](#first-time-setup-after-generation)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -624,6 +637,7 @@ The template only ships an empty starting changelog, and git-cliff writes the re
   - [First-time setup after generation](#first-time-setup-after-generation)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -655,6 +669,7 @@ The template only ships an empty starting changelog, and git-cliff writes the re
 | `spell_languages`       | `en`                  | `en,sv` adds the Swedish dictionary. See [Spell checking](#spell-checking) |
 | `copilot_commit_messages` | `true`              | Instructions for Copilot's commit messages. See [Commit messages](#commit-messages) |
 | `markdown_toc`          | `false`               | `true` adds the table of contents script, its hook and workflow, and a `[TOC]` in the README. See [Table of contents](#table-of-contents) |
+| `use_devcontainer`      | `false`               | `true` adds `.devcontainer/`, so VS Code and Codespaces open the project in Docker. See [Dev container](#dev-container) |
 
 A pre-generation hook checks the answers before any file is written:
 
@@ -673,6 +688,7 @@ default_context:
   github_username: "yourname"
   spell_languages: "en,sv"
   markdown_toc: "true"
+  use_devcontainer: "true"
 ```
 
 The template keeps neutral defaults for everyone else. You still see every question, with your answers filled in. `--no-input` takes them as they are.
@@ -692,6 +708,7 @@ The template keeps neutral defaults for everyone else. You still see every quest
   - **First-time setup after generation**
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -755,6 +772,7 @@ Find the folder with `git config --show-origin --get-all core.hooksPath`.
 - [Usage](#usage)
 - **Project layout**
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -793,6 +811,7 @@ mypackage/
 ├── docs/                   optional, with mkdocs
 ├── private/                your own files, kept out of git
 ├── scripts/                check, ship, release and template-update
+├── .devcontainer/          optional: Dockerfile, devcontainer.json, post-create.sh
 └── .github/, .vscode/ and the other tool settings
 ```
 
@@ -834,6 +853,7 @@ Its advice on code still holds: avoid circular imports, hidden coupling and glob
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -905,6 +925,7 @@ Run all of them by hand with `uv run pre-commit run --all-files`, or with `scrip
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -963,6 +984,7 @@ A project that really needs a banned package removes its line there, or adds `# 
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1010,6 +1032,7 @@ A function that raises needs `Raises:`.
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1056,6 +1079,7 @@ If a module needs an optional dependency that isn't installed, add its path to `
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1104,6 +1128,7 @@ Doctests count too, so a high number doesn't prove the important code is tested.
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1152,6 +1177,7 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1204,6 +1230,7 @@ The template follows its advice:
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1260,6 +1287,7 @@ A CI step fails the Dependabot PR until the two versions match, and says what to
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1310,6 +1338,7 @@ Fix by adding or removing the dependency, with `uv add` or `uv remove`. For a fa
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1360,6 +1389,7 @@ For every repo on your Mac, including ones not made from initi8, also list them 
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1409,6 +1439,7 @@ GitHub offers it for public repos only. In a private repo, the people who can se
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1481,6 +1512,7 @@ To fix a bad message:
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1534,6 +1566,7 @@ A broken package then fails on the push that broke it, not at the release.
   - **Python versions**
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1584,6 +1617,7 @@ When a new Python version comes out, change it there. The next template update a
   - [Python versions](#python-versions)
   - **Typed package**
   - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1631,6 +1665,7 @@ hatchling puts it in the wheel by itself.
   - [Python versions](#python-versions)
   - [Typed package](#typed-package)
   - **Editor settings**
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1650,6 +1685,60 @@ hatchling puts it in the wheel by itself.
 ruff checks the Python files anyway. EditorConfig makes editors start out right in YAML, JSON, TOML and Markdown too.
 Markdown keeps trailing spaces, since two spaces at the end of a line are a line break there.
 
+## Dev container
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- **Dev container**
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+With `use_devcontainer=true`, a project gets `.devcontainer/`. VS Code and GitHub Codespaces can then run the project inside a Docker container instead of on your Mac.
+
+- **What's inside:** Debian 13 with git, a user named `vscode`, and uv. uv installs the Python version `pyproject.toml` asks for on the first sync. VS Code installs the same extensions as in `.vscode/extensions.json` inside the container.
+- **What it can see:** only the project folder. Not your home folder, not `~/.config`, not your other projects. That makes it a boundary for coding agents: a command the agent runs in the container can't read what isn't in it.
+- **What it still shares:** VS Code forwards your git sign-in and SSH agent into the container, so you can push from it. An agent in there can push too. Your `~/.gitconfig` is copied in.
+
+**To open it:** install Docker Desktop and VS Code's Dev Containers extension. Open the project, then run **Dev Containers: Reopen in Container** from the command palette. The first time takes a few minutes. After that it opens in seconds. On GitHub: **Code → Codespaces → Create codespace**.
+
+**How it fits with the `.venv` on your Mac:** the container gets its own `.venv`, as a Docker volume on top of the project's. Your Mac's `.venv` has macOS programs in it, which can't run in Linux. So each side keeps its own, and neither breaks the other.
+
+**Git hooks:** a project cloned on your Mac keeps its hooks. In the container they find pre-commit in the container's `.venv`. A fresh clone, like in Codespaces, gets them installed by `.devcontainer/post-create.sh`. With a global `core.hooksPath`, the hooks folder is on your Mac, not in the container. Commits made in the container then skip the checks, and the setup says so. Run `scripts/check.sh` before you push.
+
+Dependabot keeps the two images in the `Dockerfile` up to date: the Debian base and uv. The setting changes nothing in CI. The project's workflows run as before.
+
+| File | What it does |
+|------|--------------|
+| `.devcontainer/Dockerfile` | The image: the devcontainers Debian base, with uv copied in from Astral's image |
+| `.devcontainer/devcontainer.json` | How VS Code runs it: the user, the `.venv` volume, the extensions, and what to run once it's created |
+| `.devcontainer/post-create.sh` | Runs once, when the container is created: `uv sync --all-extras`, and the git hooks if there are none |
+
+To add a dev container to an existing project, run the template update with the new answer:
+
+```bash
+uvx cruft update --variables-to-update '{"use_devcontainer": "true"}'
+```
+
 ## Private folder
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1662,6 +1751,7 @@ Markdown keeps trailing spaces, since two spaces at the end of a line are a line
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - **Private folder**
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1704,6 +1794,7 @@ It only exists on your machine, so put conclusions that matter to others in the 
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - **Integration tests**
 - [Spell checking](#spell-checking)
@@ -1751,6 +1842,7 @@ RUN_INTEGRATION_TESTS=1 uv run pytest tests/integration --no-cov
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - **Spell checking**
@@ -1788,6 +1880,7 @@ Use it for projects with Swedish APIs, field names or documentation.
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1841,6 +1934,7 @@ This table is a summary, not legal advice. For work code, check your organizatio
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1907,6 +2001,7 @@ Good to know about the boxes:
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1947,6 +2042,7 @@ It needs a GitHub Copilot subscription and the Copilot Chat extension, which VS 
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1998,6 +2094,7 @@ The release commit is a `chore`, so it passes the commit message check and doesn
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2034,6 +2131,7 @@ No API tokens needed.
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2067,6 +2165,7 @@ cruft compares that commit with the newest one in initi8, and turns the differen
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2145,6 +2244,7 @@ Good to know:
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2214,6 +2314,7 @@ Good to know:
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2223,6 +2324,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
@@ -2236,6 +2338,46 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
+  - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
+  - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Dev container
+
+- New option `use_devcontainer`, off by default. `true` adds `.devcontainer/`: a Dockerfile with Debian and uv, `devcontainer.json`, and a setup script. VS Code's "Reopen in Container" and GitHub Codespaces use it. See [Dev container](#dev-container).
+- The container sees only the project folder, so a coding agent in it can't read your home folder. It has its own `.venv` in a Docker volume, so your Mac's `.venv` keeps working.
+- Dependabot updates the Debian and uv images, and initi8's CI builds the container and runs the tests inside it.
+
+Existing projects: nothing changes. To get the dev container: `uvx cruft update --variables-to-update '{"use_devcontainer": "true"}'`.
+
 ### v0.25.1 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2248,6 +2390,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2257,6 +2400,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.25.1 — 2026-12-02**
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
@@ -2286,6 +2430,7 @@ Existing projects: nothing to do. Only initi8's README changed.
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2295,6 +2440,7 @@ Existing projects: nothing to do. Only initi8's README changed.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - **v0.25.0 — 2026-12-02**
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
@@ -2324,6 +2470,7 @@ Existing projects: after the update, run `uv run ruff check`. It lists any `impo
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2333,6 +2480,7 @@ Existing projects: after the update, run `uv run ruff check`. It lists any `impo
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - **v0.24.0 — 2026-12-02**
@@ -2370,6 +2518,7 @@ Changes from before the first release are in [before-v0.19.0.md](docs/releases/b
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2392,7 +2541,6 @@ For both, 1 is the one to pick first: most important, or quickest.
 
 | Priority | Effort | Idea | Why |
 |----------|--------|------|-----|
-| 2 | 1 | An optional dev container: `use_devcontainer`, one `.devcontainer/devcontainer.json` with Python and uv | A boundary for coding agents: inside the container they only see the project, never your home folder or the secrets kept outside it. Also Codespaces and VS Code's "Reopen in Container", with every tool in place. Changes nothing when off, and leaves CI as it is. Do it before the Docker deployment option, so both share one base image. See [Shared environment](#shared-environment). |
 | 2 | 2 | Setup checklist: `SETUP.md` built from the chosen options, a workflow that turns its steps into issues on the first push, and a `gh` setup script that does the steps with an API, closes their issues, and checks the rest | Every new project needs a few one-time settings, and missing one breaks things quietly. `SETUP.md` works on any host. Where a handler exists, its steps become issues that can be closed as done or as not planned. |
 | 2 | 2 | Create the GitHub App from a manifest: a small script that opens the form with the permissions filled in, and stores the App's client ID and key as repo variables and secrets with `gh` | Today the App is created by hand, see [Automatically, every week](#automatically-every-week). With a manifest it's a few clicks, for you and for anyone else who uses initi8. |
 | 2 | 2 | Push a template release to every project at once: after an initi8 release, a workflow lists the repos the App is installed on, and starts their Template update workflow | Projects get a release the same day, not on the next Monday. Needs the App. |
@@ -2422,7 +2570,7 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 3 | 3 | Project sizes: a `project_size` choice of simple, medium or complex | A small package shouldn't carry the structure of a big application, and a big one needs more than a small package. See [Project sizes](#project-sizes). |
 | 3 | 3 | Migration paths from a smaller size to a bigger one | A project that starts small can grow without starting over. See [Growing a project](#growing-a-project). Depends on project sizes. |
 | 3 | 3 | Deployment options: Docker, and Kubernetes or other targets | Services, like a FastAPI app, need an image and a way to run it. See [Deployment](#deployment). |
-| 3 | 3 | One shared environment for development, CI and deployment, built on the dev container | The same container in CI on any platform, and as the base of the deployed image. Depends on the dev container. See [Shared environment](#shared-environment). |
+| 3 | 3 | One shared environment for development, CI and deployment, built on the dev container | The same container in CI on any platform, and as the base of the deployed image. The dev container is done. Its `Dockerfile` becomes the `dev` stage. See [Shared environment](#shared-environment). |
 | 3 | 3 | Publishing skeleton: every publish target ships switched off, with an instruction page. Turn one on with a secret and a repository variable | Adding a target becomes: follow the page, add the secret, flip the variable. No code changes. See [Publishing targets](#publishing-targets). |
 | 3 | 3 | Project bootstrap with OpenTofu: GitHub repo settings, registry repository and cloud OIDC trust, created once | Automates the manual setup steps this README lists. See [Publishing targets](#publishing-targets). |
 | 3 | 3 | Accepted issues that follow the repo, as a `meta` branch with its own history: issues, TODO, wiki pages, milestones and tasks as files. A script or the dev container checks it out next to the code with `git worktree add .meta meta`, so `git pull` brings both. Issues and the wiki on GitHub become synced views, with the same mechanism as releases and the setup checklist. Compare with git-issue's nested `.issues` repository and git-bug's own refs first | Reports arrive on the platform, but once accepted, an item is project knowledge. A branch moves with every clone and mirror, needs no server changes, and CI can ignore it, so meta commits never start the code checks. |
@@ -2452,6 +2600,7 @@ For both, 1 is the one to pick first: most important, or quickest.
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2650,6 +2799,7 @@ An OpenTofu module template would follow the registry's rules from the start: a 
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2700,6 +2850,7 @@ When you change the template:
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2741,6 +2892,7 @@ Generated projects get `check.sh`, `ship.sh`, their own `release.sh`, and `templ
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2838,6 +2990,7 @@ Release when a set of changes is done and CI is green, not after every commit.
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2890,7 +3043,7 @@ They run in two places.
 | Test project | Python | Options |
 |--------------|--------|---------|
 | defaults | 3.11 | the defaults in `cookiecutter.json` |
-| everything on | 3.15 | Apache-2.0, mkdocs, integration tests, Swedish, no Copilot instructions |
+| everything on | 3.15 | Apache-2.0, mkdocs, integration tests, Swedish, no Copilot instructions, table of contents, dev container. The dev container is built and started with the devcontainer CLI, and the tests run inside it |
 | internal | 3.12 | Proprietary, integration tests, Swedish |
 | copyleft and docs | 3.13 | GPL-3.0-or-later, mkdocs |
 | EUPL, hyphenated name | 3.14 | `project_slug=my-generated`, so `package_name` is `my_generated`. EUPL-1.2, no Copilot instructions, `python_requires=>=3.13` |

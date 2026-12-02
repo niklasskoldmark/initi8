@@ -30,6 +30,10 @@
     "false",
     "true"
   ],
+  "use_devcontainer": [
+    "false",
+    "true"
+  ],
   "_python_newest": "3.15",
   "_copy_without_render": [],
   "__prompts__": {
@@ -50,6 +54,11 @@
       "__prompt__": "Tables of contents from [TOC] in Markdown files, with a box under every heading",
       "false": "No",
       "true": "Yes: the README starts with one, and the script, hook and workflow are added"
+    },
+    "use_devcontainer": {
+      "__prompt__": "A dev container: VS Code and Codespaces open the project in Docker, with uv and every tool in place",
+      "false": "No",
+      "true": "Yes: .devcontainer/ with a Dockerfile and devcontainer.json"
     },
     "license": {
       "__prompt__": "License (see the License section in the initi8 README)",

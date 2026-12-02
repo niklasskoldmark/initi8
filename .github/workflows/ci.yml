@@ -248,7 +248,7 @@ jobs:
           - name: defaults
             context: '{"project_slug": "updated"}'
           - name: everything on
-            context: '{"project_slug": "updated", "license": "Apache-2.0", "use_mkdocs": "true", "use_integration_tests": "true", "spell_languages": "en,sv", "copilot_commit_messages": "false", "markdown_toc": "true"}'
+            context: '{"project_slug": "updated", "license": "Apache-2.0", "use_mkdocs": "true", "use_integration_tests": "true", "spell_languages": "en,sv", "copilot_commit_messages": "false", "markdown_toc": "true", "use_devcontainer": "true"}'
 
     env:
       CONTEXT: ${{ matrix.context }}
@@ -323,7 +323,7 @@ jobs:
             options: ""
           - name: everything on
             python: "3.15"
-            options: "license=Apache-2.0 use_mkdocs=true use_integration_tests=true spell_languages=en,sv copilot_commit_messages=false markdown_toc=true"
+            options: "license=Apache-2.0 use_mkdocs=true use_integration_tests=true spell_languages=en,sv copilot_commit_messages=false markdown_toc=true use_devcontainer=true"
           - name: internal
             python: "3.12"
             options: "license=Proprietary use_integration_tests=true spell_languages=en,sv"
@@ -426,6 +426,17 @@ jobs:
         run: |
           find . -name "*.md" -not -path "./.venv/*" -print0 | xargs -0 python3 "$GITHUB_WORKSPACE/.github/scripts/markdown_toc.py" --details --sections
           find . -name "*.md" -not -path "./.venv/*" -print0 | xargs -0 python3 "$GITHUB_WORKSPACE/.github/scripts/markdown_toc.py" --check --details --sections
+
+      # Only when use_devcontainer is on. Builds the image, starts the container, and runs the tests inside it.
+      - name: Dev container
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          if [ ! -d .devcontainer ]; then
+            echo "No dev container in this project."
+            exit 0
+          fi
+          npx --yes @devcontainers/cli@0.91.0 up --workspace-folder .
+          npx --yes @devcontainers/cli@0.91.0 exec --workspace-folder . uv run pytest --tb=short -q
 
       # Only when use_mkdocs is on. hashFiles can't see outside the checkout, so the shell checks instead.
       - name: Docs build

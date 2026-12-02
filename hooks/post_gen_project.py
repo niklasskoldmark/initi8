@@ -88,6 +88,22 @@ if "{{cookiecutter.markdown_toc}}" != "true":  # noqa: PLR0133  rendered by cook
     scripts.rmdir()
 
 # ------------------------------------------------------------------------------
+# Dev container — the folder, and its Dependabot entry, only when chosen.
+# It gets the same extensions as .vscode/extensions.json, so VS Code installs them inside the container too.
+# ------------------------------------------------------------------------------
+if "{{cookiecutter.use_devcontainer}}" == "true":  # noqa: PLR0133  rendered by cookiecutter
+  devcontainer_path = ROOT / ".devcontainer" / "devcontainer.json"
+  devcontainer = json.loads(devcontainer_path.read_text(encoding="utf-8"))
+  recommendations = json.loads((ROOT / ".vscode" / "extensions.json").read_text(encoding="utf-8"))["recommendations"]
+  devcontainer["customizations"]["vscode"]["extensions"] = recommendations
+  devcontainer_path.write_text(json.dumps(devcontainer, indent=2) + "\n", encoding="utf-8")
+else:
+  shutil.rmtree(ROOT / ".devcontainer")
+  dependabot_path = ROOT / ".github" / "dependabot.yml"
+  dependabot = dependabot_path.read_text(encoding="utf-8")
+  dependabot_path.write_text(dependabot[: dependabot.index('\n  - package-ecosystem: "docker"')], encoding="utf-8")
+
+# ------------------------------------------------------------------------------
 # License — keep the chosen text as LICENSE, drop the others.
 # ------------------------------------------------------------------------------
 LICENSES = ROOT / ".licenses"
