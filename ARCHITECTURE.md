@@ -359,6 +359,7 @@ Mistakes that got past the checks once. Each one is now guarded by a test or a c
 | A Mermaid hexagon, `{{"..."}}`, in a template file is Jinja syntax, so cookiecutter replaced it and broke the diagram | Wrap it in `{% raw %}` and `{% endraw %}` | `test_architecture_md` |
 | The new import cycle check failed sweidentipy's template update, on SQLModel tables that point at each other | Try a new check on a real project before releasing it. Imports under `TYPE_CHECKING` never run, so the check skips them | `test_import_rules_forbid_cycles_in_the_package` |
 | A template update left `cspell.config.yaml.rej` in sweidentipy, and it was merged. The PR listed it, but nothing failed | Fail on any `.rej` file, in pre-commit and in CI | `test_rej_files_fail_ci_and_pre_commit` |
+| The v0.37.1 line was added to sweidentipy's `pyproject.toml` by hand before its update. The template's version also had a comment line, so the update left a `.rej` | Don't apply a template change by hand. Wait for the update, or copy the template's lines exactly, comments included | The `.rej` check in pre-commit and CI |
 
 ## Cleanup candidates
 
