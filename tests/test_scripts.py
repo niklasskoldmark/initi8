@@ -2,9 +2,14 @@
 
 import json
 from pathlib import Path
+import re
 import subprocess
+import threading
+import urllib.error
+import urllib.request
 
 from conftest import ROOT, load
+import pytest
 
 blocks = load("{{cookiecutter.project_slug}}/.github/scripts/template_blocks.py", "template_blocks")
 
@@ -192,3 +197,72 @@ def test_setup_says_false_for_a_paid_step_on_a_public_repo():
   gh, _calls = fake_gh({("api", "repos/me/tool", "--jq", ".visibility"): (True, "public\n")})
   _done, report = setup.check(gh, "me/tool", setup.steps(step("codeql")), apply=False)
   assert report[0].startswith("FALSE")
+
+
+app = load("{{cookiecutter.project_slug}}/.github/scripts/github_app.py", "github_app")
+
+
+def test_github_app_asks_only_for_what_template_updates_need():
+  described = app.manifest("me-template-updates", "me/tool", "http://127.0.0.1:5000/done")
+  assert described["default_permissions"] == {"contents": "write", "pull_requests": "write", "workflows": "write", "issues": "write"}
+  assert described["hook_attributes"]["active"] is False
+  assert described["public"] is False
+  assert described["redirect_url"] == "http://127.0.0.1:5000/done"
+
+
+def test_github_app_waits_for_the_code_with_the_right_state():
+  # Straight to 127.0.0.1, past any proxy in the environment.
+  direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+  def browser(url) -> None:
+    def visit() -> None:
+      page = direct.open(url, timeout=10).read().decode()
+      found = re.search(r"state=([\w-]+)", page)
+      assert found
+      state = found.group(1)
+      assert "&quot;workflows&quot;" in page
+      with pytest.raises(urllib.error.HTTPError, match="400"):
+        direct.open(f"{url}done?state=forged&code=wrong", timeout=10)
+      direct.open(f"{url}done?state={state}&code=right", timeout=10).read()
+
+    threading.Thread(target=visit).start()
+
+  assert app.wait_for_code("me/tool", "me-template-updates", None, open_page=browser) == "right"
+
+
+def test_github_app_keeps_the_key_readable_only_by_you(tmp_path):
+  folder = tmp_path / "github-app"
+  app.save({"slug": "me-updates", "client_id": "Iv1.abc", "id": 7, "pem": "not a real key"}, folder)
+  assert (folder / "me-updates.pem").stat().st_mode & 0o777 == 0o600
+  assert folder.stat().st_mode & 0o777 == 0o700
+  assert "not a real key" not in (folder / "app.json").read_text(encoding="utf-8")
+  assert app.load(folder)["client_id"] == "Iv1.abc"
+
+
+def test_github_app_sends_the_key_through_input_not_the_command_line(tmp_path):
+  key = tmp_path / "me-updates.pem"
+  key.write_text("not a real key", encoding="utf-8")
+  calls = []
+
+  def gh(arguments, given) -> tuple[bool, str]:
+    calls.append((arguments, given))
+    return True, ""
+
+  assert app.connect(gh, {"client_id": "Iv1.abc", "key": str(key)})
+  assert (["variable", "set", "TEMPLATE_UPDATE_APP_CLIENT_ID", "--body", "Iv1.abc"], None) in calls
+  assert (["secret", "set", "TEMPLATE_UPDATE_APP_KEY"], "not a real key") in calls
+  assert not any("not a real key" in argument for arguments, _given in calls for argument in arguments)
+
+
+def test_github_app_reuses_the_app_made_before(tmp_path, monkeypatch):
+  monkeypatch.setattr(app, "FOLDER", tmp_path)
+  app.save({"slug": "me-updates", "client_id": "Iv1.abc", "id": 7, "pem": "not a real key"})
+  opened = []
+  monkeypatch.setattr(app.webbrowser, "open", opened.append)
+  monkeypatch.setattr(app, "wait_for_code", lambda *_arguments: pytest.fail("made a new App"))
+
+  def gh(arguments, _given) -> tuple[bool, str]:
+    return True, "me/tool\n" if arguments[0] == "repo" else ""
+
+  assert app.main([], gh) == 0
+  assert opened == ["https://github.com/apps/me-updates/installations/new"]

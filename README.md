@@ -2114,7 +2114,19 @@ If the project isn't on the newest release yet, what happens next depends on the
 
 Why not the workflow's own token? GitHub's built-in token may never change files in `.github/workflows/`. No setting changes that: it stops a workflow from rewriting workflows, itself included. Most template releases touch a workflow, so an update pushed with it would be refused.
 
-**The GitHub App** is the better choice. Nothing expires, and nothing is tied to your personal account. Create it once, and install it on every project:
+**The GitHub App** is the better choice. Nothing expires, and nothing is tied to your personal account. Create it once, and install it on every project. The script does it, in each project:
+
+```bash
+scripts/github-app.sh
+```
+
+- **The first time,** it opens GitHub's page for a new App, with the name and the permissions filled in: Contents, Pull requests, Workflows and Issues, read and write. The webhook is off, and only your account can install it. You click **Create GitHub App**. GitHub sends a code back to a small web server the script runs on your computer, at 127.0.0.1. The script swaps the code for the App's client ID and private key, with `gh`.
+- **It keeps them** in `~/.config/initi8/github-app/`, readable only by you, outside every project. So your next project reuses the same App. The key is never printed.
+- **Every time,** it stores the client ID as the variable `TEMPLATE_UPDATE_APP_CLIENT_ID` and the key as the secret `TEMPLATE_UPDATE_APP_KEY` in the repo, and opens the page where you install the App on it.
+
+Options: `--name` for another name than `<owner>-template-updates`, `--org` to create it for an organization, and `--new` for a second App. This is GitHub's [App manifest flow](https://docs.github.com/en/apps/sharing-github-apps/registering-a-github-app-from-a-manifest). It must finish within an hour, which the script does in one go.
+
+The same by hand:
 
 1. On GitHub: your profile picture → **Settings** → **Developer settings** → **GitHub Apps** → **New GitHub App**.
 2. **GitHub App name**: something unique, like `yourname-template-updates`. **Homepage URL**: your initi8 fork, or any of your repos.
@@ -2410,8 +2422,14 @@ A project gets a release through the Template update workflow, or by hand with `
 - `SETUP.md` gets a step for CodeQL code scanning. `scripts/setup.sh` turns on GitHub's default setup where the plan allows it. See [Setup checklist](#setup-checklist).
 - On a private repo, push protection and CodeQL show NOT AVAILABLE instead of FALSE: GitHub only offers them for free on public repos.
 
+#### The GitHub App in a few clicks (R2)
+
+- `scripts/github-app.sh` creates the GitHub App for template updates from a manifest: it opens GitHub's page with the name and permissions filled in, and you click Create. It stores the client ID and the key in the repo, and opens the page to install the App. See [Automatically, every week](#automatically-every-week).
+- It keeps the App's key in `~/.config/initi8/github-app/`, readable only by you, so the next project reuses the same App. The key is never printed, and goes to `gh` through its input, never on the command line.
+
 Existing projects: the update changes `ci.yml` and `.pre-commit-config.yaml`, and adds `code-scanning.yml` and `.github/cspell-cli.yaml`. Words your project uses but its `cspell.config.yaml` lacks now fail pre-commit and CI. `scripts/template-update.sh` stops at pre-commit and lists them. Add the real ones to `words:`, then run `scripts/template-update.sh --continue`. `SETUP.md` is the project's own, so a project that has one gets the CodeQL step only if you add this line under Security:
 `- [ ] **CodeQL code scanning** (setup:codeql): GitHub analyzes the code for security bugs on every push and pull request. Free for public repos.`
+Then run `scripts/github-app.sh` once per project, to replace the "template updates" step's issue with automatic pull requests.
 
 ### v0.35.1 — 2026-12-02
 

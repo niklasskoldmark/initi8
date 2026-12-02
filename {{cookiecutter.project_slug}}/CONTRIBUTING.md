@@ -23,6 +23,7 @@ The scripts in `scripts/` run the common jobs. Each one stops at the first step 
 | Script | What it does |
 |--------|--------------|
 | `scripts/setup.sh` | Does the one-time GitHub settings in `SETUP.md` that it can, and ticks the boxes of the ones that are done |
+| `scripts/github-app.sh` | Creates the GitHub App for template updates, or connects the one you made before, and stores it in this repo |
 | `scripts/check.sh` | Every check on all files, like CI |
 | `scripts/ship.sh` | Pushes main, and waits for CI on that commit |
 | `scripts/release.sh [patch\|minor\|major]` | Waits for CI, raises the version, writes `CHANGELOG.md`, pushes the tag and creates the GitHub release. The release starts the Publish workflow, which uploads to PyPI |

@@ -16,5 +16,11 @@
 - `SETUP.md` gets a step for CodeQL code scanning. `scripts/setup.sh` turns on GitHub's default setup where the plan allows it. See [Setup checklist](../../README.md#setup-checklist).
 - On a private repo, push protection and CodeQL show NOT AVAILABLE instead of FALSE: GitHub only offers them for free on public repos.
 
+## The GitHub App in a few clicks (R2)
+
+- `scripts/github-app.sh` creates the GitHub App for template updates from a manifest: it opens GitHub's page with the name and permissions filled in, and you click Create. It stores the client ID and the key in the repo, and opens the page to install the App. See [Automatically, every week](../../README.md#automatically-every-week).
+- It keeps the App's key in `~/.config/initi8/github-app/`, readable only by you, so the next project reuses the same App. The key is never printed, and goes to `gh` through its input, never on the command line.
+
 Existing projects: the update changes `ci.yml` and `.pre-commit-config.yaml`, and adds `code-scanning.yml` and `.github/cspell-cli.yaml`. Words your project uses but its `cspell.config.yaml` lacks now fail pre-commit and CI. `scripts/template-update.sh` stops at pre-commit and lists them. Add the real ones to `words:`, then run `scripts/template-update.sh --continue`. `SETUP.md` is the project's own, so a project that has one gets the CodeQL step only if you add this line under Security:
 `- [ ] **CodeQL code scanning** (setup:codeql): GitHub analyzes the code for security bugs on every push and pull request. Free for public repos.`
+Then run `scripts/github-app.sh` once per project, to replace the "template updates" step's issue with automatic pull requests.

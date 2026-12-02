@@ -17,7 +17,7 @@ This file is the project's own: template updates skip it.
 
 ## Template updates
 
-- [ ] **A GitHub App or a token for template updates** (setup:template-updates): without one, the weekly Template update workflow can only open an issue. GitHub's own token can't change workflow files. Create the App or the token as the initi8 README says, under "Automatically, every week". `scripts/setup.sh` checks for the variable `TEMPLATE_UPDATE_APP_CLIENT_ID` or the secret `TEMPLATE_UPDATE_TOKEN`.
+- [ ] **A GitHub App or a token for template updates** (setup:template-updates): without one, the weekly Template update workflow can only open an issue. GitHub's own token can't change workflow files. Run `scripts/github-app.sh`: it creates the App the first time, stores it in this repo, and opens the page to install it. `scripts/setup.sh` checks for the variable `TEMPLATE_UPDATE_APP_CLIENT_ID` or the secret `TEMPLATE_UPDATE_TOKEN`.
 {%- if cookiecutter.license != "Proprietary" %}
 
 ## Publishing
