@@ -7,10 +7,13 @@ name: Template update
 # - Neither: it opens an issue with the commands to run the update by hand.
 #   GitHub's built-in token may never change workflow files, and most template updates do.
 # The initi8 README explains how to set up either one, under "Automatically, every week".
+# initi8's Release workflow can also start it right after a release, with the event initi8-release.
 on:
   schedule:
     - cron: "23 4 * * 1"
   workflow_dispatch:
+  repository_dispatch:
+    types: [initi8-release]
 
 permissions: {}
 

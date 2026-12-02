@@ -33,4 +33,10 @@
 - Existing projects: `SETUP.md` is your own, so add this line yourself, then run `scripts/setup.sh`:
   `- [ ] **Auto-merge** (setup:auto-merge): Dependabot's and the template update's pull requests merge once "CI passed" is green.`
 
-Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it. It also adds the CI passed job to `ci.yml`, the Auto-merge workflow, and `.github/rulesets/`.
+## A release reaches every project right away (R3)
+
+- initi8's Release workflow starts the Template update workflow in every project the GitHub App is installed on, right after it creates the GitHub Release. Before, projects found a release on Monday.
+- The Template update workflow also starts on the event `initi8-release`.
+- Needs the App's credentials in initi8 too. See [Releasing initi8](../../README.md#releasing-initi8). Without them, nothing changes.
+
+Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it. It also adds the CI passed job to `ci.yml`, the Auto-merge workflow, and `.github/rulesets/`. `template-update.yml` gets the `initi8-release` event.

@@ -261,6 +261,8 @@ def test_template_update_workflow(generate):
   assert "permission-workflows: write" in workflow
   assert "secrets.TEMPLATE_UPDATE_TOKEN" in workflow
   assert "gh issue create" in workflow
+  # initi8's Release workflow starts it right after a release.
+  assert "types: [initi8-release]" in workflow
 
 
 def test_scripts(generate):
@@ -313,3 +315,15 @@ def test_python_versions(generate, oldest):
   assert classifiers == versions
   ci = (project / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
   assert "python-version: [" + ", ".join(f'"{v}"' for v in versions) + "]" in ci
+
+
+def test_initi8_release_starts_the_template_updates():
+  workflow = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
+  projects = workflow.split("\n  projects:\n")[1]
+  # Only after a real release, and only with the App's credentials.
+  assert "github.event_name == 'push' && vars.TEMPLATE_UPDATE_APP_CLIENT_ID != ''" in projects
+  assert "event_type=initi8-release" in projects
+  # The token can send the event, and nothing more.
+  assert [line.strip() for line in projects.splitlines() if "permission-" in line] == [
+    "permission-contents: write  # what a repository_dispatch needs, and all this token can do"
+  ]

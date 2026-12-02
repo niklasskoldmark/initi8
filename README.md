@@ -2387,6 +2387,7 @@ Good to know:
 - If cruft can't merge a part, the pull request lists the files. A `.rej` file holds the part that didn't fit. A file with conflict markers has both versions in it. Check out the branch, fix them, delete the `.rej` files and push.
 - If the branch `template-update` already exists, the workflow does nothing. Merge or close the open pull request first, and delete the branch.
 - A manual run and the Monday run never run at the same time. The second one waits for the first.
+- initi8's Release workflow can start it right after a release, for every project the App is installed on. See [Releasing initi8](#releasing-initi8).
 - `CHANGELOG.md` is never touched, if the project was created with `--skip CHANGELOG.md`. For an older project, add `"skip": ["CHANGELOG.md"]` to `.cruft.json` once, at the top level next to `"template"`.
 - A new template variable gets its default value. If you want another value, update by hand with `--variables-to-update`, as below.
 
@@ -2667,7 +2668,13 @@ A project gets a release through the Template update workflow, or by hand with `
 - Existing projects: `SETUP.md` is your own, so add this line yourself, then run `scripts/setup.sh`:
   `- [ ] **Auto-merge** (setup:auto-merge): Dependabot's and the template update's pull requests merge once "CI passed" is green.`
 
-Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it. It also adds the CI passed job to `ci.yml`, the Auto-merge workflow, and `.github/rulesets/`.
+#### A release reaches every project right away (R3)
+
+- initi8's Release workflow starts the Template update workflow in every project the GitHub App is installed on, right after it creates the GitHub Release. Before, projects found a release on Monday.
+- The Template update workflow also starts on the event `initi8-release`.
+- Needs the App's credentials in initi8 too. See [Releasing initi8](#releasing-initi8). Without them, nothing changes.
+
+Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it. It also adds the CI passed job to `ci.yml`, the Auto-merge workflow, and `.github/rulesets/`. `template-update.yml` gets the `initi8-release` event.
 
 ### v0.36.0 — 2026-12-02
 
@@ -3023,7 +3030,15 @@ Use `patch` for fixes, and `major` for changes a project has to act on. The scri
 5. commits everything as `chore(release): v0.22.0` and tags it.
 
 The tag push starts the **Release** workflow. It creates the GitHub Release: the notes from `docs/releases/v0.22.0.md`, then every commit in the release, sorted by git-cliff.
-The next Monday, every project's Template update workflow brings the release in, and links to its Release page.
+Then it starts the Template update workflow in every project the GitHub App is installed on, so they get the release right away. Without the App, they find it the next Monday. Either way, the update links to the Release page.
+
+**To push a release to every project,** initi8 needs the App's credentials too. Run this once, in your initi8 clone:
+
+```bash
+python3 "{{cookiecutter.project_slug}}/.github/scripts/github_app.py"
+```
+
+It reuses the App you made for your projects, and stores its variable and secret in initi8. It also opens the page to install the App. initi8 itself doesn't need it, so leave initi8 out. The Release workflow asks for a token with only Contents, enough to send each project a `repository_dispatch` event. A project that can't be reached gets a warning on the run, not a failure.
 
 The notes live in the repo, because GitHub's Releases aren't part of git: a clone or a move to another host doesn't bring them. Tags and `docs/releases/` do. The GitHub Release is only a view of them.
 To create or update the Release for an older tag, run the workflow by hand: `gh workflow run release.yml -f tag=v0.21.0`. Only the newest tag is marked Latest.
@@ -3046,7 +3061,8 @@ flowchart LR
   tag -- "push starts" --> wf
   file -- "notes" --> wf
   wf -- "creates" --> rel
-  tag -- "next Monday" --> upd
+  wf -- "starts it, with the App" --> upd
+  tag -- "or next Monday" --> upd
   upd -- "links to" --> rel
 
   classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220

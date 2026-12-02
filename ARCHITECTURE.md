@@ -242,7 +242,7 @@ sequenceDiagram
   participant P as Your project
   actor You
 
-  Note over W: every Monday, or Run workflow in the Actions tab
+  Note over W: every Monday, right after an initi8 release, or Run workflow in the Actions tab
   W->>T: newest release tag, like v0.19.0
   W->>C: cruft check --checkout the release
   C->>P: read .cruft.json: template URL and commit
@@ -290,7 +290,8 @@ flowchart LR
   q --> pre --> tpl --> post --> proj
   tpl -- "every push" --> ci
   notes --> rs -- "tag" --> rel
-  rel -- "links to" --> upd
+  rel -- "starts, with the App" --> upd
+  upd -- "links to" --> rel
 
   classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
   classDef file fill:#fef9c3,stroke:#a16207,color:#0b1220
@@ -308,14 +309,14 @@ flowchart LR
 | Tables of contents | `.github/scripts/markdown_toc.py` | Turns `[TOC]` into links, with a box under every heading. Shared with the template |
 | initi8's scripts | `scripts/` | Check, ship and release initi8, and create a new project |
 | CI | `.github/workflows/ci.yml` | Lints and tests initi8, generates projects with different answers, and updates an old project to the new commit |
-| Release | `.github/workflows/release.yml` | Creates the GitHub Release when a version tag is pushed |
+| Release | `.github/workflows/release.yml` | Creates the GitHub Release when a version tag is pushed. Then starts the Template update in every project the App is installed on |
 | Tests | `tests/` | The hooks, the README, and the two Python scripts |
 
 ## Flows
 
 - **Create:** `cruft create` asks the questions, the pre-generation hook checks the answers, cookiecutter renders the template, and the post-generation hook removes what wasn't chosen. `.cruft.json` records the answers and the template commit.
 - **Update:** `cruft update` renders the template at the new release with the same answers, and applies the difference to the project. The project's Template update workflow or `scripts/template-update.sh` does it on a branch, and merges it through a pull request.
-- **Release:** `scripts/release.sh` waits for CI, then bump-my-version renames `unreleased.md` to the version, updates the README and `CHANGELOG.md`, commits and tags. The tag push starts the Release workflow.
+- **Release:** `scripts/release.sh` waits for CI, then bump-my-version renames `unreleased.md` to the version, updates the README and `CHANGELOG.md`, commits and tags. The tag push starts the Release workflow, which starts the Template update in each project the App is installed on.
 
 ## Decisions
 

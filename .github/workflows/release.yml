@@ -3,6 +3,7 @@ name: Release
 # Creates the GitHub Release for a version tag, like v0.22.0, when the tag is pushed.
 # Its notes come from docs/releases/<tag>.md, then every commit in the release, sorted by git-cliff.
 # Run it by hand with a tag to create or update the Release for an older tag.
+# On a tag push, it then asks every project the GitHub App is installed on to run its Template update now, not on Monday.
 on:
   push:
     tags: ["v*"]
@@ -58,3 +59,40 @@ jobs:
           else
             gh release create "$TAG" --title "initi8 $TAG" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag --latest="$latest"
           fi
+
+  # Starts the Template update workflow in every project the App is installed on, with a repository_dispatch event.
+  # Needs the App's variable TEMPLATE_UPDATE_APP_CLIENT_ID and secret TEMPLATE_UPDATE_APP_KEY in initi8 too.
+  # Without them, the projects still find the release on Monday.
+  projects:
+    needs: release
+    if: github.event_name == 'push' && vars.TEMPLATE_UPDATE_APP_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    permissions: {}
+
+    steps:
+      # owner without repositories: a token for every repo the App is installed on. That is the point here, so zizmor's
+      # github-app finding is ignored. The App is installed on selected repos only, and this token only gets contents.
+      - name: App token
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.TEMPLATE_UPDATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.TEMPLATE_UPDATE_APP_KEY }}
+          owner: ${{ github.repository_owner }}  # zizmor: ignore[github-app]
+          permission-contents: write  # what a repository_dispatch needs, and all this token can do
+
+      - name: Start the Template update in each project
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          SELF: ${{ github.repository }}
+        run: |
+          for repo in $(gh api /installation/repositories --paginate --jq ".repositories[].full_name"); do
+            if [ "$repo" = "$SELF" ]; then
+              continue
+            fi
+            if gh api -X POST "repos/$repo/dispatches" -f event_type=initi8-release > /dev/null; then
+              echo "Started: $repo"
+            else
+              echo "::warning::Could not start the Template update in $repo"
+            fi
+          done
