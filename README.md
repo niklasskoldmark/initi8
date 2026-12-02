@@ -49,10 +49,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
-  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
   - [Scripts for initi8](#scripts-for-initi8)
@@ -2337,10 +2336,9 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
-  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2351,7 +2349,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.35.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2375,10 +2373,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.35.0 — 2026-12-02**
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
-  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2434,10 +2431,9 @@ Existing projects: the update changes `cspell.config.yaml` and `.pre-commit-conf
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - **v0.34.0 — 2026-12-02**
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
-  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2482,10 +2478,9 @@ Existing projects: the update changes `scripts/template-update.sh`, `scripts/REA
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - **v0.33.0 — 2026-12-02**
-  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2510,54 +2505,6 @@ Existing projects: the update changes `scripts/template-update.sh`, `scripts/REA
 - A decision and a lesson learned in `ARCHITECTURE.md`: the template owns whole files, never text a project rewrote. sweidentipy's first update in a while hit a README conflict, which led to the two changes above.
 
 Existing projects: the update adds `CONTRIBUTING.md`, and changes `AGENTS.md`. Add `"README.md"` to `"skip"` in `.cruft.json`, next to `"CHANGELOG.md"`. Then a template update never conflicts with your README again. The scripts table and Conventions in your README can then go, since `CONTRIBUTING.md` has them.
-
-### v0.32.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Secrets](#secrets)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
-  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
-  - **v0.32.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Secrets outside the project folder
-
-- New option `use_settings`, off by default. `true` adds `src/<package>/settings.py`: a `Settings` class that reads each setting from the first place that has it. Environment variables, `.env`, a file in `~/.config/<project>/secrets/`, or the system's keychain through keyring. See [Secrets](#secrets).
-- Secrets are `SecretStr`, so they never show in logs. Tests replace the keychain and the secret files, and check the order.
-- Other password managers connect without code if they can start a program with environment variables, like `op run` or `bws run`, or if they have a keyring backend. Otherwise a small source class in `settings.py`.
-- Every project's `.gitignore` now keeps `.env` and `.env.*` out of git, except `.env.example`.
-- `AGENTS.md`: never put secrets in `.env`. They live outside the project folder.
-
-#### One commit per topic
-
-- `AGENTS.md` asks for one commit per topic. A new feature and a fix to an old one are two commits, each with its own message, even in one pull request.
-
-Existing projects: the update adds the `.env` lines to `.gitignore`. Check that a `.env` you meant to commit isn't one. To get the settings: `uvx cruft update --variables-to-update '{"use_settings": "true"}'`.
 
 <!-- releases end -->
 

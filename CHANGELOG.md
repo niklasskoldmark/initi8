@@ -6,6 +6,21 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.35.0] - 2026-12-02
+
+### Added
+
+- Pre-commit stops conflict markers and broken TOML or YAML
+- Setup checklist in SETUP.md, with a script and issues (R1)
+
+### Fixed
+
+- The spell checker knows the template's own words
+
+### Documentation
+
+- IDs for the ideas in ROADMAP.md, and the meta branch on ice
+
 ## [0.34.0] - 2026-12-02
 
 ### Added
