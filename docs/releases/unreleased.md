@@ -19,4 +19,10 @@
 
 - `.github/dependabot.yml` has a `gitsubmodule` entry, commented out, and a pre-commit hook stops a commit that adds a `.gitmodules` file while the entry is still off. See [Git submodules](../../README.md#git-submodules).
 
+## README sections (R10)
+
+- A new project's README starts with a CI badge, a license badge, and the usual sections: Features, Install, Usage, Configuration, Contributing, Security, Changelog and License.
+- Development is now called Contributing. It still links to `CONTRIBUTING.md`.
+- Existing projects keep their README: template updates skip it. Copy the badges or sections you want from a new project.
+
 Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it.

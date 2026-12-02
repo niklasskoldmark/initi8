@@ -235,6 +235,24 @@ def test_template_readme_keeps_the_tag():
   assert "TOC section" not in readme
 
 
+def test_new_readme_has_the_standard_sections(generate):
+  readme = (generate(license="EUPL-1.2") / "README.md").read_text(encoding="utf-8")
+  headings = [line for line in readme.splitlines() if line.startswith("## ")]
+  assert headings == [
+    "## Features",
+    "## Install",
+    "## Usage",
+    "## Configuration",
+    "## Contributing",
+    "## Security",
+    "## Changelog",
+    "## License",
+  ]
+  assert "actions/workflows/ci.yml/badge.svg" in readme
+  # shields.io reads a single dash as the separator, so the dash in a license name is doubled.
+  assert "badge/license-EUPL--1.2-blue" in readme
+
+
 def test_template_update_workflow(generate):
   workflow = (generate() / ".github" / "workflows" / "template-update.yml").read_text(encoding="utf-8")
   # The built-in token only reads. Pushes go through the App or the token, which may change workflow files.
