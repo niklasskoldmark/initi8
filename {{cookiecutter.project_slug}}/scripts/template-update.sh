@@ -24,9 +24,14 @@ print(tags[-1] if tags else "")
 '
 }
 
-# Files cruft couldn't merge: with conflict markers, or as .rej files.
+# Files cruft couldn't merge: with conflict markers still in them, or as .rej files.
+# git keeps marking a fixed file as unmerged until it's added, so this looks at the markers instead.
 conflicts() {
-  git diff --name-only --diff-filter=U
+  git diff --name-only --diff-filter=U | while IFS= read -r file; do
+    if grep -q "^<<<<<<< \|^>>>>>>> " "$file"; then
+      echo "$file"
+    fi
+  done
   git ls-files --others --exclude-standard "*.rej"
 }
 
