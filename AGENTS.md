@@ -77,6 +77,8 @@ These rules come from mistakes coding assistants often make. Follow them even wh
 - A folder with more than a few files has a `README.md`: one or two sentences on what the folder is for, then one line per file. Update it when you add, rename or remove a file there.
 - No walls of text. If a README section grows past a screen, split it or cut it.
 
+**One commit per topic.** A change to a new feature and a fix to an old one are two commits, each with its own message. Don't mix a refactor, a fix and a feature in one commit. Several commits can still go in one pull request or one patch series.
+
 **Suggest a cleanup, don't start one.** When you see duplicates, dead code, or parts that drifted apart, don't fix them in the middle of another task. Add them to Cleanup candidates in `ARCHITECTURE.md`, and mention them at the end of your answer. When that list has grown, or a few features have landed since the last pass, suggest a cleanup pass over the whole project: refactor, consolidate and streamline, as a task of its own.
 
 ## A change is done when

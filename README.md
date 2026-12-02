@@ -1453,6 +1453,7 @@ It also keeps two lists. **Lessons learned:** mistakes that got past the checks 
   - a test for every behavior a task asks for, so the next change knows what earlier tasks required. Never delete or weaken a test to make a change pass;
   - readable code over clever code;
   - document briefly, with a short `README.md` per folder;
+  - one commit per topic: a new feature and a fix to an old one are two commits, each with its own message;
   - note cleanup candidates instead of fixing them mid-task, and suggest a cleanup pass over the whole project now and then;
 - what a finished change includes: tests, docstrings, the README, its diagrams, and the comments at the top of each file;
 - which files came from the template, and why to change them in initi8 instead;
@@ -2199,6 +2200,10 @@ A project gets a release through the Template update workflow, or by hand with `
 - Other password managers connect without code if they can start a program with environment variables, like `op run` or `bws run`, or if they have a keyring backend. Otherwise a small source class in `settings.py`.
 - Every project's `.gitignore` now keeps `.env` and `.env.*` out of git, except `.env.example`.
 - `AGENTS.md`: never put secrets in `.env`. They live outside the project folder.
+
+#### One commit per topic
+
+- `AGENTS.md` asks for one commit per topic. A new feature and a fix to an old one are two commits, each with its own message, even in one pull request.
 
 Existing projects: the update adds the `.env` lines to `.gitignore`. Check that a `.env` you meant to commit isn't one. To get the settings: `uvx cruft update --variables-to-update '{"use_settings": "true"}'`.
 
