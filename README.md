@@ -48,6 +48,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
@@ -97,6 +98,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 | Write code | **VS Code** | The editor. With the recommended extensions it shows ruff, ty and spelling problems as you type. | [Home](https://code.visualstudio.com) · [GitHub](https://github.com/microsoft/vscode) · [Wikipedia](https://en.wikipedia.org/wiki/Visual_Studio_Code) |
 |  | **ruff** | Finds bugs and style problems (linting) and formats the code. 2-space indent, line length 140, Google-style docstrings. | [Docs](https://docs.astral.sh/ruff/) · [GitHub](https://github.com/astral-sh/ruff) · [Wikipedia: linting](https://en.wikipedia.org/wiki/Lint_(software)) |
 |  | **ty** | Checks that types add up, e.g. that a function gets a number where it expects a number. | [Docs](https://docs.astral.sh/ty/) · [GitHub](https://github.com/astral-sh/ty) · [Wikipedia: type system](https://en.wikipedia.org/wiki/Type_system) |
+|  | **httpx** (convention) | The HTTP client to use, instead of requests. ruff stops `import requests`. Not installed: add it with `uv add httpx` when the project needs HTTP. See [Conventions](#conventions). | [Docs](https://www.python-httpx.org) · [GitHub](https://github.com/encode/httpx) |
+|  | **SQLModel** (convention) | For data the project stores in a database. One class is the table, the validation and the API schema. Not installed until a project needs it. | [Docs](https://sqlmodel.tiangolo.com) · [GitHub](https://github.com/fastapi/sqlmodel) · [Wikipedia: ORM](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) |
+|  | **Pydantic** (convention) | For data at the edges: API payloads and files the project reads. pydantic-settings for configuration from the environment and `.env`. | [Docs](https://docs.pydantic.dev) · [GitHub](https://github.com/pydantic/pydantic) · [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) |
 |  | **EditorConfig** | Tells any editor the basic file rules: 2-space indent, UTF-8, a newline at the end. VS Code reads it with the EditorConfig extension. JetBrains and many others read it by themselves. | [Home](https://editorconfig.org) · [GitHub](https://github.com/editorconfig/editorconfig) · [Wikipedia](https://en.wikipedia.org/wiki/EditorConfig) |
 |  | **cSpell** | Spell checks code and comments in VS Code. English, or English and Swedish. | [Home](https://cspell.org) · [GitHub](https://github.com/streetsidesoftware/cspell) |
 |  | **GitHub Copilot** (optional) | Writes a commit message from your staged changes when you click the sparkle button in Source Control. With `copilot_commit_messages=true` it follows Conventional Commits. See [Commit messages](#commit-messages). | [Docs](https://docs.github.com/copilot) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub_Copilot) |
@@ -112,6 +116,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 |  | **GitHub App** (optional) | Your own small App that lets the Template update workflow push template changes and open pull requests. Each run gets a token that lasts one hour. See [Automatically, every week](#automatically-every-week). | [Docs](https://docs.github.com/apps) · [Action](https://github.com/actions/create-github-app-token) |
 |  | **Dependabot** | Opens a pull request every week when a package or a GitHub Action is outdated. | [Docs](https://docs.github.com/code-security/dependabot) · [GitHub](https://github.com/dependabot/dependabot-core) · [Wikipedia: software bot](https://en.wikipedia.org/wiki/Software_bot) |
 |  | **Markdown TOC** (optional) | Turns `[TOC]` or `[[_TOC_]]` in a Markdown file into a table of contents, on GitHub only, with a small Contents box under every heading. A pre-commit hook and a workflow keep it up to date. With `markdown_toc=true`. See [Table of contents](#table-of-contents). | [Wikipedia: table of contents](https://en.wikipedia.org/wiki/Table_of_contents) |
+|  | **Scripts** | `scripts/` runs the common jobs: every check, push and wait for CI, release, template update. Each stops at the first failing step and lists the steps it didn't run. See [Release workflow](#release-workflow) and [By hand](#by-hand). | [gh run watch](https://cli.github.com/manual/gh_run_watch) |
 | Release | **bump-my-version** | Raises the version number in pyproject.toml and `__init__.py`, commits and tags it. | [Docs](https://callowayproject.github.io/bump-my-version/) · [GitHub](https://github.com/callowayproject/bump-my-version) · [Wikipedia: software versioning](https://en.wikipedia.org/wiki/Software_versioning) |
 |  | **twine** | Checks the built package's metadata the way PyPI does, like whether the README renders. CI runs it on every push with `uvx`, so it isn't a dev dependency. | [Docs](https://twine.readthedocs.io) · [GitHub](https://github.com/pypa/twine) |
 |  | **git-cliff** | Writes `CHANGELOG.md` from the commit messages. bump-my-version runs it, so the changelog is part of the release commit. | [Home](https://git-cliff.org) · [GitHub](https://github.com/orhun/git-cliff) · [Wikipedia: changelog](https://en.wikipedia.org/wiki/Changelog) |
@@ -306,7 +311,7 @@ flowchart LR
   pyp --> uv("uv"):::tool
   pyp --> hatch("hatchling"):::tool
   lic["LICENSE"]:::file --> hatch
-  pyp --> ruff("ruff"):::tool
+  pyp -- "rules and conventions" --> ruff("ruff"):::tool
   pyp --> ty("ty"):::tool
   pyp --> pytest("pytest and coverage"):::tool
   pyp --> bump("bump-my-version"):::tool
@@ -321,6 +326,7 @@ flowchart LR
   cj[".cruft.json"]:::file --> cruft("cruft"):::tool
   wfs[".github/workflows/"]:::file --> actions{{"GitHub Actions"}}:::service
   dpb[".github/dependabot.yml"]:::file --> dep{{"Dependabot"}}:::service
+  scr["scripts/"]:::file --> steps("check, ship, release,<br>template update"):::tool
 
   classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
   classDef file fill:#fef9c3,stroke:#a16207,color:#0b1220
@@ -369,8 +375,8 @@ flowchart TB
   setup["2. Set up<br>uv sync, pre-commit install"]:::step
   write["3. Write code<br>VS Code shows problems as you type"]:::step
   commit["4. Commit<br>pre-commit runs the checks"]:::step
-  push["5. Push<br>the CI workflow runs the checks again"]:::step
-  release["6. Release<br>bump-my-version, git-cliff, gh release create"]:::step
+  push["5. Push<br>scripts/ship.sh: push, then wait for CI"]:::step
+  release["6. Release<br>scripts/release.sh: bump-my-version, git-cliff, gh release create"]:::step
   pypi{{"PyPI"}}:::service
 
   create --> setup --> write --> commit --> push
@@ -392,6 +398,7 @@ flowchart TB
 - Steps 1 and 2 happen once per project. Step 2 also happens once per new machine.
 - Steps 3 to 5 are the daily loop. Most problems are caught in step 3 or 4, before they reach GitHub.
 - Step 6 happens when you want to publish a new version.
+- A template update pull request can also come from `scripts/template-update.sh`, when you want the new release now instead of on Monday.
 
 ### What happens on a commit and a push
 
@@ -436,7 +443,7 @@ sequenceDiagram
   participant PyPI
 
   You->>PC: git commit
-  PC->>PC: ruff check and ruff format
+  PC->>PC: ruff check and ruff format, with the conventions, like no import requests
   PC->>PC: ty
   PC->>PC: zizmor, if a workflow changed
   PC->>PC: pytest, with doctests and coverage
@@ -451,7 +458,7 @@ sequenceDiagram
     PC-->>You: commit done
   end
 
-  You->>GH: git push
+  You->>GH: git push, or scripts/ship.sh, which also waits for the result
   par test job, once per Python version, 3.11 to 3.15
     GH->>GH: ruff, ty, pytest, pip-audit
   and package job
@@ -465,7 +472,7 @@ sequenceDiagram
   end
   GH-->>You: green or red mark on the commit
 
-  You->>GH: gh release create
+  You->>GH: scripts/release.sh: bump, push the tag, gh release create
   GH->>PyPI: Publish workflow uploads the new version
 ```
 
@@ -526,7 +533,7 @@ sequenceDiagram
     You->>P: review, fix those files, merge
   else no credentials
     W->>P: open an issue with the commands for the release
-    You->>P: run the update by hand, push, merge
+    You->>P: scripts/template-update.sh: update, pull request, CI, merge
   end
 ```
 
@@ -1958,6 +1965,12 @@ It needs a GitHub Copilot subscription and the Copilot Chat extension, which VS 
 <!-- TOC end -->
 
 ```bash
+scripts/release.sh patch
+```
+
+The script checks that you're on `main` with nothing uncommitted, pushes, and waits for CI. Then it runs the three release commands, and stops at the first step that fails. The same commands by hand:
+
+```bash
 uv run bump-my-version bump patch
 git push --follow-tags
 gh release create v0.1.1 --generate-notes
@@ -2211,6 +2224,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
@@ -2224,6 +2238,45 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
+  - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
+  - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Documentation
+
+- The README's Stack table lists the conventions (httpx, SQLModel, Pydantic) and the scripts.
+- The diagrams show the scripts: a project's lifetime, a commit and push, template updates, which file configures which tool, and initi8's releases.
+- Release workflow starts with `scripts/release.sh`. Checks for initi8 lists shellcheck and the shared script copies.
+
+Existing projects: nothing to do. Only initi8's README changed.
+
 ### v0.25.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2245,6 +2298,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.25.0 — 2026-12-02**
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
@@ -2283,6 +2337,7 @@ Existing projects: after the update, run `uv run ruff check`. It lists any `impo
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - **v0.24.0 — 2026-12-02**
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
@@ -2323,6 +2378,7 @@ Existing projects: the scripts arrive with this update. From the next release on
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - **v0.23.0 — 2026-12-02**
@@ -2782,6 +2838,7 @@ To create or update the Release for an older tag, run the workflow by hand: `gh 
 
 ```mermaid
 flowchart LR
+  script("scripts/release.sh<br>waits for CI first"):::tool
   notes["docs/releases/unreleased.md"]:::file
   bump("bump-my-version"):::tool
   file["docs/releases/v0.22.0.md<br>README What's new<br>CHANGELOG.md"]:::file
@@ -2790,6 +2847,7 @@ flowchart LR
   rel{{"GitHub Release"}}:::service
   upd{{"Template update workflow<br>in each project"}}:::service
 
+  script -- "runs" --> bump
   notes --> bump
   bump -- "renames, updates" --> file
   bump -- "commits and tags" --> tag
@@ -2853,7 +2911,8 @@ They run in two places.
 - pytest on the tests in `tests/`. See below.
 - zizmor on initi8's own workflows.
 - What's new, from `docs/releases/`, and the tables of contents in this README.
-- A check that the two copies of `markdown_toc.py` are the same. One is for this README, the other ships in the template.
+- A check that the shared scripts are the same as their copies in the template: `markdown_toc.py`, `wait_for_ci.sh`, `steps.sh`, `ship.sh` and `check.sh`.
+- shellcheck on every shell script, initi8's and the template's.
 - gitleaks on the staged files.
 - No macOS or Windows system files.
 
@@ -2893,7 +2952,9 @@ The tests in `tests/` check the parts with logic of their own:
   - `project_slug`, `package_name` and `class_name` fit together, also with hyphens and dots;
   - each option keeps or removes the right files, and changes the VS Code settings it should;
   - each of the seven licenses gives the right `LICENSE` file and metadata;
-  - the Python versions in CI and the classifiers follow `python_requires`.
+  - the Python versions in CI and the classifiers follow `python_requires`;
+  - the scripts are there and executable;
+  - ruff stops an `import requests`, with the httpx message.
 - `test_readme.py` checks this README: the tables of contents and What's new are up to date, every link to a heading has a heading, and every link to a file has a file. The same for the links in `docs/releases/`.
 - `test_release_notes.py` tests the release notes script: the rename at a release, the What's new block, and the notes for the GitHub Release.
 - `test_markdown_toc.py` tests the table of contents script: anchors, code blocks, the boxes, `--restore`, `--check` and `--if-github`. Its doctests run too.
