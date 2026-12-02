@@ -6,6 +6,13 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.37.1] - 2026-12-02
+
+### Fixed
+
+- Import rules skip imports under TYPE_CHECKING
+- Pre-commit and CI fail on a leftover .rej file
+
 ## [0.37.0] - 2026-12-02
 
 ### Added

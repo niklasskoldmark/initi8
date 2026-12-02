@@ -53,10 +53,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
-  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
   - [Scripts for initi8](#scripts-for-initi8)
@@ -2692,10 +2691,9 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
-  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2706,7 +2704,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.37.1 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2731,10 +2729,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.37.1 — 2026-12-02**
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
-  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2776,10 +2773,9 @@ Existing projects: the update adds `exclude_type_checking_imports = true` to `[t
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - **v0.37.0 — 2026-12-02**
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
-  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2858,10 +2854,9 @@ Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - **v0.36.0 — 2026-12-02**
-  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2892,47 +2887,6 @@ Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.
 Existing projects: the update changes `ci.yml` and `.pre-commit-config.yaml`, and adds `code-scanning.yml` and `.github/cspell-cli.yaml`. Words your project uses but its `cspell.config.yaml` lacks now fail pre-commit and CI. `scripts/template-update.sh` stops at pre-commit and lists them. Add the real ones to `words:`, then run `scripts/template-update.sh --continue`. `SETUP.md` is the project's own, so a project that has one gets the CodeQL step only if you add this line under Security:
 `- [ ] **CodeQL code scanning** (setup:codeql): GitHub analyzes the code for security bugs on every push and pull request. Free for public repos.`
 Then run `scripts/github-app.sh` once per project, to replace the "template updates" step's issue with automatic pull requests.
-
-### v0.35.1 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Secrets](#secrets)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [File sync](#file-sync)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
-  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
-  - **v0.35.1 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Documentation
-
-- `ROADMAP.md` shows the priority and effort scales as numbered lists, instead of one long paragraph.
-
-Existing projects: nothing to do.
 
 <!-- releases end -->
 
