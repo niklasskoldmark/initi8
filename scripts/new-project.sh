@@ -25,8 +25,11 @@ tags.sort(key=lambda tag: [int(part) for part in re.findall(r"\d+", tag)])
 print(tags[-1] if tags else "")
 ')
 
+licenses="$(cd "$(dirname "$0")/.." && pwd)/{{cookiecutter.project_slug}}/licenses/README.md"
+
 run_steps \
   'test ! -e "$slug" || { echo "$PWD/$slug already exists."; false; }' \
+  'echo "Not sure which license to pick? Read $licenses"' \
   'test -n "$release" || { echo "initi8 has no releases."; false; }' \
   'uvx cruft create --checkout "$release" --skip CHANGELOG.md --extra-context "{\"project_slug\": \"$slug\"}" "$TEMPLATE"' \
   'cd "$slug"' \

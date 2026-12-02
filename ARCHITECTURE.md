@@ -281,6 +281,7 @@ flowchart LR
 | Questions | `cookiecutter.json` | The answers a project is made from, with defaults and prompts |
 | Template | `{{cookiecutter.project_slug}}/` | Every file a project gets. Jinja fills in the answers |
 | Answer check | `hooks/pre_gen_project.py` | Stops bad answers before any file is written |
+| License texts | the template's `licenses/` | One text per license, and a guide to choosing. The hook copies the chosen one to `LICENSE` and removes the folder |
 | Optional parts | `hooks/post_gen_project.py` | Removes or changes the parts an answer turned off. Keeps YAML free of Jinja |
 | Release notes | `docs/releases/`, `.github/scripts/release_notes.py` | One file per release. The README's What's new and the GitHub Release are built from them |
 | Tables of contents | `.github/scripts/markdown_toc.py` | Turns `[TOC]` into links, with a box under every heading. Shared with the template |

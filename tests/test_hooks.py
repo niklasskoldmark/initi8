@@ -23,10 +23,10 @@ LICENSES = {
 }
 
 
-# Files that are only in a project with the option on. .ruff.toml and .licenses never reach a project.
+# Files that are only in a project with the option on. .ruff.toml and licenses/ never reach a project.
 OPTIONAL = ["mkdocs.yml", "docs", ".github/workflows/docs.yml", "tests/integration", ".github/workflows/integration.yml"]
 OPTIONAL += [".github/scripts/markdown_toc.py", ".github/workflows/markdown-toc.yml"]
-OPTIONAL += [".ruff.toml", ".licenses", ".devcontainer"]
+OPTIONAL += [".ruff.toml", "licenses", ".devcontainer"]
 PYTHON_CLASSIFIER = "Programming Language :: Python :: 3."
 
 

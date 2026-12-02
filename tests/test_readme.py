@@ -1,6 +1,7 @@
 """Tests for initi8's own README: tables of contents, links to headings and links to files."""
 
 import re
+from urllib.parse import unquote
 
 from conftest import ROOT
 import pytest
@@ -44,7 +45,7 @@ def test_links_between_the_docs(toc, name):
     if link.startswith(("http://", "https://", "mailto:")):
       continue
     target, _, anchor = link.partition("#")
-    path = ROOT / (target or name)
+    path = ROOT / unquote(target or name)
     assert path.exists(), f"{name}: {link}"
     if anchor and path.suffix == ".md":
       slugs = {slug for _number, _level, _text, slug in toc.headings(path.read_text(encoding="utf-8").split("\n"))}
@@ -53,7 +54,7 @@ def test_links_between_the_docs(toc, name):
 
 def test_links_to_files():
   local = {link.split("#")[0] for link in LINK.findall(README) if not link.startswith(("#", "http://", "https://", "mailto:"))}
-  missing = {link for link in local if not (ROOT / link).exists()}
+  missing = {link for link in local if not (ROOT / unquote(link)).exists()}
   assert not missing
 
 

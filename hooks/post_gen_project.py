@@ -106,6 +106,6 @@ else:
 # ------------------------------------------------------------------------------
 # License — keep the chosen text as LICENSE, drop the others.
 # ------------------------------------------------------------------------------
-LICENSES = ROOT / ".licenses"
+LICENSES = ROOT / "licenses"
 shutil.copyfile(LICENSES / "{{cookiecutter.license}}.txt", ROOT / "LICENSE")
 shutil.rmtree(LICENSES)

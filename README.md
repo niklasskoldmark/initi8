@@ -45,6 +45,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
   - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
@@ -1603,21 +1604,10 @@ The `license` choice decides three things:
 - `license` in pyproject.toml: the license's SPDX id, which PyPI shows on the project page.
 - For Proprietary only: the classifier `Private :: Do Not Upload`, so PyPI rejects an upload made by mistake.
 
-From most to least permissive:
+The choices, from most to least permissive: MIT, Apache-2.0, BSD-3-Clause, MPL-2.0, GPL-3.0-or-later, EUPL-1.2 and Proprietary.
 
-| License | In short | Good for | Watch out for |
-|---------|----------|----------|---------------|
-| **MIT** | Do anything, keep the notice | Small libraries you want widely used | No explicit patent grant |
-| **Apache-2.0** | Like MIT, plus an explicit patent grant | Libraries companies will adopt | Longer. Changed files must be marked. Can't be combined with GPLv2-only code |
-| **BSD-3-Clause** | Like MIT, plus "don't use my name to promote yours" | Same as MIT | Little practical difference from MIT |
-| **MPL-2.0** | Changes to your files must stay open. Can be combined with closed code | Keeping your own code open without forcing it on users | Copyleft applies file by file |
-| **GPL-3.0-or-later** | Anything built on it and distributed must also be GPL | Making sure all derived work stays open | Many companies avoid GPL dependencies |
-| **EUPL-1.2** | The EU's copyleft license, legally valid in all EU languages | Public sector code in Sweden and the EU | Less known outside Europe |
-| **Proprietary** | All rights reserved | Internal tools that are not to be shared | A public repo is still readable, but can't be legally reused |
-
-Permissive licenses (MIT, Apache, BSD) let others close their changes.
-Copyleft licenses (MPL, GPL, EUPL) make others share their changes on the same terms.
-Not sure? [choosealicense.com](https://choosealicense.com) walks you through it.
+Which one to pick, and the pros and cons of each, are in the template's [licenses folder](%7B%7Bcookiecutter.project_slug%7D%7D/licenses/README.md), next to the license texts. The license question links to this section when you create a project, and each answer has a one-line summary with its main trade-off. `scripts/new-project.sh` also shows the path to the guide in your clone, before the questions.
+The folder never reaches a project: the post-generation hook copies the chosen text to `LICENSE`, and removes the rest.
 This table is a summary, not legal advice. For work code, check your organization's policy first.
 
 ## Table of contents
@@ -2030,6 +2020,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
   - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
@@ -2043,6 +2034,47 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
+  - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
+  - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Choosing a license
+
+- The license question now links to a guide: which license to pick for what, and the pros and cons of each. It's the README in the template's `licenses/` folder, next to the license texts. Each answer also has a one-line summary with its main trade-off.
+- The folder was `.licenses`, and is now `licenses`, so it shows up on GitHub. It still never reaches a project.
+- initi8's README keeps a short License section that links to the guide.
+
+Existing projects: nothing changes.
+
 ### v0.30.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2066,6 +2098,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.30.0 — 2026-12-02**
   - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
@@ -2109,6 +2142,7 @@ Existing projects: the update changes `AGENTS.md`, `ARCHITECTURE.md` and `wait_f
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
   - **v0.29.0 — 2026-12-02**
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
@@ -2151,6 +2185,7 @@ Existing projects: the update adds `ARCHITECTURE.md` and changes `AGENTS.md`. Fi
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
   - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
   - **v0.28.0 — 2026-12-02**
