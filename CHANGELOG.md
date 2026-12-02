@@ -6,6 +6,12 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.31.0] - 2026-12-02
+
+### Added
+
+- A license guide next to the license texts, linked from the question
+
 ## [0.30.0] - 2026-12-02
 
 ### Documentation
