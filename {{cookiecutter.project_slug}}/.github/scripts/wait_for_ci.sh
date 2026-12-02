@@ -9,7 +9,8 @@ workflow="${1:-ci.yml}"
 commit=$(git rev-parse HEAD)
 echo "Waiting for the $workflow run of ${commit:0:7}: $(git log -1 --format=%s)"
 run=""
-for attempt in $(seq 1 60); do
+# GitHub usually starts a run within seconds. When Actions is busy, it can take minutes.
+for attempt in $(seq 1 150); do
   if ! found=$(gh run list --workflow "$workflow" --limit 20 --json databaseId,headSha --jq "[.[] | select(.headSha == \"$commit\")][0].databaseId // empty" 2>&1); then
     echo "gh run list failed: $found" >&2
     exit 1
@@ -18,11 +19,14 @@ for attempt in $(seq 1 60); do
   if [ -n "$run" ]; then
     break
   fi
-  echo "  attempt $attempt of 60: GitHub hasn't started the run yet. Checking again in 2 seconds."
+  if [ $((attempt % 15)) -eq 1 ]; then
+    echo "  GitHub hasn't started the run yet. Waited $(((attempt - 1) * 2)) of 300 seconds. Checking every 2 seconds."
+  fi
   sleep 2
 done
 if [ -z "$run" ]; then
-  echo "No $workflow run for ${commit:0:7} after 2 minutes. Was the commit pushed, and does the workflow run on this branch?" >&2
+  echo "No $workflow run for ${commit:0:7} after 5 minutes. Check https://www.githubstatus.com, and the Actions tab." >&2
+  echo "If it never started, start it by hand. For release.yml: gh workflow run release.yml -f tag=<the tag>" >&2
   exit 1
 fi
 echo "Found run $run: $(gh run view "$run" --json url --jq .url)"

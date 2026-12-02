@@ -1,5 +1,12 @@
 name: CI
 
+# Checks every push and pull request to main. The same checks pre-commit runs, plus a few that only run here.
+# changes:   sorts the changed files. Documentation-only changes skip the tests and the package check.
+# test:      ruff, ty, deptry, pytest and pip-audit, on every supported Python version.
+# security:  gitleaks on all of git history.
+# package:   builds the wheel, checks it with twine, and imports it on its own.
+# commits:   every new commit message, and the pull request title, are Conventional Commits.
+# zizmor:    the workflows, when a workflow changed. Findings go to the Security tab.
 on:
   push:
     branches: [main]

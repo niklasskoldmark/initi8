@@ -1,5 +1,7 @@
 name: Deploy docs
 
+# Builds the mkdocs site from docs/ and publishes it to GitHub Pages, on every push to main.
+# Only in projects with use_mkdocs=true.
 on:
   push:
     branches: [main]

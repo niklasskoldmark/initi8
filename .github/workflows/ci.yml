@@ -1,10 +1,14 @@
 name: CI
 
 # Checks initi8 itself, with the same tools it gives its projects.
-# 1. lint: ruff and ty on the hook and the scripts.
-# 2. security: gitleaks on all of git history.
-# 3. zizmor: initi8's own workflows.
-# 4. template: generates projects with different options, and runs each project's own checks.
+# changes:   sorts the changed files into documentation, workflows and code. The slow jobs only run for code.
+# lint:      ruff, ty and pytest on the hooks, scripts and tests. The shared scripts match the template's copies. shellcheck.
+# diagrams:  renders every Mermaid diagram in the README.
+# security:  gitleaks on all of git history.
+# commits:   every new commit message, and the pull request title, are Conventional Commits.
+# zizmor:    initi8's own workflows, when a workflow changed.
+# update:    a project from the previous commit, updated to this one with cruft. No .rej allowed.
+# template:  generates projects with different options, and runs each project's own checks. One builds the dev container.
 on:
   push:
     branches: [main]

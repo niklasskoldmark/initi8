@@ -49,6 +49,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
@@ -226,6 +227,8 @@ flowchart TB
     pyp["pyproject.toml"]:::file
     cj[".cruft.json"]:::file
     wf[".github/"]:::file
+    scr["scripts/"]:::file
+    dcf[".devcontainer/<br>optional"]:::file
   end
 
   subgraph mach["Your machine: programs"]
@@ -239,6 +242,7 @@ flowchart TB
     pytest("pytest"):::tool
     gitleaks("gitleaks"):::tool
     zizmor("zizmor"):::tool
+    docker("Docker<br>optional, for the dev container"):::tool
   end
 
   subgraph gh["GitHub: services"]
@@ -379,7 +383,7 @@ The dotted arrows are changes that come to you as pull requests.
 ```mermaid
 flowchart TB
   create["1. Create<br>uvx cruft create"]:::step
-  setup["2. Set up<br>uv sync, pre-commit install"]:::step
+  setup["2. Set up<br>uv sync, pre-commit install<br>or Reopen in Container"]:::step
   write["3. Write code<br>VS Code shows problems as you type"]:::step
   commit["4. Commit<br>pre-commit runs the checks"]:::step
   push["5. Push<br>scripts/ship.sh: push, then wait for CI"]:::step
@@ -2323,6 +2327,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
@@ -2336,6 +2341,50 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
+  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
+  - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Fixes
+
+- `wait_for_ci.sh` waits up to 5 minutes for GitHub to start a run, instead of 2. When Actions is busy, a run can take that long to start. It prints a line every 30 seconds instead of every 2.
+
+#### Documentation
+
+- Every workflow now starts with a comment that says what it does and when it runs. initi8's own CI comment lists all its jobs.
+- The diagrams show the dev container: in the layers, the file-to-tool map, and as a choice in a project's setup step.
+- TODO: a new priority, 5, for the ice box. The SQLModel recommendation and starting sub-projects with `dlt init`, `supabase init`, `dbt init` or `django-admin` moved there. The agent user idea is out of initi8.
+
+Existing projects: the template update brings the new `wait_for_ci.sh` and the workflow comments. Nothing to do.
+
 ### v0.26.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2358,6 +2407,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.26.0 — 2026-12-02**
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
@@ -2397,6 +2447,7 @@ Existing projects: nothing changes. To get the dev container: `uvx cruft update 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - **v0.25.1 — 2026-12-02**
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
@@ -2436,6 +2487,7 @@ Existing projects: nothing to do. Only initi8's README changed.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - **v0.25.0 — 2026-12-02**
@@ -2488,7 +2540,7 @@ Changes from before the first release are in [before-v0.19.0.md](docs/releases/b
 </details>
 <!-- TOC end -->
 
-Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
+Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future, 5 ice box: kept, but not planned.
 Effort: 1 about an hour, 2 about half a day, 3 a few days, 4 a week or two, 5 a month or more.
 For both, 1 is the one to pick first: most important, or quickest.
 
@@ -2500,9 +2552,6 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 2 | 2 | Sync files from other repos: a list in the project, empty by default, of files to copy from other repos, like sweidentipy's test files from spar-upstream. Opens a pull request when one changes | Copies stay up to date without anyone remembering them. Private sources need the App or a token. |
 | 2 | 2 | `docs/PROJECT.md`: purpose, features, architecture, decisions and references to standards and documentation. Plus `AGENTS.md`, which points every coding assistant to it, and the tool-specific files that link to it: `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` | One description of the project, written together with the assistants over time. Every tool, and every person, starts from the same picture. |
 | 2 | 2 | Secrets outside the project folder: a guide and a starting point for keeping keys, certificates and passwords in `~/.config/<project>/`, the macOS Keychain or 1Password, and loading them when the program runs. `.env` holds only paths and names | Anything in the project folder can be read by a coding assistant, ignore files and instructions or not. Out of the folder is the only reliable place. |
-| 2 | 2 | Working with coding agents: a guide and a macOS script for a separate agent user. The script creates the user with `sysadminctl`, a shared projects folder with a group and an inherited ACL, and checks that your home folder and secret files are closed to other users. The guide covers running the agent as that user: `sudo -iu` in the terminal, or VS Code's Remote - SSH to `agent@localhost`, with its own Keychain and its own GitHub token | A boundary the operating system enforces, whatever command the agent runs. Users already work this way on macOS, Linux and Windows. Its own token can push branches and open pull requests, while a ruleset keeps it from merging. |
-| 2 | 2 | `database` choice: none (default) or sqlmodel. Adds SQLModel, an example table model, a session helper, and a test against SQLite in memory. The database URL comes from pydantic-settings | Stored data starts on the convention from the first commit, with a working example to copy. |
-| 2 | 2 | `data` choice: none (default) or dlt with DuckDB. Adds a pipeline with an example source, the dlt config files with secrets kept out of git, and a test that runs the pipeline into DuckDB in a temporary folder | The data platform stack, ready in a new project. dlt owns the tables it loads. SQLModel is for the tables the project's own code writes. |
 | 3 | 1 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. With the GitHub App, the release it creates also starts the Publish workflow. One made with the built-in token doesn't. |
 | 3 | 1 | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |
 | 3 | 1 | Turn on GitHub's own security features in the README checklist: secret scanning push protection, private vulnerability reporting, CodeQL | Free for public repos, and they cover more than gitleaks and pip-audit. |
@@ -2540,6 +2589,8 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 4 | 5 | Moving between Git hosts: the template and its projects can each move between GitHub, GitLab, Bitbucket and Azure Repos, and projects follow the template to its new home | A template collection that works on any host, and moves without breaking its projects. See [Moving between hosts](#moving-between-hosts). Depends on `git_platform`. |
 | 4 | 5 | Cloud deployment targets as OpenTofu modules: Azure, AWS, Google Cloud, OpenStack | One language for every cloud. See [Deployment](#deployment). |
 | 4 | 5 | App store targets for templates in other languages: Apple App Store, Google Play, Microsoft Store | Same skeleton: an API key or service account, an upload step, an instruction page. See [Publishing targets](#publishing-targets). |
+| 5 | 2 | A SQLModel recommendation: when a project starts to store or validate data with dataclasses or plain Pydantic, point it to SQLModel instead. As a hint in the Conventions, or a lint rule. Wait until SQLModel reaches 1.0 | SQLModel covers the table, the validation and the API schema in one class. Moving to it later costs more than starting with it. Pre-1.0, its breaking changes argue for waiting. |
+| 5 | 2 | Start a sub-project from the setup: `dlt init`, `supabase init`, `dbt init` or `django-admin startproject`, run in the right folder when the project is created | Each tool already has its own init. initi8 only needs to run it in the right place, with the project's settings. |
 
 ### Notes on the bigger ideas
 
