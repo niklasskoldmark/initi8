@@ -651,21 +651,49 @@ Each script would be tested in initi8's own CI, on a generated project of the sm
 
 #### Deployment
 
-A `deployment` choice of none, docker or kubernetes:
+Deployment files solve different layers. Most projects need only the first one or two.
 
-- **docker:** a `Dockerfile` that builds with uv in two stages, a `compose.yaml` for local runs, and a workflow that builds the image, scans it and pushes it to a registry.
-- **kubernetes:** the docker files, plus manifests or a Helm chart.
+| Layer | File | Tool |
+|-------|------|------|
+| Build the program into an image | `Dockerfile` | [Docker](https://docs.docker.com) or [Podman](https://podman.io). The image format ([OCI](https://opencontainers.org)) runs almost anywhere |
+| Describe the service once, for any platform | `score.yaml` | [Score](https://score.dev), a CNCF Sandbox project |
+| Run several containers on one machine | `compose.yaml` | Docker Compose. Generated from `score.yaml` by score-compose |
+| Run on a cluster | Kubernetes manifests | [Kubernetes](https://kubernetes.io). Generated from `score.yaml` by score-k8s |
+| Create the infrastructure itself | `*.tf` | [OpenTofu](https://opentofu.org), the open fork of Terraform under the Linux Foundation |
+| A development environment | `.devcontainer/devcontainer.json` | [Dev containers](https://containers.dev). Has mostly replaced Vagrant for this |
+
+A `deployment` choice could follow the project sizes:
+
+- **none:** a library, nothing to deploy.
+- **docker:** a `Dockerfile` that builds with uv in two stages, and a workflow that builds the image, scans it and pushes it to a registry.
+- **score:** the docker files plus `score.yaml`. Compose and Kubernetes files are generated from it, not written by hand.
+- OpenTofu as a separate, later option, for projects that also create their own infrastructure.
 
 This fits best together with the FastAPI service option, since a service is what usually gets deployed.
 
 #### Other platforms
 
-A `git_platform` choice of github, gitlab, azure or bitbucket.
-Each needs its own versions of the CI, security, publish and template update pipelines.
-Renovate could replace Dependabot, since it works on all four platforms.
-zizmor only checks GitHub workflows, so the other platforms need another way to lint their pipelines.
-The release, PyPI publishing and pull request steps also differ per platform.
-This is the biggest of the four. Start with the platform that is actually needed.
+No single format covers CI, pull requests, issues, labels and wikis on every platform.
+Issues, labels and wikis mostly live in the platform's database, not in the repo.
+The way to get close: put the logic in something portable, and make each platform's own files thin wrappers around it.
+
+| Feature | Portable part | Per platform |
+|---------|---------------|--------------|
+| CI | One command does the checks: `uv run pre-commit run --all-files` and `uv run pip-audit`. For bigger pipelines, [Dagger](https://dagger.io), which runs the same pipeline code on any CI | A short wrapper file that says when to run it |
+| Dependency updates | [Renovate](https://docs.renovatebot.com) instead of Dependabot. It works on GitHub, GitLab, Bitbucket, Azure DevOps, Gitea and Forgejo | Renovate's setup on that platform |
+| Issue and PR templates | The text | The folder, like `.github/ISSUE_TEMPLATE/` or `.gitlab/issue_templates/` |
+| Labels | A `labels.yml` in the repo | A small sync script or workflow |
+| Wiki | Docs in the repo, in `docs/` with mkdocs. They move with the code and get reviewed in pull requests | Nothing |
+
+Forgejo and Gitea come closest to reading GitHub's files directly.
+Forgejo falls back to `.github/workflows/`, but its Actions are familiar rather than compatible. For example, it ignores `permissions`.
+zizmor only checks GitHub workflows, so other platforms need another way to lint their pipelines.
+
+Suggested order:
+
+1. Make the CI files thin wrappers around one portable command.
+2. A Renovate option.
+3. A `git_platform` choice that generates each platform's wrappers, templates and label sync. Start with the platform that is actually needed.
 
 ## Maintaining this template
 
