@@ -53,6 +53,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
@@ -1155,6 +1156,15 @@ It's `pull_request`, never `pull_request_target`, so a fork's pull request can't
 import-linter checks the imports between the package's own modules, from the rules in `[tool.importlinter]` in `pyproject.toml`. pre-commit runs it when a Python file changes, and CI on every Python version.
 
 Every project starts with one rule, an `acyclic_siblings` contract: no import cycles. If `parsing.py` imports `models.py`, then `models.py` must not import `parsing.py`, not even through a third module. Cycles make modules impossible to understand, test or move one at a time, and they're the first thing both layout guides warn about. When the rule breaks, it names the import to remove.
+
+Imports under `if TYPE_CHECKING:` don't count (`exclude_type_checking_imports`). They only exist for type checkers and never run, so they can't cause a circular import. Two SQLModel tables that point at each other, like a person and their addresses, need them:
+
+```python
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+  from mypackage.models.address import Address
+```
 
 A bigger project can add a layers contract, like interface above domain above persistence, so the lower layers never import the higher ones:
 
@@ -2682,6 +2692,7 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
@@ -2695,6 +2706,47 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [File sync](#file-sync)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
+  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
+  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Import rules skip type-only imports
+
+- import-linter no longer counts imports under `if TYPE_CHECKING:`. They never run, so they can't cause a circular import. Models that point at each other, like SQLModel tables with relationships, need them. See [Import rules](#import-rules).
+
+Existing projects: the update adds `exclude_type_checking_imports = true` to `[tool.importlinter]` in `pyproject.toml`. If you added that line yourself, at the same place, it merges without a conflict.
+
 ### v0.37.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2720,6 +2772,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.37.0 — 2026-12-02**
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
@@ -2801,6 +2854,7 @@ Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - **v0.36.0 — 2026-12-02**
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
@@ -2860,6 +2914,7 @@ Then run `scripts/github-app.sh` once per project, to replace the "template upda
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - **v0.35.1 — 2026-12-02**

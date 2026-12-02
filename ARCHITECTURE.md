@@ -357,6 +357,7 @@ Mistakes that got past the checks once. Each one is now guarded by a test or a c
 | Fixing a conflict in sweidentipy's `pyproject.toml` left a duplicate key. Another time, conflict markers were left in. ruff and VS Code couldn't read the file, and nothing stopped the commit | Check every commit for conflict markers, and that TOML and YAML still parse | pre-commit's `check-merge-conflict`, `check-toml` and `check-yaml` |
 | `template-update.sh --continue` stopped at a file that was already fixed. git marks a file unmerged until it's added | Look for conflict markers left in the file, not at git's mark | `tests/test_scripts.py` |
 | A Mermaid hexagon, `{{"..."}}`, in a template file is Jinja syntax, so cookiecutter replaced it and broke the diagram | Wrap it in `{% raw %}` and `{% endraw %}` | `test_architecture_md` |
+| The new import cycle check failed sweidentipy's template update, on SQLModel tables that point at each other | Try a new check on a real project before releasing it. Imports under `TYPE_CHECKING` never run, so the check skips them | `test_import_rules_forbid_cycles_in_the_package` |
 
 ## Cleanup candidates
 

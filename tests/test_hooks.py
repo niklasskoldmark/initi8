@@ -206,6 +206,8 @@ def test_contributing_holds_what_the_template_keeps_current(generate, settings):
 def test_import_rules_forbid_cycles_in_the_package(generate):
   config = pyproject(generate(project_slug="my-tool"))["tool"]["importlinter"]
   assert config["root_package"] == "my_tool"
+  # Type-only imports never run, and models that point at each other need them.
+  assert config["exclude_type_checking_imports"] is True
   assert config["contracts"][0]["type"] == "acyclic_siblings"
   assert config["contracts"][0]["ancestors"] == ["my_tool"]
 

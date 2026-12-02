@@ -243,6 +243,8 @@ quote-style = "double"
 # No cycles: if one module imports another, the other must not import it back, not even through a third.
 # A bigger project can add layers here, like interface, domain and persistence. See "Import rules" in the initi8 README.
 [tool.importlinter]
+# Imports under "if TYPE_CHECKING:" never run, so they can't make a cycle. SQLModel tables that point at each other need them.
+exclude_type_checking_imports = true
 root_package = "{{cookiecutter.package_name}}"
 
 [[tool.importlinter.contracts]]
