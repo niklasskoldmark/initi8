@@ -1512,6 +1512,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 <!-- TOC end -->
 
 - TODO: a publishing skeleton where every target ships switched off, project types, registries, marketplaces and app stores. See [Publishing targets](#publishing-targets) and [Project types](#project-types).
+- TODO: moving the template and its projects between Git hosts. See [Moving between hosts](#moving-between-hosts).
 
 ### 2026-12-02 — one Contents box open at a time
 
@@ -2143,6 +2144,7 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 | 3 | Project bootstrap with OpenTofu: GitHub repo settings, registry repository and cloud OIDC trust, created once | Automates the manual setup steps this README lists. See [Publishing targets](#publishing-targets). |
 | 3 | `container_registry` choice: ghcr (default), dockerhub with README sync, acr, ecr or gar | One place to pick where images go. See [Publishing targets](#publishing-targets). |
 | 3 | Project types as separate templates in this repo: Python package (today), container service, compose stack, OpenTofu module | A compose stack or an OpenTofu module isn't a Python package, but shares the same CI, security and README conventions. See [Project types](#project-types). |
+| 4 | Moving between Git hosts: the template and its projects can each move between GitHub, GitLab, Bitbucket and Azure Repos, and projects follow the template to its new home | A template collection that works on any host, and moves without breaking its projects. See [Moving between hosts](#moving-between-hosts). Depends on `git_platform`. |
 | 4 | Cloud deployment targets as OpenTofu modules: Azure, AWS, Google Cloud, OpenStack | One language for every cloud. See [Deployment](#deployment). |
 | 4 | Marketplace kits for Azure, AWS and Google Cloud: the artifacts and a checklist | Marketplaces need a business account and a review, so only the preparation can be automated. See [Publishing targets](#publishing-targets). |
 | 4 | App store targets for templates in other languages: Apple App Store, Google Play, Microsoft Store | Same skeleton: an API key or service account, an upload step, an instruction page. See [Publishing targets](#publishing-targets). |
@@ -2286,6 +2288,33 @@ Suggested order:
 1. Make the CI files thin wrappers around one portable command. With a [shared environment](#shared-environment), the command runs inside the same container everywhere.
 2. A Renovate option.
 3. A `git_platform` choice that generates each platform's wrappers, templates and label sync. Start with the platform that is actually needed.
+
+#### Moving between hosts
+
+When a repo is mirrored to another host, every commit keeps its hash.
+So the commit in a project's `.cruft.json` stays valid on the new host. Only the URL changes.
+
+- **A project on one host, the template on another:** works today. cruft takes any git URL.
+- **Moving the template:** `cookiecutter.json` gets a private variable with the template's home, like `"_template_home": "https://bitbucket.org/…/initi8"`. The Template update workflow compares it with the URL in `.cruft.json`, and switches the URL in its pull request when they differ. Moving initi8 means changing that one line.
+- **The grace period:** the old host stays as a mirror. GitLab mirrors to other hosts natively, and from GitHub a small workflow can push to another remote. Projects that haven't updated yet keep working. Retire the old host when none point there.
+- **Moving a project:** `uvx cruft update --variables-to-update '{"git_platform": "gitlab"}'` swaps the GitHub workflows for GitLab's pipeline files in one reviewable change. `markdown_toc.py --restore` turns the generated lists back into tags that GitLab renders itself. Issues and pull requests move with the platforms' own import tools.
+- **Safety:** a new template URL is a supply-chain risk, since every project starts pulling from it. Before switching, the workflow checks that the new URL contains the commit in `.cruft.json`. A repo that isn't a real copy of the history can't pass.
+
+```mermaid
+flowchart LR
+  old{{"initi8 on GitHub<br>mirror during the grace period"}}:::service
+  new{{"initi8 on Bitbucket<br>the new home"}}:::service
+  wf{{"Template update workflow<br>in each project"}}:::service
+  cj[".cruft.json<br>template URL and commit"]:::file
+
+  new -- "mirror" --> old
+  wf -- "reads _template_home" --> new
+  wf -- "checks the commit exists there" --> new
+  wf -- "switches the URL in its pull request" --> cj
+
+  classDef file fill:#fef9c3,stroke:#a16207,color:#0b1220
+  classDef service fill:#dcfce7,stroke:#15803d,color:#0b1220
+```
 
 #### Publishing targets
 
