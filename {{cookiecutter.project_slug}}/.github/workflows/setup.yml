@@ -1,0 +1,29 @@
+name: Setup
+
+# Keeps an issue for each open step in SETUP.md, and closes it when its box is ticked.
+# Runs when SETUP.md changes on main, and by hand from the Actions tab.
+# An issue someone closed stays closed, so closing one as not planned skips its step.
+on:
+  push:
+    branches: [main]
+    paths: [SETUP.md]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  issues:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Open and close the setup issues
+        env:
+          GH_TOKEN: ${{ "{{" }} github.token {{ "}}" }}
+        run: python3 .github/scripts/setup_checklist.py issues

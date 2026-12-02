@@ -12,7 +12,6 @@ For both, 1 is the one to pick first: most important, or quickest.
 
 | ID | Priority | Effort | Idea | Why |
 |----|----------|--------|------|-----|
-| R1 | 2 | 2 | Setup checklist: `SETUP.md` built from the chosen options, a workflow that turns its steps into issues on the first push, and a `gh` setup script that does the steps with an API, closes their issues, and checks the rest | Every new project needs a few one-time settings, and missing one breaks things quietly. `SETUP.md` works on any host. Where a handler exists, its steps become issues that can be closed as done or as not planned. |
 | R2 | 2 | 2 | Create the GitHub App from a manifest: a small script that opens the form with the permissions filled in, and stores the App's client ID and key as repo variables and secrets with `gh` | Today the App is created by hand, see [Automatically, every week](README.md#automatically-every-week). With a manifest it's a few clicks, for you and for anyone else who uses initi8. |
 | R3 | 2 | 2 | Push a template release to every project at once: after an initi8 release, a workflow lists the repos the App is installed on, and starts their Template update workflow | Projects get a release the same day, not on the next Monday. Needs the App. |
 | R4 | 2 | 2 | Sync files from other repos: a list in the project, empty by default, of files to copy from other repos, like sweidentipy's test files from spar-upstream. Opens a pull request when one changes | Copies stay up to date without anyone remembering them. Private sources need the App or a token. |

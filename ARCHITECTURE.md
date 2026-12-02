@@ -48,6 +48,7 @@ flowchart TB
     wf[".github/"]:::file
     scr["scripts/"]:::file
     agm["AGENTS.md<br>ARCHITECTURE.md"]:::file
+    setupf["SETUP.md<br>one-time settings"]:::file
     dcf[".devcontainer/<br>optional"]:::file
   end
 
@@ -143,7 +144,7 @@ The dotted arrows are changes that come to you as pull requests.
 ```mermaid
 flowchart TB
   create["1. Create<br>uvx cruft create"]:::step
-  setup["2. Set up<br>uv sync, pre-commit install<br>or Reopen in Container"]:::step
+  setup["2. Set up<br>uv sync, pre-commit install<br>or Reopen in Container<br>scripts/setup.sh and SETUP.md"]:::step
   write["3. Write code<br>VS Code shows problems as you type"]:::step
   commit["4. Commit<br>pre-commit runs the checks"]:::step
   push["5. Push<br>scripts/ship.sh: push, then wait for CI"]:::step

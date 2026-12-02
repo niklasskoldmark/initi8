@@ -14,6 +14,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Create a new project](#create-a-new-project)
   - [Variables](#variables)
   - [First-time setup after generation](#first-time-setup-after-generation)
+  - [Setup checklist](#setup-checklist)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
   - [Conventions](#conventions)
@@ -180,6 +181,7 @@ The diagrams that show how the parts work together are in [ARCHITECTURE.md](ARCH
   - [Create a new project](#create-a-new-project)
   - [Variables](#variables)
   - [First-time setup after generation](#first-time-setup-after-generation)
+  - [Setup checklist](#setup-checklist)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
@@ -213,6 +215,7 @@ The diagrams that show how the parts work together are in [ARCHITECTURE.md](ARCH
   - **Create a new project**
   - [Variables](#variables)
   - [First-time setup after generation](#first-time-setup-after-generation)
+  - [Setup checklist](#setup-checklist)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
@@ -235,7 +238,7 @@ The diagrams that show how the parts work together are in [ARCHITECTURE.md](ARCH
 
 ```bash
 # with cruft (recommended — tracks template updates)
-uvx cruft create --skip CHANGELOG.md --skip README.md --skip ARCHITECTURE.md --skip AGENTS.md https://github.com/niklasskoldmark/initi8
+uvx cruft create --skip CHANGELOG.md --skip README.md --skip ARCHITECTURE.md --skip AGENTS.md --skip SETUP.md https://github.com/niklasskoldmark/initi8
 
 # with cookiecutter
 uvx cookiecutter https://github.com/niklasskoldmark/initi8
@@ -247,11 +250,12 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
 - `README.md`: the template writes a starting README, and after that it's yours. What the template keeps up to date, like the scripts and the conventions, is in `CONTRIBUTING.md` instead.
 - `ARCHITECTURE.md`: a skeleton to fill in. After that it describes your project, not the template.
 - `AGENTS.md`: the template still keeps its marked blocks current. See [Template blocks](#template-blocks).
+- `SETUP.md`: the project's own checklist, with your ticks in it. See [Setup checklist](#setup-checklist).
 
-`scripts/new-project.sh` skips all four. For a project created without them, add the names to `"skip"` in its `.cruft.json`:
+`scripts/new-project.sh` skips all five. For a project created without them, add the names to `"skip"` in its `.cruft.json`:
 
 ```json
-"skip": ["AGENTS.md", "ARCHITECTURE.md", "CHANGELOG.md", "README.md"],
+"skip": ["AGENTS.md", "ARCHITECTURE.md", "CHANGELOG.md", "README.md", "SETUP.md"],
 ```
 
 Add `AGENTS.md` only once the project has a version with the markers, from v0.34.0 on. Before that, the blocks have nothing to update.
@@ -269,6 +273,7 @@ Add `AGENTS.md` only once the project has a version with the markers, from v0.34
   - [Create a new project](#create-a-new-project)
   - **Variables**
   - [First-time setup after generation](#first-time-setup-after-generation)
+  - [Setup checklist](#setup-checklist)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
@@ -344,6 +349,7 @@ The template keeps neutral defaults for everyone else. You still see every quest
   - [Create a new project](#create-a-new-project)
   - [Variables](#variables)
   - **First-time setup after generation**
+  - [Setup checklist](#setup-checklist)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
@@ -375,7 +381,15 @@ git commit -m "chore: initial project from initi8 template"
 
 Install the recommended VS Code extensions when VS Code asks. They are listed in `.vscode/extensions.json`.
 
-For a public repo, turn on private vulnerability reporting, so the link in `SECURITY.md` works: Settings → Advanced Security → **Private vulnerability reporting**. See [Security policy](#security-policy).
+Then put it on GitHub, and run the setup script. It does the one-time settings it can, and lists the rest. See [Setup checklist](#setup-checklist).
+
+```bash
+gh repo create <project_slug> --private --source . --remote origin
+scripts/setup.sh
+git push -u origin main
+```
+
+`scripts/new-project.sh` does all of this in one go.
 
 If `pre-commit install` says "Cowardly refusing to install hooks with `core.hooksPath` set", your git sends all repos to one global hooks folder.
 Instead of installing, let the global `pre-commit` hook hand over to the project's checks. Put this at the top of it:
@@ -399,6 +413,60 @@ Make it executable with `chmod +x`.
 The `grep` matters. In a project made before the message check, every hook would otherwise run a second time when you write the message.
 
 Find the folder with `git config --show-origin --get-all core.hooksPath`.
+
+### Setup checklist
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+  - [Create a new project](#create-a-new-project)
+  - [Variables](#variables)
+  - [First-time setup after generation](#first-time-setup-after-generation)
+  - **Setup checklist**
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+Every new project needs a few one-time settings on GitHub, and a missing one breaks things quietly. `SETUP.md` lists the ones this project needs, built from your answers:
+
+| Step | Why | `scripts/setup.sh` |
+|------|-----|--------------------|
+| Dependabot alerts | Warnings about vulnerable dependencies | Turns it on |
+| Dependabot security updates | Pull requests that fix them | Turns it on |
+| Private vulnerability reporting | The reporting link in `SECURITY.md` works. Public repos only | Turns it on |
+| Secret scanning push protection | GitHub refuses a push with a token or key in it | Turns it on, where the plan allows it |
+| A GitHub App or a token for template updates | The weekly update can open pull requests, not only issues | Checks for it. You create it, see [Automatically, every week](#automatically-every-week) |
+| PyPI trusted publishing, unless Proprietary | Releases upload without a password | Creates the `pypi` environment. You add the publisher on pypi.org |
+| GitHub Pages, with `use_mkdocs` | The docs site goes live | Turns it on once the Docs workflow made the `gh-pages` branch |
+| Secrets for the integration tests, with `use_integration_tests` | The Integration workflow can reach the services | Nothing. Add them with `gh secret set` |
+
+Each step is a line with a checkbox and an id, like `- [ ] **Dependabot alerts** (setup:dependabot-alerts): ...`.
+
+- **`scripts/setup.sh`** runs `.github/scripts/setup_checklist.py apply`. It does the steps `gh` can do, checks every step it can, prints TRUE, FALSE or MANUAL for each, ticks the boxes of the ones that are done, and commits `SETUP.md`. Run it again any time.
+- **The Setup workflow** runs on every push that changes `SETUP.md`. It opens an issue labeled `setup` for each open step, and closes the issue when its box is ticked. Close an issue as not planned to skip a step. It isn't opened again.
+
+`SETUP.md` works on any Git host: it's a Markdown checklist. The issues are GitHub's view of it, like the GitHub Release is a view of `docs/releases/`. Template updates skip `SETUP.md`, since your ticks are in it.
 
 ## Project layout
 
@@ -437,6 +505,7 @@ mypackage/
 ├── pyproject.toml          metadata, dependencies and tool settings
 ├── uv.lock                 exact versions, written by uv
 ├── README.md               yours: template updates skip it
+├── SETUP.md                the one-time GitHub settings, as a checklist
 ├── CONTRIBUTING.md         setup, scripts, conventions and releases, kept current by the template
 ├── AGENTS.md               instructions for coding assistants
 ├── ARCHITECTURE.md         purpose, parts, flows and decisions
@@ -2332,7 +2401,14 @@ A project gets a release through the Template update workflow, or by hand with `
 - Every idea in `ROADMAP.md` has an ID, like R7, to refer to it in conversations, issues and commits. IDs never change or get reused. A test checks that they're unique, and that the table stays sorted.
 - The meta branch for issues that follow the repo moved to the ice box, priority 5.
 
-Existing projects: the update changes `cspell.config.yaml` and `.pre-commit-config.yaml`. pre-commit installs the new hooks on the next commit.
+#### Setup checklist (R1)
+
+- Every project gets `SETUP.md`: the one-time GitHub settings it needs, as a checklist built from your answers. Dependabot alerts and security updates, private vulnerability reporting, push protection, credentials for template updates, PyPI trusted publishing, Pages and integration test secrets. See [Setup checklist](#setup-checklist).
+- `scripts/setup.sh` does the steps `gh` can do, checks the rest, prints TRUE, FALSE or MANUAL for each, and ticks the boxes that are done.
+- A new Setup workflow opens an issue for each open step, and closes it when its box is ticked. Closing an issue as not planned skips the step.
+- `scripts/new-project.sh` runs the setup before the first push.
+
+Existing projects: the update changes `cspell.config.yaml` and `.pre-commit-config.yaml`. pre-commit installs the new hooks on the next commit. The update also adds `SETUP.md`, `scripts/setup.sh` and the Setup workflow. Run `scripts/setup.sh`, then add `"SETUP.md"` to `"skip"` in `.cruft.json`.
 
 ### v0.34.0 — 2026-12-02
 

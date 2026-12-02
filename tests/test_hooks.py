@@ -220,7 +220,14 @@ def test_template_update_workflow(generate):
 
 def test_scripts(generate):
   project = generate()
-  for name in ["scripts/release.sh", "scripts/template-update.sh", "scripts/ship.sh", "scripts/check.sh", ".github/scripts/wait_for_ci.sh"]:
+  for name in [
+    "scripts/release.sh",
+    "scripts/template-update.sh",
+    "scripts/ship.sh",
+    "scripts/check.sh",
+    "scripts/setup.sh",
+    ".github/scripts/wait_for_ci.sh",
+  ]:
     assert (project / name).stat().st_mode & 0o111, f"{name} is not executable"
   assert (project / "scripts" / "steps.sh").is_file()
 

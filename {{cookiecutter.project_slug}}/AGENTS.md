@@ -112,7 +112,7 @@ These rules come from mistakes coding assistants often make. Follow them even wh
 
 This project came from the initi8 template, and `scripts/template-update.sh` brings in its updates.
 Most files that came from the template merge on every update. A change to them here can conflict later.
-`README.md`, `ARCHITECTURE.md` and `CHANGELOG.md` are the project's own: updates skip them. In `AGENTS.md`, updates only replace the marked blocks.
+`README.md`, `ARCHITECTURE.md`, `SETUP.md` and `CHANGELOG.md` are the project's own: updates skip them. In `AGENTS.md`, updates only replace the marked blocks.
 
 - Never edit `.cruft.json` by hand, except its `skip` list.
 - Don't edit `CHANGELOG.md`. git-cliff writes it.

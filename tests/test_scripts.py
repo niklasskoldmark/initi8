@@ -1,5 +1,6 @@
 """Tests for the shell scripts that have logic of their own."""
 
+import json
 from pathlib import Path
 import subprocess
 
@@ -97,3 +98,77 @@ def test_template_blocks_change_nothing_the_second_time():
   template = block("a", "new\n") + block("b", "added\n")
   once, _added, _removed = blocks.sync(project, template)
   assert blocks.sync(once, template)[0] == once
+
+
+setup = load("{{cookiecutter.project_slug}}/.github/scripts/setup_checklist.py", "setup_checklist")
+
+
+# Stands in for gh. Answers from a table of argument prefixes, and records every call in the list it returns.
+def fake_gh(answers):
+  calls = []
+
+  def gh(arguments) -> tuple[bool, str]:
+    calls.append(arguments)
+    for prefix, answer in answers.items():
+      if tuple(arguments[: len(prefix)]) == prefix:
+        return answer
+    return False, ""
+
+  return gh, calls
+
+
+def step(step_id, *, done=False):
+  return f"- [{'x' if done else ' '}] **Title of {step_id}** (setup:{step_id}): how to do it."
+
+
+def test_setup_ticks_only_the_steps_that_are_done():
+  text = "\n".join([step("a"), step("b"), "Some other line."])
+  assert setup.tick(text, {"b"}) == "\n".join([step("a"), step("b", done=True), "Some other line."])
+
+
+def test_setup_applies_and_checks_the_steps_gh_can_do():
+  gh, calls = fake_gh({("api", "repos/me/tool/vulnerability-alerts"): (True, "")})
+  todo = setup.steps("\n".join([step("dependabot-alerts"), step("pypi"), step("integration-secrets")]))
+  done, report = setup.check(gh, "me/tool", todo, apply=True)
+  assert ["api", "-X", "PUT", "repos/me/tool/vulnerability-alerts"] in calls
+  assert ["api", "-X", "PUT", "repos/me/tool/environments/pypi"] in calls
+  assert done == {"dependabot-alerts"}
+  assert report[0].startswith("TRUE")
+  assert report[2].startswith("MANUAL")
+
+
+def test_setup_counts_vulnerability_reporting_as_done_in_a_private_repo():
+  gh, calls = fake_gh({("api", "repos/me/tool", "--jq", ".visibility"): (True, "private\n")})
+  done, _report = setup.check(gh, "me/tool", setup.steps(step("vulnerability-reporting")), apply=True)
+  assert done == {"vulnerability-reporting"}
+  assert not any("-X" in call for call in calls)
+
+
+def test_setup_check_changes_nothing_on_github():
+  gh, calls = fake_gh({})
+  setup.check(gh, "me/tool", setup.steps(step("dependabot-alerts")), apply=False)
+  assert not any("-X" in call for call in calls)
+
+
+def test_setup_opens_an_issue_once_and_closes_it_when_ticked():
+  issues = [
+    {"number": 1, "state": "CLOSED", "body": "<!-- setup:skipped -->"},
+    {"number": 2, "state": "OPEN", "body": "<!-- setup:finished -->"},
+  ]
+  gh, calls = fake_gh({("issue", "list"): (True, json.dumps(issues))})
+  todo = setup.steps("\n".join([step("new"), step("skipped"), step("finished", done=True)]))
+  setup.sync_issues(gh, todo)
+  created = [call for call in calls if call[:2] == ["issue", "create"]]
+  assert len(created) == 1
+  assert "<!-- setup:new -->" in created[0][-1]
+  assert ["issue", "close", "2", "--comment", "Done: ticked in SETUP.md."] in calls
+
+
+def test_setup_checklist_follows_the_options(generate):
+  everything = generate(project_slug="everything", use_mkdocs="true", use_integration_tests="true")
+  everything = (everything / "SETUP.md").read_text(encoding="utf-8")
+  ids = [found.id for found in setup.steps(everything)]
+  assert len(ids) == len(set(ids))
+  assert set(setup.CHECKS) | set(setup.ACTIONS) <= set(ids)
+  internal = (generate(project_slug="internal", license="Proprietary") / "SETUP.md").read_text(encoding="utf-8")
+  assert {"pypi", "pages", "integration-secrets"}.isdisjoint(found.id for found in setup.steps(internal))

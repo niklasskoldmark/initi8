@@ -31,11 +31,13 @@ run_steps \
   'test ! -e "$slug" || { echo "$PWD/$slug already exists."; false; }' \
   'echo "Not sure which license to pick? Read $licenses"' \
   'test -n "$release" || { echo "initi8 has no releases."; false; }' \
-  'uvx cruft create --checkout "$release" --skip CHANGELOG.md --skip README.md --skip ARCHITECTURE.md --skip AGENTS.md --extra-context "{\"project_slug\": \"$slug\"}" "$TEMPLATE"' \
+  'uvx cruft create --checkout "$release" --skip CHANGELOG.md --skip README.md --skip ARCHITECTURE.md --skip AGENTS.md --skip SETUP.md --extra-context "{\"project_slug\": \"$slug\"}" "$TEMPLATE"' \
   'cd "$slug"' \
   'git init --quiet --initial-branch main' \
   'uv sync --all-extras' \
   'git add -A' \
   'git commit --quiet -m "chore: initial project from initi8 $release"' \
-  'gh repo create "$slug" "$visibility" --source . --push' \
-  'echo "Created $PWD from initi8 $release. Next: the one-time settings in Staying in sync with the template, in the initi8 README."'
+  'gh repo create "$slug" "$visibility" --source . --remote origin' \
+  'scripts/setup.sh' \
+  'git push -u origin main' \
+  'echo "Created $PWD from initi8 $release. The setup steps still open are in SETUP.md, and as issues on GitHub."'
