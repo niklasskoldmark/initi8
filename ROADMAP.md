@@ -3,6 +3,18 @@
 What initi8 might do next. Moved out of the README to keep it short.
 When an idea is done, its row goes, and the release notes in `docs/releases/` say what changed.
 
+## Where we left off
+
+Updated 2026-12-03. Replace this section when work picks up again.
+
+- **Released:** initi8 v0.37.2, with the spelling fix for the File sync list. It reaches sweidentipy by itself. If CI passes, it auto-merges. If not, the pull request stays open with the reason.
+- **sweidentipy:** auto-merge is on, and File sync copies the SPAR schemas and test files from spar-upstream. Its own dependencies are extras: run `uv sync --all-extras` there, not `uv sync`.
+- **Next, in order:**
+  1. R44 and R45: two small fixes found on the way.
+  2. R18: write the design of the mirror template, from [Mirror template](#mirror-template-r18). Then split the template folder into a shared core and the Python package.
+  3. Rebuild spar-upstream from the mirror template.
+- **Open in sweidentipy:** whether File sync replaces `testdata/fetch.py`. There's an issue for it in that repo.
+
 ## Ideas
 
 Each idea has an ID, like R7, to refer to it in conversations, issues and commit messages. An ID never changes and is never reused. A new idea gets the next free number, wherever it lands in the table.
@@ -26,12 +38,13 @@ For both priority and effort, 1 is the one to pick first: most important, or qui
 
 | ID | Priority | Effort | Idea | Why |
 |----|----------|--------|------|-----|
+| R44 | 3 | 1 | `wait_for_ci.sh` only waits for a run that started after it was called. Today it takes any run of the current commit, so after `gh workflow run` on a commit with an earlier run, it returns that one | It returned an old Template update run in sweidentipy, and the next step read an old pull request. |
+| R45 | 3 | 1 | Projects with extras: the docs and scripts say `uv sync --all-extras`, or `[tool.uv]` makes the extras part of the default sync | Plain `uv sync` removes the extras' packages. In sweidentipy that removed zeep and sqlmodel, and ty and pytest failed in pre-commit. |
 | R13 | 3 | 2 | Template update workflow: copy answers for new variables from a settings file | New variables get defaults in automatic updates today. |
 | R14 | 3 | 2 | `container_registry` choice: ghcr (default), dockerhub with README sync, acr, ecr or gar | One place to pick where images go. See [Publishing targets](#publishing-targets). |
 | R15 | 3 | 2 | Apply repo settings from CI: a second GitHub App, with the Administration permission, that does the setup steps on the first push | No setup script to run. A separate App, since Administration is a big permission to keep in the update App. |
 | R16 | 3 | 2 | `.aiignore` as the one source of what coding assistants leave out, in `.gitignore` syntax. A pre-commit hook generates each tool's file from it: a marked block in `.cursorignore`, `.codeiumignore`, `.geminiignore` and `.aiexclude`, with a section below it for the tool's own lines that is never overwritten. For Claude Code, `Read()` deny rules in `.claude/settings.json`, tracked in `.claude/aiignore-managed.txt` so its other settings stay. A choice like `ai_tools` decides which files exist. CI fails when a generated part is out of date | One list instead of one per tool, and no drift between them. JetBrains and Qwen read `.aiignore` directly. Codex has no ignore file, and Copilot's exclusion is a repo setting, so the README says they aren't covered. This keeps noise out of the context. It is not a security boundary: assistants can still run commands that read any file. |
 | R17 | 3 | 2 | An optional agent workflow for issues and pull requests, like `@claude` in an issue. Triggers limited to the repo owner, with the smallest permissions | An assistant can pick up an issue and open a pull request. Anyone who can write an issue could try to steer it, hence the limits. Off by default. |
-| R18 | 3 | 2 | Mirroring external documents: a source list, empty by default, of OpenAPI files, PDFs, Excel sheets and pages. Converted to text with markitdown, and a pull request when one changes. Built on spar-upstream's experience | Changes in external specifications show up as diffs. The text is also good context for the assistants. |
 | R19 | 3 | 2 | `api` choice: none (default) or fastapi. App factory, settings from `.env`, health endpoint, uvicorn, API tests with httpx, and an OpenAPI schema check. Uses the SQLModel models when `database` is on | The skeleton for services. Builds on the database choice instead of its own models. |
 | R20 | 3 | 2 | Supabase in the dev container: a `supabase/` folder with migrations, and the local stack started with the Supabase CLI. SQLModel gets the Postgres URL | A service, not a library, so it belongs with the dev container, not the Python options. |
 | R21 | 3 | 3 | Project sizes: a `project_size` choice of simple, medium or complex | A small package shouldn't carry the structure of a big application, and a big one needs more than a small package. See [Project sizes](#project-sizes). |
@@ -40,8 +53,9 @@ For both priority and effort, 1 is the one to pick first: most important, or qui
 | R24 | 3 | 3 | One shared environment for development, CI and deployment, built on the dev container | The same container in CI on any platform, and as the base of the deployed image. The dev container is done. Its `Dockerfile` becomes the `dev` stage. See [Shared environment](#shared-environment). |
 | R25 | 3 | 3 | Publishing skeleton: every publish target ships switched off, with an instruction page. Turn one on with a secret and a repository variable | Adding a target becomes: follow the page, add the secret, flip the variable. No code changes. See [Publishing targets](#publishing-targets). |
 | R26 | 3 | 3 | Project bootstrap with OpenTofu: GitHub repo settings, registry repository and cloud OIDC trust, created once | Automates the manual setup steps this README lists. See [Publishing targets](#publishing-targets). |
+| R18 | 3 | 4 | A mirror template, working name cur8: the second template in this repo, for repos that watch external documents and specifications, like spar-upstream. A guided setup tries the sources first: fetch, find the values that change on every fetch, filter, convert. Only then it creates the repo, with its schedule, secrets and App. Changes arrive as pull requests, and projects take the files they need with File sync | Changes in external specifications show up as readable diffs, and the next mirror, like Apsis or Skolfederation, takes minutes to set up. spar-upstream is rebuilt from it first. See [Mirror template](#mirror-template-r18). |
 | R27 | 3 | 4 | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
-| R28 | 3 | 4 | Project types as separate templates in this repo: Python package (today), container service, compose stack, OpenTofu module | A compose stack or an OpenTofu module isn't a Python package, but shares the same CI, security and README conventions. See [Project types](#project-types). |
+| R28 | 3 | 4 | Project types as separate templates in this repo, sharing one core: Python package (today), mirror (R18), container service, compose stack, OpenTofu module | A compose stack or an OpenTofu module isn't a Python package, but shares the same CI, security and README conventions. See [Project types](#project-types). |
 | R29 | 4 | 1 | A task runner, like poethepoet in `pyproject.toml`, as short names for the scripts: `uv run poe release` | The scripts in `scripts/` already do the work. A task runner would only add shorter names, and a list of them with `uv run poe`. |
 | R30 | 4 | 1 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
 | R31 | 4 | 1 | Optional test tools: hypothesis for property-based tests, pytest-xdist for parallel tests | Only for projects with complex data or slow tests. Add them in the project that needs them first. |
@@ -50,12 +64,10 @@ For both priority and effort, 1 is the one to pick first: most important, or qui
 | R34 | 4 | 3 | Marketplace kits for Azure, AWS and Google Cloud: the artifacts and a checklist | Marketplaces need a business account and a review, so only the preparation can be automated. See [Publishing targets](#publishing-targets). |
 | R35 | 4 | 3 | VM appliances: Packer builds, Vagrant boxes in a box registry | For full virtual machines, not packages. Dev containers cover development environments. |
 | R36 | 4 | 3 | Django as its own template, next to the package one | `manage.py`, settings and apps don't fit the package layout. Fits the row on project types as separate templates. |
+| R43 | 4 | 3 | Investigate Copier, and maybe move to it from cookiecutter and cruft. Copier can apply several templates to one project, each with its own answers and updates. Compare it on: layering a shared core with a type template, updates and conflicts, `.rej` handling, migrating existing projects, and the maintenance of both | The templates share a core inside one repo for now. If that layering gets heavy, Copier is built for it. See [Project types](#project-types). |
 | R37 | 4 | 5 | Moving between Git hosts: the template and its projects can each move between GitHub, GitLab, Bitbucket and Azure Repos, and projects follow the template to its new home | A template collection that works on any host, and moves without breaking its projects. See [Moving between hosts](#moving-between-hosts). Depends on `git_platform`. |
 | R38 | 4 | 5 | Cloud deployment targets as OpenTofu modules: Azure, AWS, Google Cloud, OpenStack | One language for every cloud. See [Deployment](#deployment). |
 | R39 | 4 | 5 | App store targets for templates in other languages: Apple App Store, Google Play, Microsoft Store | Same skeleton: an API key or service account, an upload step, an instruction page. See [Publishing targets](#publishing-targets). |
-| R40 | 5 | 2 | A SQLModel recommendation: when a project starts to store or validate data with dataclasses or plain Pydantic, point it to SQLModel instead. As a hint in the Conventions, or a lint rule. Wait until SQLModel reaches 1.0 | SQLModel covers the table, the validation and the API schema in one class. Moving to it later costs more than starting with it. Pre-1.0, its breaking changes argue for waiting. |
-| R41 | 5 | 2 | Start a sub-project from the setup: `dlt init`, `supabase init`, `dbt init` or `django-admin startproject`, run in the right folder when the project is created | Each tool already has its own init. initi8 only needs to run it in the right place, with the project's settings. |
-| R42 | 5 | 3 | Accepted issues that follow the repo, as a `meta` branch with its own history: issues, TODO, wiki pages, milestones and tasks as files. A script or the dev container checks it out next to the code with `git worktree add .meta meta`, so `git pull` brings both. Issues and the wiki on GitHub become synced views, with the same mechanism as releases and the setup checklist. Compare with git-issue's nested `.issues` repository and git-bug's own refs first | Reports arrive on the platform, but once accepted, an item is project knowledge. A branch moves with every clone and mirror, needs no server changes, and CI can ignore it, so meta commits never start the code checks. |
 
 ## Notes on the bigger ideas
 
@@ -228,3 +240,57 @@ A compose stack, an OpenTofu module or a container service isn't a Python packag
 They would be separate templates, side by side in this repo, sharing the same CI, security and README conventions.
 cookiecutter and cruft support several templates in one repo. `.cruft.json` remembers which one a project came from, in its `directory` field.
 An OpenTofu module template would follow the registry's rules from the start: a repo named `terraform-<target>-<name>`, the standard layout and version tags.
+
+**Decided, 2026-12-02:** one repo, several templates, with a shared core. The core holds what every type needs: CI conventions, security checks, AGENTS.md, the setup checklist, template updates and File sync. A script keeps the core's files in sync between the template folders, and CI checks that they match. The mirror template (R18) comes first. If layering a core and a type gets heavy, Copier is the way out: R43.
+
+### Mirror template (R18)
+
+A template for repos that watch external documents: API specifications, XML schemas, PDF manuals and web pages. spar-upstream is the model, and it is rebuilt from this template first. Other candidates: the Apsis Pro API, Skolfederation and SS 12000. Working name: cur8. It curates sources, it doesn't copy them blindly.
+
+**Decided so far, 2026-12-02:**
+
+- One repo, several templates. The mirror template lives next to the Python package template in this repo. What both use moves into a shared core, kept in sync by a script and checked in CI, like the scripts copied into the template today. See [Project types](#project-types). Copier is R43.
+- The repo name stays initi8. Names for the parts can come later.
+- Generated mirror repos are private by default. Redistributing third-party texts and schemas can break copyright or terms of use.
+
+**The guided setup.** The repo is created last, once the sources are known to work.
+
+1. Pick the sources: a single file, a whole site, part of a site, several sites, or a mix.
+2. Fetch once and check that it reaches each source. If it doesn't, work out the authentication.
+3. Choose which parts to keep, and how to convert them: PDF to text, HTML to Markdown, a spreadsheet to CSV.
+4. Fetch a few more times, and find the values that change on every fetch, like the current time or a new UUID in an example. Replace them with a placeholder, so a commit only happens when something real changed.
+5. Find a cheaper way to see a change, if the source has one: an ETag, a Last-Modified date, a version number or a checksum file.
+6. Decide what to pull out of the files, like test cases or descriptions of the properties.
+7. Decide what a change leads to: a pull request, an issue, an artifact, or File sync into other projects.
+8. Create the repo on GitHub, or another host, and set up the workflows, secrets and the App.
+
+**Fetching:**
+
+- Static pages with httpx and a parser, limited to the URL prefixes in the config.
+- Pages built by JavaScript with Playwright, as an option. It's heavy, so only sites that need it get it.
+- Specifications and files, like OpenAPI, XSD, WSDL, PDF, Excel and ZIP, downloaded as they are. Archives are unpacked next to the original, like spar-upstream's `.zip.d` folders.
+- Polite by default: a User-Agent that names the repo, a delay between requests, and conditional requests, so an unchanged file isn't downloaded again.
+- Authentication from secrets: a token or basic auth in a header, or a saved browser session for sites behind a login.
+
+**Cleaning, before anything is committed:**
+
+- HTML: remove scripts, styles, navigation, footers and form tokens, then convert to Markdown with markitdown.
+- JSON and YAML: sorted keys and fixed formatting, so the order of the fields doesn't make a diff.
+- The rules from setup step 4: a list of patterns per source, like UUIDs, timestamps and cache-busting query strings, each replaced with a placeholder.
+- Tests for those rules, with dirty sample files, so a pattern never eats real content.
+
+**Working locally:** a dry run that fetches into a cache once, then reruns the filters and rules on the cache. It prints a diff against the committed files, without touching git. That's how the rules are tuned without fetching again and again.
+
+**Checks:** the same as every project gets, like ruff, zizmor, cspell and gitleaks, plus checks that each converted file still parses. Spelling skips the mirrored files: they are in the source's own words.
+
+**When something changed:**
+
+- A pull request with the diff, from the repo's own workflow step, like File sync's. Not `peter-evans/create-pull-request`: that was the first idea, before initi8 had its own.
+- A short summary on top, where a tool exists: oasdiff for OpenAPI. A summary by an LLM is an option for later.
+- Projects that need the files take them with File sync. sweidentipy already does that from spar-upstream.
+
+**What spar-upstream taught us:**
+
+- Media links carry IDs, like `media/tccjzplr/`, that change when a file is republished. The config should name a file by its page or title, and look the link up on each run.
+- The PDFs are large, and each version is a new full copy in git. Keep the extracted text, and the PDFs only where they're needed.
+- `.DS_Store` was committed there, since it wasn't made from initi8. The core's guards prevent that.
