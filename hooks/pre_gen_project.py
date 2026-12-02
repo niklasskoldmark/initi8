@@ -6,6 +6,7 @@ import sys
 
 PROJECT_SLUG = "{{ cookiecutter.project_slug }}"
 PACKAGE_NAME = "{{ cookiecutter.package_name }}"
+CLASS_NAME = "{{ cookiecutter.class_name }}"
 PYTHON_REQUIRES = "{{ cookiecutter.python_requires }}"
 PYTHON_NEWEST = "{{ cookiecutter._python_newest }}"
 
@@ -22,6 +23,10 @@ if not re.fullmatch(r"[a-z_][a-z0-9_]*", PACKAGE_NAME):
 # A keyword can't be imported. A standard library name would be shadowed, or would shadow your package.
 if keyword.iskeyword(PACKAGE_NAME) or PACKAGE_NAME in sys.stdlib_module_names:
   errors.append(f"package_name {PACKAGE_NAME!r}: that name is taken by Python itself. Pick another.")
+
+# The main class in core.py. CapWords by convention, like MyPackage.
+if not CLASS_NAME.isidentifier() or keyword.iskeyword(CLASS_NAME):
+  errors.append(f"class_name {CLASS_NAME!r}: use letters and digits, like MyPackage.")
 
 # CI and the classifiers are built from the oldest version, so it must have this simple form.
 match = re.fullmatch(r">=3\.(\d+)", PYTHON_REQUIRES)

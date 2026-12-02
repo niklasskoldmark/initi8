@@ -1,7 +1,7 @@
 {
   "project_slug": "mypackage",
   "package_name": "{{ cookiecutter.project_slug.lower().replace('-', '_').replace('.', '_') }}",
-  "class_name": "{{ cookiecutter.project_slug.replace('-', '_').split('_') | map('capitalize') | join('') }}",
+  "class_name": "{{ cookiecutter.package_name.split('_') | map('capitalize') | join('') }}",
   "project_description": "A short description of the project",
   "author_name": "Niklas Sköldmark",
   "github_username": "niklasskoldmark",
