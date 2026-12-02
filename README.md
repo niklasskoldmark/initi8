@@ -48,10 +48,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
-  - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
   - [Scripts for initi8](#scripts-for-initi8)
@@ -2268,10 +2267,9 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
-  - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2282,7 +2280,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.34.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2306,10 +2304,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.34.0 — 2026-12-02**
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
-  - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2354,10 +2351,9 @@ Existing projects: the update changes `scripts/template-update.sh`, `scripts/REA
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - **v0.33.0 — 2026-12-02**
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
-  - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2407,10 +2403,9 @@ Existing projects: the update adds `CONTRIBUTING.md`, and changes `AGENTS.md`. A
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - **v0.32.0 — 2026-12-02**
-  - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2430,48 +2425,6 @@ Existing projects: the update adds `CONTRIBUTING.md`, and changes `AGENTS.md`. A
 - `AGENTS.md` asks for one commit per topic. A new feature and a fix to an old one are two commits, each with its own message, even in one pull request.
 
 Existing projects: the update adds the `.env` lines to `.gitignore`. Check that a `.env` you meant to commit isn't one. To get the settings: `uvx cruft update --variables-to-update '{"use_settings": "true"}'`.
-
-### v0.31.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Secrets](#secrets)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
-  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
-  - **v0.31.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Choosing a license
-
-- The license question now links to a guide: which license to pick for what, and the pros and cons of each. It's the README in the template's `licenses/` folder, next to the license texts. Each answer also has a one-line summary with its main trade-off.
-- The folder was `.licenses`, and is now `licenses`, so it shows up on GitHub. It still never reaches a project.
-- initi8's README keeps a short License section that links to the guide.
-
-Existing projects: nothing changes.
 
 <!-- releases end -->
 

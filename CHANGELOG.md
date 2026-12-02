@@ -6,6 +6,13 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.34.0] - 2026-12-02
+
+### Added
+
+- Turn on a template option with template-update.sh --enable
+- Template blocks: the template keeps marked parts of a project's own files current
+
 ## [0.33.0] - 2026-12-02
 
 ### Added
