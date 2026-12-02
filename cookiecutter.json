@@ -8,6 +8,7 @@
   "initial_version": "0.1.0",
   "license": "MIT",
   "use_mkdocs": "false",
+  "use_integration_tests": "false",
   "spell_languages": [
     "en",
     "en,sv"

@@ -115,6 +115,10 @@ testpaths  = ["tests", "src"]
 addopts    = "-v --doctest-modules --cov={{ cookiecutter.project_slug }} --cov-report=term-missing"
 pythonpath = ["src"]
 
+[tool.coverage.report]
+# The test run fails if total coverage drops below this. Raise it as the tests improve.
+fail_under = 80
+
 # ==============================================================================
 # LINTING & FORMATTING — ruff
 # ==============================================================================
@@ -199,6 +203,8 @@ dev = [
   "pytest>=9.1",
   "pytest-cov>=6.0",
   "ruff>=0.15",
+  "ty>=1.0",
+  "zizmor>=1.33",
   "cruft>=2.16",
 ]
 docs = [

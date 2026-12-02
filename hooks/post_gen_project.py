@@ -22,6 +22,13 @@ if "{{cookiecutter.use_mkdocs}}" != "true":  # noqa: PLR0133  rendered by cookie
       path.unlink()
 
 # ------------------------------------------------------------------------------
+# Integration tests — remove the folder and workflow if not enabled
+# ------------------------------------------------------------------------------
+if "{{cookiecutter.use_integration_tests}}" != "true":  # noqa: PLR0133  rendered by cookiecutter
+  shutil.rmtree(ROOT / "tests" / "integration")
+  (ROOT / ".github" / "workflows" / "integration.yml").unlink()
+
+# ------------------------------------------------------------------------------
 # .ruff.toml — only there so ruff skips the unrendered template in the initi8 repo.
 # In a generated project it would exclude every file and override [tool.ruff].
 # ------------------------------------------------------------------------------

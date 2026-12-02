@@ -1,0 +1,38 @@
+name: Integration
+
+# Runs tests/integration against real services, with credentials from GitHub secrets.
+# Manual (Actions tab, Run workflow) and weekly.
+# Never on pull requests. Code from a fork must not reach the secrets.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          python-version: "3.13"
+
+
+      - name: Install dependencies
+        run: uv sync --all-extras
+
+      # One env line per secret. Add the secrets under Settings, Secrets and variables, Actions.
+      # Never echo a secret or anything derived from it.
+      - name: Integration tests
+        env:
+          RUN_INTEGRATION_TESTS: "1"
+          EXAMPLE_API_TOKEN: ${{ "{{" }} secrets.EXAMPLE_API_TOKEN {{ "}}" }}
+        run: uv run pytest tests/integration --no-cov --tb=short
