@@ -46,3 +46,13 @@ def test_template_update_lists_rej_files(tmp_path):
   (tmp_path / "README.md").write_text("fixed\n", encoding="utf-8")
   (tmp_path / "pyproject.toml.rej").write_text("a hunk\n", encoding="utf-8")
   assert conflicts(tmp_path) == ["pyproject.toml.rej"]
+
+
+def test_template_update_asks_for_the_option_to_enable(tmp_path):
+  run("git init -q -b main", tmp_path)
+  (tmp_path / "scripts").mkdir()
+  for name in ["template-update.sh", "steps.sh"]:
+    (tmp_path / "scripts" / name).write_text((TEMPLATE_UPDATE.parent / name).read_text(encoding="utf-8"), encoding="utf-8")
+  result = subprocess.run(["bash", "scripts/template-update.sh", "--enable"], cwd=tmp_path, capture_output=True, text=True, check=False)  # noqa: S607 - the script under test
+  assert result.returncode == 2
+  assert "--enable <option>" in result.stderr

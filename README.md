@@ -45,7 +45,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
+  - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
@@ -1408,11 +1410,13 @@ Dependabot keeps the two images in the `Dockerfile` up to date: the Debian base 
 | `.devcontainer/devcontainer.json` | How VS Code runs it: the user, the `.venv` volume, the extensions, and what to run once it's created |
 | `.devcontainer/post-create.sh` | Runs once, when the container is created: `uv sync --all-extras`, and the git hooks if there are none |
 
-To add a dev container to an existing project, run the template update with the new answer:
+To add a dev container to an existing project:
 
 ```bash
-uvx cruft update --variables-to-update '{"use_devcontainer": "true"}'
+scripts/template-update.sh --enable use_devcontainer
 ```
+
+See [Turning on an option](#turning-on-an-option).
 
 ## Coding assistants
 
@@ -1552,8 +1556,10 @@ The tests never touch your real keychain or secret files. They replace both, and
 To add it to an existing project:
 
 ```bash
-uvx cruft update --variables-to-update '{"use_settings": "true"}'
+scripts/template-update.sh --enable use_settings
 ```
+
+See [Turning on an option](#turning-on-an-option).
 
 ## Private folder
 
@@ -1965,6 +1971,7 @@ No API tokens needed.
 - **Staying in sync with the template**
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
+  - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
@@ -2001,6 +2008,7 @@ cruft compares that commit with the newest one in initi8, and turns the differen
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
   - **Automatically, every week**
   - [By hand](#by-hand)
+  - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
@@ -2082,6 +2090,7 @@ Good to know:
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
   - [Automatically, every week](#automatically-every-week)
   - **By hand**
+  - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
@@ -2116,6 +2125,8 @@ To give a variable a value other than its default, for example one that is new i
 uvx cruft update --variables-to-update '{"spell_languages": "en,sv"}'
 ```
 
+For an option that is `true` or `false`, the script does it in one go. See below.
+
 Then look for `.rej` files, run the checks and commit:
 
 ```bash
@@ -2128,6 +2139,49 @@ Good to know:
 - cruft needs the full URL. It does not expand `gh:` shortcuts.
 - `uvx cruft diff` doesn't preview an update. It shows how your project differs from the template version it is on now.
 - See [What's new](#whats-new) for what an update brings, and why.
+
+### Turning on an option
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+  - [Automatically, every week](#automatically-every-week)
+  - [By hand](#by-hand)
+  - **Turning on an option**
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+An option you didn't pick when the project was created can be turned on later, as a pull request of its own:
+
+```bash
+scripts/template-update.sh --enable use_settings
+```
+
+It stays on the project's current initi8 release, so the pull request holds only that option's files. It works on a branch named `enable-<option>`: cruft renders the template with the option on, and applies the difference. Then it runs the checks, opens the pull request, waits for CI and merges, like a template update. If a file doesn't merge, it stops and lists it. Fix it, then run `scripts/template-update.sh --continue`.
+
+The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_toc`, `use_devcontainer` and `use_settings`. See [Variables](#variables). If nothing changes, the option was already on, or the project's release doesn't have it yet. Update first, then.
 
 ## What's new
 
@@ -2153,6 +2207,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
@@ -2166,6 +2221,47 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
+  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
+  - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Turning on an option
+
+- `scripts/template-update.sh --enable <option>` turns on a template option in an existing project, as a pull request of its own. It stays on the project's current release, so the pull request holds only that option. Like `use_settings` or `use_devcontainer`. See [Turning on an option](#turning-on-an-option).
+- `--continue` works for both kinds of branch, `template-update` and `enable-<option>`, with a commit message to match.
+
+Existing projects: the update changes `scripts/template-update.sh`, `scripts/README.md` and `CONTRIBUTING.md`.
+
 ### v0.33.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2190,6 +2286,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.33.0 — 2026-12-02**
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
@@ -2242,6 +2339,7 @@ Existing projects: the update adds `CONTRIBUTING.md`, and changes `AGENTS.md`. A
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - **v0.32.0 — 2026-12-02**
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
@@ -2289,6 +2387,7 @@ Existing projects: the update adds the `.env` lines to `.gitignore`. Check that 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - **v0.31.0 — 2026-12-02**
