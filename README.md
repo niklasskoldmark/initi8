@@ -715,9 +715,9 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 | 4 | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
 | 4 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
 
-### Notes on the bigger ideas
+### Notes on the bigger ideas [TOC]
 
-#### Project sizes
+#### Project sizes [TOC]
 
 One choice that decides the structure, not the quality bar.
 All sizes keep the same checks: ruff, ty, tests, gitleaks and the rest.
@@ -728,7 +728,7 @@ All sizes keep the same checks: ruff, ty, tests, gitleaks and the rest.
 
 The post-gen hook already removes files for options that are off. The sizes would work the same way.
 
-#### Growing a project
+#### Growing a project [TOC]
 
 cruft can already do half of this.
 `uvx cruft update --variables-to-update '{"project_size": "medium"}'` renders the template with the new answer, so the new structure's files arrive as a normal template update.
@@ -736,7 +736,7 @@ What cruft can't do is move your own code into the new structure, because it onl
 That part needs a migration script per step, for example `simple → medium`, that moves modules and fixes imports.
 Each script would be tested in initi8's own CI, on a generated project of the smaller size.
 
-#### Shared environment
+#### Shared environment [TOC]
 
 Development, CI and deployment all need an environment: an OS, Python, uv and system libraries.
 The [dev container](https://containers.dev) standard describes it once, in `.devcontainer/devcontainer.json`.
@@ -774,7 +774,7 @@ Watch out for:
 - Macs with Apple Silicon are ARM, most CI runners are x86. Build the image for both.
 - Several Python versions need one image per version, or uv installing them inside one image.
 
-#### Deployment
+#### Deployment [TOC]
 
 Deployment files solve different layers. Most projects need only the first one or two.
 
@@ -797,7 +797,7 @@ A `deployment` choice could follow the project sizes:
 This fits best together with the FastAPI service option, since a service is what usually gets deployed.
 The `runtime` stage in [Shared environment](#shared-environment) is the image that gets deployed.
 
-#### Other platforms
+#### Other platforms [TOC]
 
 No single format covers CI, pull requests, issues, labels and wikis on every platform.
 Issues, labels and wikis mostly live in the platform's database, not in the repo.
@@ -821,7 +821,7 @@ Suggested order:
 2. A Renovate option.
 3. A `git_platform` choice that generates each platform's wrappers, templates and label sync. Start with the platform that is actually needed.
 
-## Maintaining this template
+## Maintaining this template [TOC]
 
 When you change the template:
 
