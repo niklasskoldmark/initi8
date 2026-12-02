@@ -119,4 +119,5 @@ Go through every point. Most of them are easy to forget, because nothing fails w
 - Never commit `.DS_Store`, `._*`, `Thumbs.db` or other system files.
 - Never put secrets in the repo, in examples or in tests. Use obviously fake values.
 - Never use `pull_request_target` in a workflow.
+- Never name a private project in new text in this public repo. Write "a project" instead. See the lessons learned in `ARCHITECTURE.md`.
 - Never put Jinja in a YAML file Dependabot reads. Cut the part out in `hooks/post_gen_project.py` instead.
