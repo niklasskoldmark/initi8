@@ -5,7 +5,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 ## Contents
 
 <!-- TOC start: generated from [TOC]. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Stack](#stack)
@@ -38,6 +38,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -60,7 +61,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 ## Stack
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -112,7 +113,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 ## How it fits together
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -151,7 +152,7 @@ The diagrams use three kinds of boxes:
 ### The layers
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -255,7 +256,7 @@ Read it from the top:
 ### Which file configures which tool
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -315,7 +316,7 @@ flowchart LR
 ### A project's lifetime
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -379,7 +380,7 @@ flowchart TB
 ### What happens on a commit and a push
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -447,7 +448,7 @@ sequenceDiagram
 ### How template updates reach a project
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -505,7 +506,7 @@ The section [Staying in sync with the template](#staying-in-sync-with-the-templa
 ## Usage
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -534,7 +535,7 @@ The section [Staying in sync with the template](#staying-in-sync-with-the-templa
 ### Create a new project
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -571,7 +572,7 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
 ### Variables
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -615,7 +616,7 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
 ### First-time setup after generation
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -666,7 +667,7 @@ Find the folder with `git config --show-origin --get-all core.hooksPath`.
 ## Checks in a generated project
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -715,7 +716,7 @@ Run all of them by hand with `uv run pre-commit run --all-files`.
 ### Docstrings
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -752,7 +753,7 @@ A function that raises needs `Raises:`.
 ### Doctests
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -788,7 +789,7 @@ If a module needs an optional dependency that isn't installed, add its path to `
 ### Coverage floor
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -826,7 +827,7 @@ Doctests count too, so a high number doesn't prove the important code is tested.
 ### Secret scanning
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -864,7 +865,7 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
 ### Workflow security
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -906,7 +907,7 @@ The template follows its advice:
 ### Dependabot
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -948,7 +949,7 @@ The checksum is in `gitleaks_<version>_checksums.txt` on the gitleaks release pa
 ## Private folder
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -989,7 +990,7 @@ It only exists on your machine, so put conclusions that matter to others in the 
 ## Integration tests
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1035,7 +1036,7 @@ RUN_INTEGRATION_TESTS=1 uv run pytest tests/integration --no-cov
 ## Spell checking
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1071,7 +1072,7 @@ Use it for projects with Swedish APIs, field names or documentation.
 ## License
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1120,7 +1121,7 @@ This table is a summary, not legal advice. For work code, check your organizatio
 ## Table of contents
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1174,6 +1175,7 @@ That is `--sections`, on in the hook and the workflow. A README can't have a lis
 
 Good to know about the boxes:
 
+- Only one box is open at a time. All boxes share the name `toc`, so opening one closes the others. Browsers support this since 2024. If GitHub ever drops the attribute, the boxes still work, they just stay open until closed.
 - They are rebuilt from the headings on every run, like the main list. Remove the tag and they disappear.
 - They make the raw file much longer. On the rendered page each box is one line until it is opened.
 - You can still put extra tags under headings for a full list there. A tag at the end of a heading, like `## Usage [TOC]`, moves to its own line under the heading.
@@ -1181,7 +1183,7 @@ Good to know about the boxes:
 ## Commit messages
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1220,7 +1222,7 @@ It needs a GitHub Copilot subscription and the Copilot Chat extension, which VS 
 ## Release workflow
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1263,7 +1265,7 @@ gh release create v0.1.1 --generate-notes
 ### PyPI trusted publishing setup
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1298,7 +1300,7 @@ No API tokens needed.
 ## Staying in sync with the template
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1330,7 +1332,7 @@ cruft compares that commit with the newest one in initi8, and turns the differen
 ### Automatically, every week
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1373,7 +1375,7 @@ Good to know:
 ### By hand
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1428,7 +1430,7 @@ Good to know:
 ## What's new
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1445,6 +1447,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1466,10 +1469,10 @@ Good to know:
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
 
-### 2026-12-02 — Contents box under every heading
+### 2026-12-02 — one Contents box open at a time
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1486,6 +1489,48 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - **2026-12-02 — one Contents box open at a time**
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- All Contents boxes share a name, so opening one closes the others. Moving around the page no longer leaves open boxes behind.
+
+### 2026-12-02 — Contents box under every heading
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - **2026-12-02 — Contents box under every heading**
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1510,7 +1555,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ### 2026-12-02 — zizmor-action
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1527,6 +1572,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - **2026-12-02 — zizmor-action**
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1551,7 +1597,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ### 2026-12-02 — tags at the end of headings
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1568,6 +1614,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - **2026-12-02 — tags at the end of headings**
@@ -1591,7 +1638,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ### 2026-12-02 — table of contents
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1608,6 +1655,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1632,7 +1680,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ### 2026-12-02 — license choice
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1649,6 +1697,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1677,7 +1726,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ### 2026-12-02 — Copilot commit messages
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1694,6 +1743,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1718,7 +1768,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ### 2026-12-02 — template updates and diagrams
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1735,6 +1785,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1763,7 +1814,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ### 2026-12-02 — private folder
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1780,6 +1831,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1804,7 +1856,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ### 2026-12-02 — checks and security
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1821,6 +1873,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1851,7 +1904,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ### 2026-12-02 — Swedish spell checking
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1868,6 +1921,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1891,7 +1945,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ### 2026-12-02 — Python 3.11, docstrings, doctests, Dependabot
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1908,6 +1962,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1939,7 +1994,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ### 2026-12-01 — fixes
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -1956,6 +2011,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
@@ -1983,7 +2039,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 ## TODO
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -2032,7 +2088,7 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 ### Notes on the bigger ideas
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
@@ -2169,7 +2225,7 @@ Suggested order:
 ## Maintaining this template
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
-<details>
+<details name="toc">
 <summary>Contents</summary>
 
 - [Contents](#contents)
