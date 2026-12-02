@@ -1,15 +1,22 @@
 # Weekly PRs for outdated GitHub Actions and packages. CI runs on each PR, and generates test projects with the change.
+# Commit messages: "ci(deps): bump ..." and "chore(deps): bump ...", so they pass the Conventional Commits check.
 # Cooldown: a new release waits 7 days. A hijacked release is usually pulled before then.
 version: 2
 updates:
   # initi8's own workflows and dev tools.
   - package-ecosystem: "github-actions"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
     directory: "/"
     schedule:
       interval: "weekly"
     cooldown:
       default-days: 7
   - package-ecosystem: "uv"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
     directory: "/"
     schedule:
       interval: "weekly"
@@ -17,6 +24,9 @@ updates:
       default-days: 7
   # The template's workflows. Every generated project gets these pins, so they matter most.
   - package-ecosystem: "github-actions"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
     directory: "/{{cookiecutter.project_slug}}"
     schedule:
       interval: "weekly"

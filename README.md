@@ -26,6 +26,10 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Commit message check](#commit-message-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -38,6 +42,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -97,6 +102,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 | Write code | **VS Code** | The editor. With the recommended extensions it shows ruff, ty and spelling problems as you type. | [Home](https://code.visualstudio.com) · [GitHub](https://github.com/microsoft/vscode) · [Wikipedia](https://en.wikipedia.org/wiki/Visual_Studio_Code) |
 |  | **ruff** | Finds bugs and style problems (linting) and formats the code. 2-space indent, line length 140, Google-style docstrings. | [Docs](https://docs.astral.sh/ruff/) · [GitHub](https://github.com/astral-sh/ruff) · [Wikipedia: linting](https://en.wikipedia.org/wiki/Lint_(software)) |
 |  | **ty** | Checks that types add up, e.g. that a function gets a number where it expects a number. | [Docs](https://docs.astral.sh/ty/) · [GitHub](https://github.com/astral-sh/ty) · [Wikipedia: type system](https://en.wikipedia.org/wiki/Type_system) |
+|  | **EditorConfig** | Tells any editor the basic file rules: 2-space indent, UTF-8, a newline at the end. VS Code reads it with the EditorConfig extension. JetBrains and many others read it by themselves. | [Home](https://editorconfig.org) · [GitHub](https://github.com/editorconfig/editorconfig) · [Wikipedia](https://en.wikipedia.org/wiki/EditorConfig) |
 |  | **cSpell** | Spell checks code and comments in VS Code. English, or English and Swedish. | [Home](https://cspell.org) · [GitHub](https://github.com/streetsidesoftware/cspell) |
 |  | **GitHub Copilot** (optional) | Writes a commit message from your staged changes when you click the sparkle button in Source Control. With `copilot_commit_messages=true` it follows Conventional Commits. See [Commit messages](#commit-messages). | [Docs](https://docs.github.com/copilot) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub_Copilot) |
 | Test | **pytest** | Runs the tests in `tests/` and the examples in docstrings (doctests). | [Home](https://pytest.org) · [Docs](https://docs.pytest.org) · [GitHub](https://github.com/pytest-dev/pytest) · [Wikipedia](https://en.wikipedia.org/wiki/Pytest) |
@@ -104,7 +110,8 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 | Security | **pip-audit** | Checks the installed packages against a list of known vulnerabilities. | [GitHub](https://github.com/pypa/pip-audit) |
 |  | **gitleaks** | Finds tokens, keys and passwords before they are committed, and in all of git history. | [Home](https://gitleaks.io) · [GitHub](https://github.com/gitleaks/gitleaks) |
 |  | **zizmor** | Finds unsafe patterns in the GitHub Actions workflows. In CI through the official zizmor-action, which shows findings in the Security tab. | [Docs](https://docs.zizmor.sh) · [GitHub](https://github.com/zizmorcore/zizmor) · [Action](https://github.com/zizmorcore/zizmor-action) |
-| Automation | **pre-commit** | Runs the checks on your machine every time you commit. Stops the commit if one fails. | [Home](https://pre-commit.com) · [GitHub](https://github.com/pre-commit/pre-commit) |
+| Automation | **pre-commit** | Runs the checks on your machine every time you commit. Stops the commit if one fails. Also checks the commit message. | [Home](https://pre-commit.com) · [GitHub](https://github.com/pre-commit/pre-commit) |
+|  | **conventional-pre-commit** | Checks that a commit message follows Conventional Commits, like `feat: add a parser`. git-cliff needs that format. Runs as a pre-commit hook after you write the message, and in CI. See [Commit message check](#commit-message-check). | [GitHub](https://github.com/compilerla/conventional-pre-commit) · [Conventional Commits](https://www.conventionalcommits.org) |
 |  | **GitHub Actions** | Runs the workflows in `.github/workflows/` on GitHub: CI, security, template updates, publishing and optional integration tests. | [Docs](https://docs.github.com/actions) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub#GitHub_Actions) |
 |  | **Dependabot** | Opens a pull request every week when a package or a GitHub Action is outdated. | [Docs](https://docs.github.com/code-security/dependabot) · [GitHub](https://github.com/dependabot/dependabot-core) · [Wikipedia: software bot](https://en.wikipedia.org/wiki/Software_bot) |
 |  | **Markdown TOC** | Turns `[TOC]` or `[[_TOC_]]` in a Markdown file into a table of contents, on GitHub only, with a small Contents box under every heading. A pre-commit hook and a workflow keep it up to date. See [Table of contents](#table-of-contents). | [Wikipedia: table of contents](https://en.wikipedia.org/wiki/Table_of_contents) |
@@ -307,6 +314,8 @@ flowchart LR
   csp["cspell.config.yaml"]:::file --> cspell("cSpell"):::tool
   pcc[".pre-commit-config.yaml"]:::file --> pc("pre-commit"):::tool
   vsc[".vscode/"]:::file --> vscode("VS Code"):::tool
+  ec[".editorconfig"]:::file --> vscode
+  pcc --> cpc("conventional-pre-commit"):::tool
   cj[".cruft.json"]:::file --> cruft("cruft"):::tool
   wfs[".github/workflows/"]:::file --> actions{{"GitHub Actions"}}:::service
   dpb[".github/dependabot.yml"]:::file --> dep{{"Dependabot"}}:::service
@@ -429,6 +438,8 @@ sequenceDiagram
   PC->>PC: pytest, with doctests and coverage
   PC->>PC: gitleaks on the staged files
   PC->>PC: table of contents in .md files, on GitHub
+  You->>PC: write the commit message
+  PC->>PC: conventional-pre-commit on the message
   alt a check fails
     PC-->>You: commit stopped, read the message
   else all pass
@@ -436,8 +447,10 @@ sequenceDiagram
   end
 
   You->>GH: git push
-  par test job, once per Python version
+  par test job, once per Python version, 3.11 to 3.15
     GH->>GH: ruff, ty, pytest, pip-audit
+  and commits job
+    GH->>GH: every new commit message and the PR title
   and security job
     GH->>GH: gitleaks on all history
   and zizmor job
@@ -666,6 +679,18 @@ if [ -f .pre-commit-config.yaml ]; then
 fi
 ```
 
+The commit message check needs a second global hook, a file named `commit-msg` in the same folder:
+
+```bash
+#!/bin/sh
+if [ -f .pre-commit-config.yaml ] && grep -q "commit-msg" .pre-commit-config.yaml; then
+  exec uv run pre-commit run --hook-stage commit-msg --commit-msg-filename "$1"
+fi
+```
+
+Make it executable with `chmod +x`.
+The `grep` matters. In a project made before the message check, every hook would otherwise run a second time when you write the message.
+
 Find the folder with `git config --show-origin --get-all core.hooksPath`.
 
 ## Checks in a generated project
@@ -685,6 +710,10 @@ Find the folder with `git config --show-origin --get-all core.hooksPath`.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Commit message check](#commit-message-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -702,7 +731,7 @@ Find the folder with `git config --show-origin --get-all core.hooksPath`.
 
 Every check runs in two places.
 pre-commit runs it on your machine before each commit.
-CI runs it on GitHub for every push and pull request to `main`.
+CI runs it on GitHub for every push and pull request to `main`, on every supported Python version: 3.11 to 3.15.
 A new push to the same branch cancels the CI run that is still going.
 
 | Check            | Command                                 | Fails when                                                        |
@@ -714,6 +743,7 @@ A new push to the same branch cancels the CI run that is still going.
 | Vulnerabilities  | `uv run pip-audit`                      | A dependency has a known vulnerability. CI only                   |
 | Secrets          | gitleaks                                | A token, key or password is in the commit                         |
 | Workflows        | `uv run zizmor --offline .github`       | A workflow has an unsafe pattern                                  |
+| Commit messages  | conventional-pre-commit                 | A commit message or PR title isn't a Conventional Commit          |
 
 Run all of them by hand with `uv run pre-commit run --all-files`.
 
@@ -734,6 +764,10 @@ Run all of them by hand with `uv run pre-commit run --all-files`.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Commit message check](#commit-message-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -771,6 +805,10 @@ A function that raises needs `Raises:`.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Commit message check](#commit-message-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -807,6 +845,10 @@ If a module needs an optional dependency that isn't installed, add its path to `
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Commit message check](#commit-message-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -845,6 +887,10 @@ Doctests count too, so a high number doesn't prove the important code is tested.
   - **Secret scanning**
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Commit message check](#commit-message-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -883,6 +929,10 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
   - [Secret scanning](#secret-scanning)
   - **Workflow security**
   - [Dependabot](#dependabot)
+  - [Commit message check](#commit-message-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -925,6 +975,10 @@ The template follows its advice:
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - **Dependabot**
+  - [Commit message check](#commit-message-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -949,6 +1003,179 @@ Dependabot doesn't update the gitleaks version.
 Update it with `uv run pre-commit autoupdate`.
 Then update `GITLEAKS_VERSION` and `GITLEAKS_SHA256` in `ci.yml` to match.
 The checksum is in `gitleaks_<version>_checksums.txt` on the gitleaks release page.
+
+### Commit message check
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+  - **Commit message check**
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+git-cliff writes the changelog from the commit messages.
+A message like "fixed stuff" doesn't fit any group, and leaves a gap in the changelog.
+So every message is checked:
+
+- **On your machine**, by conventional-pre-commit at pre-commit's `commit-msg` stage. It runs after you write the message, and stops the commit if the format is wrong. `uv run pre-commit install` installs it. With a global `core.hooksPath`, see [First-time setup](#first-time-setup-after-generation).
+- **In CI**, by the `commits` job. It checks every new commit in a push or pull request, and the pull request title. With "Squash and merge", the title becomes the commit message on `main`. Merge commits are skipped.
+
+Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` and `revert`. A scope is optional, like `fix(parser): ...`. A `!` marks a breaking change, like `feat!: ...`.
+
+Dependabot's messages pass too. It writes `ci(deps): bump ...` for actions and `chore(deps): bump ...` for packages.
+
+To fix a bad message:
+- the last commit: `git commit --amend`;
+- an older one: `git rebase -i`, and mark it `reword`;
+- a pull request title: edit it on GitHub, then push again or re-run the job. Editing the title alone doesn't start CI.
+
+### Python versions
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+  - [Commit message check](#commit-message-check)
+  - **Python versions**
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+CI tests every Python version from `python_requires` up to the newest release: 3.11, 3.12, 3.13, 3.14 and 3.15.
+The classifiers in `pyproject.toml` list the same versions. PyPI shows them on the package page.
+When a new Python version comes out, add it to the matrix in `ci.yml` and to the classifiers, in the template.
+
+### Typed package
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+  - [Commit message check](#commit-message-check)
+  - [Python versions](#python-versions)
+  - **Typed package**
+  - [Editor settings](#editor-settings)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+The package ships an empty `py.typed` file, with the classifier `Typing :: Typed`.
+It tells other projects' type checkers, like ty, mypy and pyright, to use this package's type hints.
+Without it, they treat everything from the package as unknown.
+hatchling puts it in the wheel by itself.
+
+### Editor settings
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+  - [Commit message check](#commit-message-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - **Editor settings**
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+`.editorconfig` sets the basics for every file: UTF-8, Unix line endings, a newline at the end, no trailing spaces, and 2-space indent.
+ruff checks the Python files anyway. EditorConfig makes editors start out right in YAML, JSON, TOML and Markdown too.
+Markdown keeps trailing spaces, since two spaces at the end of a line are a line break there.
 
 ## Private folder
 
@@ -1451,6 +1678,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -1476,6 +1704,57 @@ Good to know:
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
 
+### 2026-12-02 — commit message check, Python 3.14 and 3.15
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — commit message check, Python 3.14 and 3.15**
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- Commit messages are checked against Conventional Commits, on your machine and in CI. git-cliff needs the format. See [Commit message check](#commit-message-check).
+- With a global `core.hooksPath`, add a `commit-msg` hook. The lines are in [First-time setup](#first-time-setup-after-generation).
+- Dependabot writes `ci(deps): ...` and `chore(deps): ...`, so its pull requests pass the check.
+- CI tests Python 3.14 and 3.15 too. See [Python versions](#python-versions).
+- The package ships `py.typed`. Other projects' type checkers now use its type hints. See [Typed package](#typed-package).
+- `.editorconfig` gives every editor 2-space indent and the other basics. See [Editor settings](#editor-settings).
+- From a review of the stack: action pinning and docstring rules were already covered. A task runner and optional test tools went to [TODO](#todo).
+
 ### 2026-12-02 — CI for initi8 itself
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1496,6 +1775,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - **2026-12-02 — CI for initi8 itself**
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -1544,6 +1824,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - **2026-12-02 — mirror checklist**
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -1588,6 +1869,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - **2026-12-02 — publishing ideas**
@@ -1633,6 +1915,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -1677,6 +1960,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -1722,6 +2006,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -1767,6 +2052,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -1811,6 +2097,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -1856,6 +2143,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -1905,6 +2193,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -1950,6 +2239,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -1999,6 +2289,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -2044,6 +2335,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -2095,6 +2387,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -2139,6 +2432,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -2191,6 +2485,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
   - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
   - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
@@ -2256,7 +2551,7 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 | 2 | Fix the release order: write the changelog before bump-my-version commits and tags | Today the tagged commit doesn't include its own changelog entry. |
 | 3 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. |
 | 3 | `SECURITY.md` and `CONTRIBUTING.md` in generated projects | Tells others how to report a vulnerability and how to contribute, before the project goes public. |
-| 3 | `py.typed` marker in the package | Lets other projects' type checkers use this package's type hints. |
+| 3 | A task runner, like poethepoet in `pyproject.toml`: `uv run poe release` | One named command for the release steps. `uv run pre-commit run --all-files` already covers "check everything". poethepoet installs with the dev tools. just would need a separate install. |
 | 3 | Turn on GitHub's own security features in the README checklist: secret scanning push protection, private vulnerability reporting, CodeQL | Free for public repos, and they cover more than gitleaks and pip-audit. |
 | 3 | cspell in CI and pre-commit | Spelling is only checked in VS Code today. |
 | 3 | Let Dependabot update the gitleaks version | The pre-commit hook and the CI checksum are updated by hand today. |
@@ -2277,6 +2572,7 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 | 4 | VM appliances: Packer builds, Vagrant boxes in a box registry | For full virtual machines, not packages. Dev containers cover development environments. |
 | 4 | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
 | 4 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
+| 4 | Optional test tools: hypothesis for property-based tests, pytest-xdist for parallel tests | Only for projects with complex data or slow tests. Add them in the project that needs them first. |
 
 ### Notes on the bigger ideas
 
@@ -2514,6 +2810,7 @@ When you change the template:
    - A new option: a row in [Variables](#variables), and a section that explains the choices.
    - A new check: a row and a section in [Checks](#checks-in-a-generated-project).
 3. Add an entry at the top of [What's new](#whats-new). Say what changed and why.
+   Commit messages follow Conventional Commits here too. The commit-msg hook and CI check them.
 4. Render the diagrams to check them, for example at [mermaid.live](https://mermaid.live).
 
 ### Checks for initi8 itself
@@ -2569,12 +2866,14 @@ They run in two places.
 | Test project | Python | Options |
 |--------------|--------|---------|
 | defaults | 3.11 | the defaults in `cookiecutter.json` |
-| everything on | 3.13 | Apache-2.0, mkdocs, integration tests, Swedish, no Copilot instructions |
-| internal | 3.11 | Proprietary, integration tests, Swedish |
-| copyleft and docs | 3.12 | GPL-3.0-or-later, mkdocs |
-| EUPL, no Copilot | 3.11 | EUPL-1.2, no Copilot instructions |
+| everything on | 3.15 | Apache-2.0, mkdocs, integration tests, Swedish, no Copilot instructions |
+| internal | 3.12 | Proprietary, integration tests, Swedish |
+| copyleft and docs | 3.13 | GPL-3.0-or-later, mkdocs |
+| EUPL, no Copilot | 3.14 | EUPL-1.2, no Copilot instructions |
 
 A new option gets a value in at least one row, both on and off. Add it to the matrix in `.github/workflows/ci.yml`.
+Each row also uses a different Python version, so all supported versions get a test project.
+A `commits` job checks initi8's own commit messages, the same way as in a generated project.
 
 The template's own workflows aren't checked in initi8 directly. They have Jinja in them until a project is generated, so zizmor checks them in the test projects instead.
 

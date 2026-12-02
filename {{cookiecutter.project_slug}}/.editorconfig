@@ -1,0 +1,18 @@
+# Editor settings for any editor: VS Code with the EditorConfig extension, JetBrains, vim, GitHub's web editor.
+# ruff enforces the Python style. This makes editors start out right, in every file type.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# Two spaces at the end of a line are a line break in Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab

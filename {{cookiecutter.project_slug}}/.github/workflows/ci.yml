@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -73,6 +73,61 @@ jobs:
           echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
           "$RUNNER_TEMP/gitleaks" git --redact --verbose
+
+  # Pushes and pull requests: every new commit message must follow Conventional Commits, and so must the PR title.
+  # The commit-msg hook does the same locally. This also covers commits made on GitHub's website.
+  commits:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # the whole range of new commits
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: false
+
+      # The title matters with "Squash and merge": it becomes the commit message on main.
+      # Merge commits are skipped. A new branch or a force push has no range to check.
+      - name: Commit messages
+        env:
+          CPC_VERSION: "4.5.0"
+          BASE: ${{ "{{" }} github.event.pull_request.base.sha || github.event.before {{ "}}" }}
+          HEAD: ${{ "{{" }} github.event.pull_request.head.sha || github.sha {{ "}}" }}
+          PR_TITLE: ${{ "{{" }} github.event.pull_request.title {{ "}}" }}
+        run: |
+          msg="$RUNNER_TEMP/message.txt"
+          check() {
+            uvx --quiet --from "conventional-pre-commit==$CPC_VERSION" conventional-pre-commit --no-color "$msg" > /dev/null
+          }
+          failed=0
+          if [ -n "$PR_TITLE" ]; then
+            printf '%s\n' "$PR_TITLE" > "$msg"
+            if ! check; then
+              echo "Not a Conventional Commit, the pull request title: $PR_TITLE"
+              failed=1
+            fi
+          fi
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2> /dev/null; then
+            echo "No earlier commit to compare with. Skipping the commit range."
+            exit "$failed"
+          fi
+          for sha in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            git log -1 --format=%B "$sha" > "$msg"
+            if ! check; then
+              echo "Not a Conventional Commit: $(git log -1 --format='%h %s' "$sha")"
+              failed=1
+            fi
+          done
+          if [ "$failed" = 1 ]; then
+            echo "Fix with git rebase -i and reword, or edit the PR title. See Commit messages in the initi8 README."
+          fi
+          exit "$failed"
 
   zizmor:
     runs-on: ubuntu-latest

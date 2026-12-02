@@ -25,7 +25,10 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
 {%- if cookiecutter.license == "Proprietary" %}
   # PyPI rejects any package with this classifier, so it can't be uploaded by mistake.
   "Private :: Do Not Upload",

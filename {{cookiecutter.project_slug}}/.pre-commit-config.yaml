@@ -1,4 +1,9 @@
 # .pre-commit-config.yaml
+# pre-commit install sets up both hooks: checks before the commit, and the commit message check.
+default_install_hook_types: [pre-commit, commit-msg]
+# Hooks run before the commit unless they say otherwise. The message check says commit-msg.
+default_stages: [pre-commit]
+
 repos:
   - repo: local
     hooks:
@@ -38,6 +43,15 @@ repos:
         entry: uv run pytest --tb=short -q
         language: system
         pass_filenames: false
+
+  # Checks that the commit message follows Conventional Commits, like "feat: add a parser".
+  # git-cliff builds the changelog from these messages. Runs at the commit-msg stage, after you write the message.
+  # Keep the version in step with CPC_VERSION in .github/workflows/ci.yml.
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
 
   # Stops tokens, keys and passwords before they reach a commit. Checks staged files only.
   # pre-commit builds it from source and downloads Go first if it is missing.

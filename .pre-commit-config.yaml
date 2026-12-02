@@ -1,5 +1,10 @@
 # initi8's own checks. The template's checks are in {{cookiecutter.project_slug}}/.pre-commit-config.yaml.
 # Generating test projects takes a minute, so that part only runs in CI.
+# pre-commit install sets up both hooks: checks before the commit, and the commit message check.
+default_install_hook_types: [pre-commit, commit-msg]
+# Hooks run before the commit unless they say otherwise. The message check says commit-msg.
+default_stages: [pre-commit]
+
 repos:
   - repo: local
     hooks:
@@ -41,6 +46,15 @@ repos:
         language: system
         pass_filenames: false
         files: markdown_toc\.py$
+
+  # Checks that the commit message follows Conventional Commits, like "feat: add a parser".
+  # git-cliff builds the changelog from these messages. Runs at the commit-msg stage, after you write the message.
+  # Keep the version in step with CPC_VERSION in .github/workflows/ci.yml.
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
 
   # Same rev as the template. Then update GITLEAKS_VERSION and GITLEAKS_SHA256 in .github/workflows/ci.yml.
   - repo: https://github.com/gitleaks/gitleaks
