@@ -7,13 +7,26 @@ When an idea is done, its row goes, and the release notes in `docs/releases/` sa
 
 Updated 2026-12-03. Replace this section when work picks up again.
 
-- **Released:** initi8 v0.37.2, with the spelling fix for the File sync list. It reaches sweidentipy by itself. If CI passes, it auto-merges. If not, the pull request stays open with the reason.
-- **sweidentipy:** auto-merge is on, and File sync copies the SPAR schemas and test files from spar-upstream. Its own dependencies are extras: run `uv sync --all-extras` there, not `uv sync`.
-- **Next, in order:**
-  1. R44 and R45: two small fixes found on the way.
-  2. R18: write the design of the mirror template, from [Mirror template](#mirror-template-r18). Then split the template folder into a shared core and the Python package.
-  3. Rebuild spar-upstream from the mirror template.
-- **Open in sweidentipy:** whether File sync replaces `testdata/fetch.py`. There's an issue for it in that repo.
+**initi8**
+
+- Released: v0.37.2. A project with the GitHub App gets each release as a pull request right away. It auto-merges once CI passes.
+- Next, in order:
+  1. R46: auto-merge leaves the `template-update` branch behind, and the next update stops at it. Blocks the automatic updates.
+  2. R44 and R45: two small fixes found on the way.
+  3. R18: write the design of the mirror template, from [Mirror template](#mirror-template-r18). Then split the template folder into a shared core and the Python package.
+  4. Rebuild spar-upstream from the mirror template.
+
+**sweidentipy**
+
+- On v0.37.1. Its v0.37.2 update stopped at the leftover `template-update` branch (R46). The branch was deleted by hand, and `delete_branch_on_merge` turned on, so the next update should go through and auto-merge.
+- Auto-merge is on. File sync copies the SPAR schemas and test files from spar-upstream into `tests/data/spar`.
+- Its own dependencies are extras: run `uv sync --all-extras` there, not `uv sync`.
+- Open: issue #24, whether File sync replaces `testdata/fetch.py`.
+- After v0.37.2: `.github/sync-files.toml` can leave `ignorePaths` in its `cspell.config.yaml`.
+
+**spar-upstream**
+
+- `.DS_Store` removed and ignored. Otherwise as before, until R18 rebuilds it.
 
 ## Ideas
 
@@ -38,6 +51,7 @@ For both priority and effort, 1 is the one to pick first: most important, or qui
 
 | ID | Priority | Effort | Idea | Why |
 |----|----------|--------|------|-----|
+| R46 | 2 | 1 | Auto-merge leaves the `template-update` branch behind, and the next Template update stops at it. The auto-merge setup step turns on `delete_branch_on_merge`. The Template update workflow deletes the branch when its pull request is already merged or closed | Found right after the first auto-merged update: the next release's update never opened. |
 | R44 | 3 | 1 | `wait_for_ci.sh` only waits for a run that started after it was called. Today it takes any run of the current commit, so after `gh workflow run` on a commit with an earlier run, it returns that one | It returned an old Template update run in sweidentipy, and the next step read an old pull request. |
 | R45 | 3 | 1 | Projects with extras: the docs and scripts say `uv sync --all-extras`, or `[tool.uv]` makes the extras part of the default sync | Plain `uv sync` removes the extras' packages. In sweidentipy that removed zeep and sqlmodel, and ty and pytest failed in pre-commit. |
 | R13 | 3 | 2 | Template update workflow: copy answers for new variables from a settings file | New variables get defaults in automatic updates today. |
