@@ -1,0 +1,83 @@
+name: Template update
+
+# Checks every week whether initi8, the template this project was created from, has changed.
+# If it has, it runs cruft update on a branch, opens a pull request and starts CI on it.
+# Needs one repo setting: Settings, Actions, General, "Allow GitHub Actions to create and approve pull requests".
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # push the template-update branch
+      pull-requests: write   # open the pull request
+      actions: write         # start CI on the branch
+
+    steps:
+      # The job pushes a branch, so checkout keeps its token.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1  # zizmor: ignore[artipacked]
+        with:
+          persist-credentials: true
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: false
+          python-version: "3.13"
+
+      # cruft at the version in uv.lock, not whatever is newest.
+      - name: Install cruft
+        run: uv sync --only-group dev --frozen
+
+      - name: Check the template
+        id: check
+        run: |
+          if [ ! -f .cruft.json ]; then
+            echo "No .cruft.json. This project isn't linked to a template."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          elif uv run --no-sync cruft check; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Apply the update and open a pull request
+        if: steps.check.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ "{{" }} github.token {{ "}}" }}
+          BRANCH: template-update
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            echo "The branch $BRANCH already exists. Merge or close its pull request first."
+            exit 0
+          fi
+          git switch -c "$BRANCH"
+          uv run --no-sync cruft update --skip-apply-ask
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: update from initi8 template"
+          git push origin "$BRANCH"
+          REJECTS=$(git ls-files "*.rej")
+          {
+            echo "initi8, the template this project was created from, has changed. This PR applies the changes with cruft update."
+            echo
+            echo "See What's new in the initi8 README for what changed and why: https://github.com/niklasskoldmark/initi8#whats-new"
+            echo
+            if [ -n "$REJECTS" ]; then
+              echo "Some changes could not be merged automatically. Each .rej file holds the part that didn't fit:"
+              echo
+              git ls-files "*.rej" | sed 's/^/- /'
+              echo
+              echo "Check out this branch, apply each .rej file by hand or drop it, delete the .rej files and push."
+            else
+              echo "Everything merged cleanly. Merge when CI is green."
+            fi
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --head "$BRANCH" --title "chore: update from initi8 template" --body-file "$RUNNER_TEMP/body.md"
+          gh workflow run ci.yml --ref "$BRANCH"

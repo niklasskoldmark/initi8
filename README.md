@@ -4,23 +4,243 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 
 ## Stack
 
-| Tool               | What it does                                                                 |
-|--------------------|------------------------------------------------------------------------------|
-| **uv**             | Dependencies, virtual environments and Python versions                       |
-| **hatchling**      | Build backend                                                                |
-| **ruff**           | Linting and formatting. 2-space indent, line length 140, Google docstrings   |
-| **ty**             | Type checking                                                                |
-| **pytest**         | Tests and doctests, with coverage. Fails under 80% coverage                  |
-| **pip-audit**      | Checks dependencies for known vulnerabilities                                |
-| **gitleaks**       | Finds tokens, keys and passwords in commits                                  |
-| **zizmor**         | Security lint for the GitHub Actions workflows                               |
-| **pre-commit**     | Runs the checks on every commit                                              |
-| **GitHub Actions** | CI, security checks, publishing to PyPI and optional integration tests      |
-| **Dependabot**     | Weekly PRs for outdated actions and packages                                 |
-| **bump-my-version**| Version bumps in pyproject.toml and `__init__.py`                            |
-| **git-cliff**      | Changelog from conventional commits                                          |
-| **cSpell**         | Spell checking in VS Code. English, or English and Swedish                   |
-| **cruft**          | Keeps a generated project connected to this template                         |
+| Role | Tool | What it does | Links |
+|------|------|--------------|-------|
+| Create and update | **cookiecutter** | Creates a new project by copying this template and filling in your answers, like the project name. | [Home](https://www.cookiecutter.io) · [Docs](https://cookiecutter.readthedocs.io) · [GitHub](https://github.com/cookiecutter/cookiecutter) |
+|  | **cruft** | Wraps cookiecutter and remembers which template version a project came from, in `.cruft.json`. Later it brings template changes into the project. | [Docs](https://cruft.github.io/cruft/) · [GitHub](https://github.com/cruft/cruft) |
+| Environment and build | **uv** | Installs Python, creates the virtual environment `.venv` and installs the packages the project needs. Runs the other tools with `uv run`. | [Docs](https://docs.astral.sh/uv/) · [GitHub](https://github.com/astral-sh/uv) |
+|  | **hatchling** | Packs the project into the files PyPI accepts: a wheel (`.whl`) that pip installs, and a source archive (`.tar.gz`). `uv build` calls it. You rarely touch it directly. | [Docs](https://hatch.pypa.io/latest/) · [GitHub](https://github.com/pypa/hatch) |
+| Write code | **VS Code** | The editor. With the recommended extensions it shows ruff, ty and spelling problems as you type. | [Home](https://code.visualstudio.com) · [GitHub](https://github.com/microsoft/vscode) · [Wikipedia](https://en.wikipedia.org/wiki/Visual_Studio_Code) |
+|  | **ruff** | Finds bugs and style problems (linting) and formats the code. 2-space indent, line length 140, Google-style docstrings. | [Docs](https://docs.astral.sh/ruff/) · [GitHub](https://github.com/astral-sh/ruff) |
+|  | **ty** | Checks that types add up, e.g. that a function gets a number where it expects a number. | [Docs](https://docs.astral.sh/ty/) · [GitHub](https://github.com/astral-sh/ty) |
+|  | **cSpell** | Spell checks code and comments in VS Code. English, or English and Swedish. | [Home](https://cspell.org) · [GitHub](https://github.com/streetsidesoftware/cspell) |
+| Test | **pytest** | Runs the tests in `tests/` and the examples in docstrings (doctests). | [Home](https://pytest.org) · [Docs](https://docs.pytest.org) · [GitHub](https://github.com/pytest-dev/pytest) · [Wikipedia](https://en.wikipedia.org/wiki/Pytest) |
+|  | **pytest-cov** | Measures how much of the code the tests run (coverage). Fails under 80%. | [Docs](https://pytest-cov.readthedocs.io) · [GitHub](https://github.com/pytest-dev/pytest-cov) |
+| Security | **pip-audit** | Checks the installed packages against a list of known vulnerabilities. | [GitHub](https://github.com/pypa/pip-audit) |
+|  | **gitleaks** | Finds tokens, keys and passwords before they are committed, and in all of git history. | [Home](https://gitleaks.io) · [GitHub](https://github.com/gitleaks/gitleaks) |
+|  | **zizmor** | Finds unsafe patterns in the GitHub Actions workflows. | [Docs](https://docs.zizmor.sh) · [GitHub](https://github.com/zizmorcore/zizmor) |
+| Automation | **pre-commit** | Runs the checks on your machine every time you commit. Stops the commit if one fails. | [Home](https://pre-commit.com) · [GitHub](https://github.com/pre-commit/pre-commit) |
+|  | **GitHub Actions** | Runs the workflows in `.github/workflows/` on GitHub: CI, security, template updates, publishing and optional integration tests. | [Docs](https://docs.github.com/actions) |
+|  | **Dependabot** | Opens a pull request every week when a package or a GitHub Action is outdated. | [Docs](https://docs.github.com/code-security/dependabot) · [GitHub](https://github.com/dependabot/dependabot-core) |
+| Release | **bump-my-version** | Raises the version number in pyproject.toml and `__init__.py`, commits and tags it. | [Docs](https://callowayproject.github.io/bump-my-version/) · [GitHub](https://github.com/callowayproject/bump-my-version) |
+|  | **git-cliff** | Writes `CHANGELOG.md` from the commit messages. | [Home](https://git-cliff.org) · [GitHub](https://github.com/orhun/git-cliff) |
+|  | **PyPI** | The Python Package Index. Where `pip install` gets packages. The Publish workflow uploads releases there. | [Home](https://pypi.org) · [Docs](https://docs.pypi.org) · [Wikipedia](https://en.wikipedia.org/wiki/Python_Package_Index) |
+| Docs (optional) | **mkdocs-material** | Builds a documentation website from Markdown files. With `use_mkdocs=true`. | [Docs](https://squidfunk.github.io/mkdocs-material/) · [GitHub](https://github.com/squidfunk/mkdocs-material) |
+|  | **Mermaid** | Draws the diagrams in this README from text. GitHub shows them as pictures. | [Docs](https://mermaid.js.org) · [GitHub](https://github.com/mermaid-js/mermaid) |
+
+## How it fits together
+
+New to this kind of setup? Start here. The diagrams go from the big picture to the details.
+
+The diagrams use three kinds of boxes:
+
+- **Blue, rounded:** a program you run, like ruff or uv.
+- **Yellow, square:** a file or folder in the project.
+- **Green, six-sided:** a service that runs on GitHub or PyPI.
+
+### The layers
+
+A generated project involves four places.
+The **template** is where it comes from.
+The **project** is your code and its configuration files.
+**Your machine** runs the programs while you work.
+**GitHub** runs the same checks again, keeps things up to date and publishes releases.
+
+```mermaid
+flowchart TB
+  subgraph legend["Legend"]
+    direction LR
+    lt("program you run"):::tool
+    lf["file or folder"]:::file
+    ls{{"service on GitHub or PyPI"}}:::service
+  end
+
+  subgraph tpl["Template"]
+    initi8{{"initi8<br>this repo"}}:::service
+  end
+
+  subgraph proj["Your project: files"]
+    direction LR
+    code["src/ and tests/"]:::file
+    priv["private/"]:::file
+    pyp["pyproject.toml"]:::file
+    cj[".cruft.json"]:::file
+    wf[".github/"]:::file
+  end
+
+  subgraph mach["Your machine: programs"]
+    direction LR
+    cruft("cruft"):::tool
+    uv("uv"):::tool
+    vscode("VS Code"):::tool
+    pc("pre-commit"):::tool
+    ruff("ruff"):::tool
+    ty("ty"):::tool
+    pytest("pytest"):::tool
+    gitleaks("gitleaks"):::tool
+    zizmor("zizmor"):::tool
+  end
+
+  subgraph gh["GitHub: services"]
+    direction LR
+    ci{{"CI workflow"}}:::service
+    tu{{"Template update<br>workflow"}}:::service
+    dep{{"Dependabot"}}:::service
+    pub{{"Publish workflow"}}:::service
+  end
+
+  pypi{{"PyPI"}}:::service
+
+  tpl -- "cruft create<br>cruft update" --> proj
+  mach -- "reads the config, checks the code" --> proj
+  proj -- "git push" --> gh
+  dep -- "pull request" --> proj
+  tu -- "pull request" --> proj
+  pub -- "on a GitHub release" --> pypi
+
+  classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
+  classDef file fill:#fef9c3,stroke:#a16207,color:#0b1220
+  classDef service fill:#dcfce7,stroke:#15803d,color:#0b1220
+  classDef step fill:#ffffff,stroke:#475569,color:#0b1220
+```
+
+Read it from the top:
+
+- cruft copies the template into a new project. Later it brings template updates into the project.
+- The programs on your machine read the configuration files and check the code.
+- `git push` sends the code to GitHub. The workflows there run on every push.
+- Dependabot and the Template update workflow send changes back as pull requests.
+- The Publish workflow uploads a release to PyPI.
+
+### Which file configures which tool
+
+Most tools read their settings from `pyproject.toml`.
+To change how a tool behaves, look there first.
+The rest have their own small files.
+
+```mermaid
+flowchart LR
+  pyp["pyproject.toml"]:::file
+  pyp --> uv("uv"):::tool
+  pyp --> hatch("hatchling"):::tool
+  pyp --> ruff("ruff"):::tool
+  pyp --> ty("ty"):::tool
+  pyp --> pytest("pytest and coverage"):::tool
+  pyp --> bump("bump-my-version"):::tool
+  pyp --> cliff("git-cliff"):::tool
+
+  csp["cspell.config.yaml"]:::file --> cspell("cSpell"):::tool
+  pcc[".pre-commit-config.yaml"]:::file --> pc("pre-commit"):::tool
+  vsc[".vscode/"]:::file --> vscode("VS Code"):::tool
+  cj[".cruft.json"]:::file --> cruft("cruft"):::tool
+  wfs[".github/workflows/"]:::file --> actions{{"GitHub Actions"}}:::service
+  dpb[".github/dependabot.yml"]:::file --> dep{{"Dependabot"}}:::service
+
+  classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
+  classDef file fill:#fef9c3,stroke:#a16207,color:#0b1220
+  classDef service fill:#dcfce7,stroke:#15803d,color:#0b1220
+  classDef step fill:#ffffff,stroke:#475569,color:#0b1220
+```
+
+### A project's lifetime
+
+This is the loop you go through while working on a project.
+The dotted arrows are changes that come to you as pull requests.
+
+```mermaid
+flowchart TB
+  create["1. Create<br>uvx cruft create"]:::step
+  setup["2. Set up<br>uv sync, pre-commit install"]:::step
+  write["3. Write code<br>VS Code shows problems as you type"]:::step
+  commit["4. Commit<br>pre-commit runs the checks"]:::step
+  push["5. Push<br>the CI workflow runs the checks again"]:::step
+  release["6. Release<br>bump-my-version, git-cliff, gh release create"]:::step
+  pypi{{"PyPI"}}:::service
+
+  create --> setup --> write --> commit --> push
+  commit -- "a check fails: fix it" --> write
+  push -- "more work" --> write
+  push -- "ready to ship" --> release --> pypi
+
+  dep{{"Dependabot<br>every week"}}:::service
+  tu{{"Template update workflow<br>every week"}}:::service
+  dep -. "pull request" .-> push
+  tu -. "pull request" .-> push
+
+  classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
+  classDef file fill:#fef9c3,stroke:#a16207,color:#0b1220
+  classDef service fill:#dcfce7,stroke:#15803d,color:#0b1220
+  classDef step fill:#ffffff,stroke:#475569,color:#0b1220
+```
+
+- Steps 1 and 2 happen once per project. Step 2 also happens once per new machine.
+- Steps 3 to 5 are the daily loop. Most problems are caught in step 3 or 4, before they reach GitHub.
+- Step 6 happens when you want to publish a new version.
+
+### What happens on a commit and a push
+
+The same checks run twice: on your machine before a commit, and on GitHub after a push.
+The local run catches problems early. The GitHub run makes sure nothing slips past, even with `git commit --no-verify`.
+
+```mermaid
+sequenceDiagram
+  actor You
+  participant PC as pre-commit
+  participant GH as GitHub CI workflow
+  participant PyPI
+
+  You->>PC: git commit
+  PC->>PC: ruff check and ruff format
+  PC->>PC: ty
+  PC->>PC: zizmor, if a workflow changed
+  PC->>PC: pytest, with doctests and coverage
+  PC->>PC: gitleaks on the staged files
+  alt a check fails
+    PC-->>You: commit stopped, read the message
+  else all pass
+    PC-->>You: commit done
+  end
+
+  You->>GH: git push
+  par test job, once per Python version
+    GH->>GH: ruff, ty, pytest, pip-audit
+  and security job
+    GH->>GH: gitleaks on all history, zizmor
+  end
+  GH-->>You: green or red mark on the commit
+
+  You->>GH: gh release create
+  GH->>PyPI: Publish workflow uploads the new version
+```
+
+### How template updates reach a project
+
+```mermaid
+sequenceDiagram
+  participant T as initi8 (template)
+  participant W as Template update workflow
+  participant C as cruft
+  participant P as Your project
+  actor You
+
+  Note over W: every Monday, or Run workflow in the Actions tab
+  W->>C: cruft check
+  C->>P: read .cruft.json: template URL and commit
+  C->>T: is there a newer commit?
+  alt no
+    C-->>W: up to date, nothing to do
+  else yes
+    W->>C: cruft update
+    C->>T: render the old and the new template version
+    C->>P: apply the difference on the branch template-update
+    W->>P: commit, push, open a pull request
+    W->>P: start the CI workflow on the branch
+    P-->>You: pull request, with .rej files if something didn't merge
+    You->>P: review, fix any .rej files, merge
+  end
+```
+
+The section [Staying in sync with the template](#staying-in-sync-with-the-template) explains the commands and the setting this needs.
 
 ## Usage
 
@@ -62,6 +282,17 @@ git commit -m "chore: initial project from initi8 template"
 ```
 
 Install the recommended VS Code extensions when VS Code asks. They are listed in `.vscode/extensions.json`.
+
+If `pre-commit install` says "Cowardly refusing to install hooks with `core.hooksPath` set", your git sends all repos to one global hooks folder.
+Instead of installing, let the global `pre-commit` hook hand over to the project's checks. Put this at the top of it:
+
+```bash
+if [ -f .pre-commit-config.yaml ]; then
+  exec uv run pre-commit run --hook-stage pre-commit
+fi
+```
+
+Find the folder with `git config --show-origin --get-all core.hooksPath`.
 
 ## Checks in a generated project
 
@@ -211,25 +442,71 @@ In your PyPI project settings, add a trusted publisher:
 
 No API tokens needed.
 
-## Syncing with template updates (cruft)
+## Staying in sync with the template
 
 A project created with cruft has a `.cruft.json`.
-It records the template URL and the initi8 commit the project is on.
+It records the template's URL, the initi8 commit the project is on, and your answers to the variables.
+cruft compares that commit with the newest one in initi8, and turns the difference into a change in your project.
+
+### Automatically, every week
+
+The **Template update** workflow (`.github/workflows/template-update.yml`) runs every Monday.
+If initi8 has changed, it runs `cruft update` on the branch `template-update`, opens a pull request and starts CI on it.
+Review the pull request like any other, and merge it when CI is green.
+
+It needs one repo setting, once per project:
+Settings → Actions → General → Workflow permissions → **Allow GitHub Actions to create and approve pull requests**.
+
+Good to know:
+
+- If cruft can't merge a part, the pull request contains `.rej` files. Each one holds the part that didn't fit. Check out the branch, apply each `.rej` file by hand or drop it, delete the `.rej` files and push.
+- A pull request opened by a workflow doesn't start CI by itself. GitHub blocks that to stop workflows from starting each other in a loop. So the workflow starts CI on the branch itself.
+- If the branch `template-update` already exists, the workflow does nothing. Merge or close the open pull request first.
+- A new template variable gets its default value. If you want another value, update by hand with `--variables-to-update`, as below.
+- The workflow is new and hasn't had its first real run yet. Watch its first pull request closely.
+
+### By hand
 
 ```bash
-uvx cruft check    # see if the template has updates
-uvx cruft update   # apply template updates as a diff
+git switch -c template-update
+uvx cruft check
+GIT_PAGER=cat uvx cruft update
 ```
 
-Cruft needs the full URL. It does not expand `gh:` shortcuts.
-See [What's new](#whats-new) for what an update brings.
-If a project already has a change by hand, answer `s` (skip) at the prompt.
-That moves `.cruft.json` to the new commit without applying the diff.
+At the prompt, `v` shows the changes, `y` applies them, `s` skips them but marks the project as up to date, and `n` cancels.
+
+To give a variable a value other than its default, for example one that is new in the template:
+
+```bash
+uvx cruft update --variables-to-update '{"spell_languages": "en,sv"}'
+```
+
+Then look for `.rej` files, run the checks and commit:
+
+```bash
+find . -name "*.rej" -not -path "./.venv/*"
+uv run pre-commit run --all-files
+```
+
+Good to know:
+
+- cruft needs the full URL. It does not expand `gh:` shortcuts.
+- `uvx cruft diff` doesn't preview an update. It shows how your project differs from the template version it is on now.
+- See [What's new](#whats-new) for what an update brings, and why.
 
 ## What's new
 
 Newest first.
-A generated project gets these changes with `uvx cruft update`.
+A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
+
+### 2026-12-02 — template updates and diagrams
+
+- **Template update workflow**: every Monday it checks initi8 for changes and opens a pull request with them. See [Staying in sync with the template](#staying-in-sync-with-the-template).
+- CI can also be started by hand or by another workflow (`workflow_dispatch`).
+- README: [How it fits together](#how-it-fits-together), with diagrams of the layers, the configuration files, a project's lifetime, commit and push, and template updates.
+- README: the stack table explains each tool in plain words and links to its home page, docs, GitHub and Wikipedia. cookiecutter is now listed.
+- README: a note for global `core.hooksPath`, and a [TODO](#todo) list.
+- Removed an extra blank line in `ci.yml` and `publish.yml`.
 
 ### 2026-12-02 — private folder
 
@@ -271,10 +548,29 @@ A generated project gets these changes with `uvx cruft update`.
 - Starter tests instead of an empty test file.
 - The template's `.ruff.toml` is removed from generated projects. It turned linting off.
 
+## TODO
+
+Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
+
+| Priority | Idea | Why |
+|----------|------|-----|
+| 2 | CI for initi8 itself: generate a project with each option on and off, and run all checks in it | Today that is done by hand before every change. A broken template would otherwise only show up in a new project. |
+| 2 | Tag initi8 releases with versions, and use them in What's new | cruft can then update to a named version instead of a commit, and What's new gets version numbers. |
+| 2 | Fix the release order: write the changelog before bump-my-version commits and tags | Today the tagged commit doesn't include its own changelog entry. |
+| 3 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. |
+| 3 | `SECURITY.md` and `CONTRIBUTING.md` in generated projects | Tells others how to report a vulnerability and how to contribute, before the project goes public. |
+| 3 | `py.typed` marker in the package | Lets other projects' type checkers use this package's type hints. |
+| 3 | Turn on GitHub's own security features in the README checklist: secret scanning push protection, private vulnerability reporting, CodeQL | Free for public repos, and they cover more than gitleaks and pip-audit. |
+| 3 | cspell in CI and pre-commit | Spelling is only checked in VS Code today. |
+| 3 | Let Dependabot update the gitleaks version | The pre-commit hook and the CI checksum are updated by hand today. |
+| 3 | Template update workflow: copy answers for new variables from a settings file | New variables get defaults in automatic updates today. |
+| 4 | A FastAPI option | Once sweidentipy has shown which layout works. |
+| 4 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
+
 ## Maintaining this template
 
 When you change the template:
 
 1. Generate a test project with each option on and off, and run `uv run pre-commit run --all-files` in it.
-2. Update this README. Describe new tools in [Stack](#stack), new checks in [Checks](#checks-in-a-generated-project), and new options in [Variables](#variables).
+2. Update this README. Describe new tools in [Stack](#stack), with links. Add them to the diagrams in [How it fits together](#how-it-fits-together). Describe new checks in [Checks](#checks-in-a-generated-project), and new options in [Variables](#variables).
 3. Add an entry at the top of [What's new](#whats-new). Say what changed and why.

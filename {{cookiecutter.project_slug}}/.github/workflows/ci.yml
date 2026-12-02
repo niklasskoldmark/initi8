@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Lets the Template update workflow start CI on its pull request. A PR opened by a workflow doesn't start CI by itself.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -31,7 +33,6 @@ jobs:
         with:
           enable-cache: true
           python-version: ${{ "{{" }} matrix.python-version {{ "}}" }}
-
 
       - name: Install dependencies
         run: uv sync --all-extras
