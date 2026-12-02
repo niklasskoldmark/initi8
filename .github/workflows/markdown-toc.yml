@@ -32,7 +32,7 @@ jobs:
       # A commit pushed with this token doesn't start workflows again, so there is no loop.
       - name: Update tables of contents
         run: |
-          git ls-files -z "*.md" | xargs -0 python3 .github/scripts/markdown_toc.py --details --sections
+          git ls-files -z "*.md" ":!:{{cookiecutter.project_slug}}/**" | xargs -0 python3 .github/scripts/markdown_toc.py --details --sections
           if git diff --quiet; then
             echo "Every table of contents is up to date."
             exit 0

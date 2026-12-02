@@ -130,6 +130,14 @@ def test_markdown_toc(generate, enabled):
   assert ("[TOC]" in (project / "README.md").read_text(encoding="utf-8")) is enabled
 
 
+def test_template_readme_keeps_the_tag():
+  # initi8's own TOC hook and workflow must skip the template folder. A generated list there would end up in every project.
+  readme = (Path(__file__).resolve().parent.parent / "{{cookiecutter.project_slug}}" / "README.md").read_text(encoding="utf-8")
+  assert "[TOC]" in readme
+  assert "TOC start" not in readme
+  assert "TOC section" not in readme
+
+
 def test_security_policy(generate):
   project = generate(project_slug="my-package")
   assert "github.com/niklasskoldmark/my-package/security/advisories/new" in (project / "SECURITY.md").read_text(encoding="utf-8")

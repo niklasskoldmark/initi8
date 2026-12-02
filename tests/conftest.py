@@ -56,6 +56,7 @@ def generate(tmp_path: Path, template: Path) -> Callable[..., Path]:
   """
 
   def run(**context: str) -> Path:
-    return Path(cookiecutter(str(template), no_input=True, extra_context=context, output_dir=str(tmp_path)))
+    # default_config: ignore ~/.cookiecutterrc, so personal defaults don't change what the tests see.
+    return Path(cookiecutter(str(template), no_input=True, extra_context=context, output_dir=str(tmp_path), default_config=True))
 
   return run
