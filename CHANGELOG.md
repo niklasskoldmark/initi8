@@ -6,6 +6,13 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.22.1] - 2026-12-02
+
+### Fixed
+
+- Only the newest tag's Release is Latest, and wait for CI by commit
+- Wait_for_ci.sh matches the run's commit itself, and shows its progress
+
 ## [0.22.0] - 2026-12-02
 
 ### Added

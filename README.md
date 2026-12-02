@@ -47,10 +47,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
-  - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
@@ -2118,10 +2117,9 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
-  - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2132,7 +2130,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.22.1 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2153,10 +2151,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.22.1 — 2026-12-02**
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
-  - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2189,10 +2186,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - **v0.22.0 — 2026-12-02**
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
-  - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2243,10 +2239,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - **v0.21.0 — 2026-12-02**
-  - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2262,57 +2257,6 @@ A project gets a release through the Template update workflow, or by hand with `
 - The TODO list has an Effort column, and new rows: the setup checklist, an App created from a manifest, releases pushed to every project at once, and file sync from other repos.
 
 Existing projects: nothing to do for the issue level. For pull requests, set up the App or the token.
-
-### v0.20.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
-  - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
-  - **v0.20.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Fixes for the optional TOC
-
-- initi8's own Markdown TOC workflow expanded the `[TOC]` in the template's README. Every new project with `markdown_toc=true` would have started with a frozen list. The workflow now skips the template folder, like the pre-commit hook already did, and a test checks that the tag stays.
-- The tests ignore `~/.cookiecutterrc`. Personal defaults, like `markdown_toc: "true"`, made the default test project look different on your machine than in CI.
-
-#### Dependency check, system files, security policy, optional TOC
-
-- **deptry** checks that `src/` imports only declared packages, and that every declared package is used. In pre-commit and CI. See [Dependency check](#dependency-check).
-- **macOS and Windows files** like `.DS_Store` are in `.gitignore`, and a pre-commit hook stops them even if they get past it. See [macOS and Windows files](#macos-and-windows-files).
-- **`SECURITY.md`** tells people how to report a vulnerability privately. In a public repo, turn on private vulnerability reporting once. See [Security policy](#security-policy).
-- **Dependabot updates pre-commit hooks** too. For gitleaks, a CI step says when the pinned binary needs the same version. See [Dependabot](#dependabot).
-- **`markdown_toc` is an option now**, `false` by default. Set it in `~/.cookiecutterrc` to get it in all your projects. See [Variables](#variables).
-- initi8's CI checks its own README: tables of contents, links, and every Mermaid diagram renders.
-- TODO: the dev container is split in two. A small optional dev container first, the shared CI and deployment environment after it.
-
-Existing projects:
-
-- **To keep the tables of contents**, add `"markdown_toc": "true"` to the `context` in `.cruft.json` before you update. Otherwise the update removes the script, the hook and the workflow.
-- **deptry may find real problems** on the first run. Fix them in the same pull request. For example, a package `src/` imports directly, but only gets through another one.
 
 <!-- releases end -->
 
