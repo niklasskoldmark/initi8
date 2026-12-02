@@ -38,6 +38,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1448,6 +1449,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1471,6 +1473,49 @@ Good to know:
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
 
+### 2026-12-02 — mirror checklist
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — mirror checklist**
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- TODO note: how to mark the old host as a read-only mirror when the template moves. Git has no setting for a repo's home, so the platform settings and the README say it. See [Moving between hosts](#moving-between-hosts).
+
 ### 2026-12-02 — publishing ideas
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1491,6 +1536,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - **2026-12-02 — publishing ideas**
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1534,6 +1580,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - **2026-12-02 — one Contents box open at a time**
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1576,6 +1623,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - **2026-12-02 — Contents box under every heading**
@@ -1619,6 +1667,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1662,6 +1711,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1704,6 +1754,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1747,6 +1798,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1794,6 +1846,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1837,6 +1890,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1884,6 +1938,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1927,6 +1982,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -1976,6 +2032,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -2018,6 +2075,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -2068,6 +2126,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
   - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
@@ -2298,6 +2357,11 @@ So the commit in a project's `.cruft.json` stays valid on the new host. Only the
 - **Moving the template:** `cookiecutter.json` gets a private variable with the template's home, like `"_template_home": "https://bitbucket.org/…/initi8"`. The Template update workflow compares it with the URL in `.cruft.json`, and switches the URL in its pull request when they differ. Moving initi8 means changing that one line.
 - **The grace period:** the old host stays as a mirror. GitLab mirrors to other hosts natively, and from GitHub a small workflow can push to another remote. Projects that haven't updated yet keep working. Retire the old host when none point there.
 - **Moving a project:** `uvx cruft update --variables-to-update '{"git_platform": "gitlab"}'` swaps the GitHub workflows for GitLab's pipeline files in one reviewable change. `markdown_toc.py --restore` turns the generated lists back into tags that GitLab renders itself. Issues and pull requests move with the platforms' own import tools.
+- **Marking the old home as a mirror:** git has no setting for a repo's true home. `origin` is only a local name in `.git/config`, and it's never pushed or cloned. So the platform and the README say it instead:
+  - Turn off pull requests, issues and the wiki on the mirror. GitHub can turn off pull requests since [February 2026](https://github.blog/changelog/2026-02-13-new-repository-settings-for-configuring-pull-request-access/).
+  - Put a banner at the top of the mirror's README and in the repo description: "Read-only mirror. The home is …".
+  - Optional: a bridge that moves outside pull requests to the new home, like Go's [GerritBot](https://go.dev/doc/contribute#sending_a_change_github).
+  - `_template_home` is the same statement for machines.
 - **Safety:** a new template URL is a supply-chain risk, since every project starts pulling from it. Before switching, the workflow checks that the new URL contains the commit in `.cruft.json`. A repo that isn't a real copy of the history can't pass.
 
 ```mermaid
