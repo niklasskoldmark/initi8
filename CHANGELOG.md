@@ -6,6 +6,12 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.26.1] - 2026-12-02
+
+### Documentation
+
+- Workflow comments, dev container in the diagrams, and the ice box
+
 ## [0.26.0] - 2026-12-02
 
 ### Added
