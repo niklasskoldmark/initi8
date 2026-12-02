@@ -6,6 +6,18 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.22.0] - 2026-12-02
+
+### Added
+
+- Release notes in docs/releases, and a Release workflow
+
+### Documentation
+
+- TODO rows for coding assistants and document mirroring, effort 1 to 5
+- TODO design for .aiignore, and secrets outside the project folder
+- TODO for an agent user, and the dev container as a boundary
+
 ## [0.21.0] - 2026-12-02
 
 ### Added

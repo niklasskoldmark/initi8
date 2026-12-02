@@ -47,10 +47,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
   - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
-  - [v0.19.0 — 2026-12-02](#v0190--2026-12-02)
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
@@ -2118,10 +2117,9 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
   - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
-  - [v0.19.0 — 2026-12-02](#v0190--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2132,7 +2130,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.22.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2153,10 +2151,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.22.0 — 2026-12-02**
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
   - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
-  - [v0.19.0 — 2026-12-02](#v0190--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2207,10 +2204,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - **v0.21.0 — 2026-12-02**
   - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
-  - [v0.19.0 — 2026-12-02](#v0190--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2248,10 +2244,9 @@ Existing projects: nothing to do for the issue level. For pull requests, set up 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
   - **v0.20.0 — 2026-12-02**
-  - [v0.19.0 — 2026-12-02](#v0190--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2277,45 +2272,6 @@ Existing projects:
 
 - **To keep the tables of contents**, add `"markdown_toc": "true"` to the `context` in `.cruft.json` before you update. Otherwise the update removes the script, the hook and the workflow.
 - **deptry may find real problems** on the first run. Fix them in the same pull request. For example, a package `src/` imports directly, but only gets through another one.
-
-### v0.19.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
-  - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
-  - **v0.19.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-The first tagged release. Everything before it is in [before-v0.19.0.md](docs/releases/before-v0.19.0.md).
-
-#### Releases
-
-- initi8 has versions now. A release is a tag like `v0.19.0`, with `CHANGELOG.md` written by git-cliff. See [Releasing initi8](#releasing-initi8).
-- The Template update workflow follows releases: it updates a project to the newest tag, not the newest commit. Its pull request names the release. See [Automatically, every week](#automatically-every-week).
-- Updating by hand: add `--checkout` with the release, like `uvx cruft update --checkout v0.19.0`. See [By hand](#by-hand).
 
 <!-- releases end -->
 
