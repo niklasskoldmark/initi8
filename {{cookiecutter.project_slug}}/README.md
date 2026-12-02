@@ -13,7 +13,7 @@ uv add {{cookiecutter.project_slug}}
 ## Usage
 
 ```python
-import {{cookiecutter.project_slug}}
+import {{cookiecutter.package_name}}
 ```
 
 ## Development

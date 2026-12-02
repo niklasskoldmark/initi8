@@ -1,5 +1,6 @@
 {
   "project_slug": "mypackage",
+  "package_name": "{{ cookiecutter.project_slug.lower().replace('-', '_').replace('.', '_') }}",
   "class_name": "{{ cookiecutter.project_slug.replace('-', '_').split('_') | map('capitalize') | join('') }}",
   "project_description": "A short description of the project",
   "author_name": "Niklas Sköldmark",
@@ -25,8 +26,12 @@
     "true",
     "false"
   ],
+  "_python_newest": "3.15",
   "_copy_without_render": [],
   "__prompts__": {
+    "project_slug": "Project name: the PyPI name, repo and folder. Lowercase, hyphens allowed",
+    "package_name": "Import name: what goes after import. Underscores, no hyphens",
+    "python_requires": "Oldest Python version, like >=3.11. CI and the classifiers start there",
     "spell_languages": {
       "__prompt__": "Spell check languages",
       "en": "English",

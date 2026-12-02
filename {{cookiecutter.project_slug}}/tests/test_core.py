@@ -1,6 +1,6 @@
-"""Tests for {{cookiecutter.project_slug}}.core."""
+"""Tests for {{cookiecutter.package_name}}.core."""
 
-from {{cookiecutter.project_slug}} import {{cookiecutter.class_name}}
+from {{cookiecutter.package_name}} import {{cookiecutter.class_name}}
 
 
 def test_create():

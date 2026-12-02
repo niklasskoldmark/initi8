@@ -23,7 +23,10 @@ jobs:
       # One failing Python version doesn't cancel the others. You see every version's result.
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        {%- set oldest = cookiecutter.python_requires.split(".")[1] | int %}
+{%- set newest = cookiecutter._python_newest.split(".")[1] | int %}
+        # From python_requires up to the newest Python release, when the project was created or last updated.
+        python-version: [{% for minor in range(oldest, newest + 1) %}"3.{{ minor }}"{{ ", " if not loop.last }}{% endfor %}]
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -92,7 +95,7 @@ jobs:
         uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
           enable-cache: false
-          python-version: "3.11"
+          python-version: "{{ cookiecutter.python_requires | replace(">=", "") }}"
 
       - name: Build
         run: uv build
@@ -103,14 +106,14 @@ jobs:
 
       - name: py.typed in the wheel
         run: |
-          if ! unzip -l dist/*.whl | grep -q "{{cookiecutter.project_slug}}/py.typed"; then
+          if ! unzip -l dist/*.whl | grep -q "{{cookiecutter.package_name}}/py.typed"; then
             echo "The wheel has no py.typed. Type checkers in other projects would ignore the type hints."
             exit 1
           fi
 
       # A clean environment with only the wheel installed. No src/, no dev tools.
       - name: Import the installed wheel
-        run: uv run --isolated --no-project --with dist/*.whl python -c "import {{cookiecutter.project_slug}}; print({{cookiecutter.project_slug}}.__version__)"
+        run: uv run --isolated --no-project --with dist/*.whl python -c "import {{cookiecutter.package_name}}; print({{cookiecutter.package_name}}.__version__)"
 
   # Pushes and pull requests: every new commit message must follow Conventional Commits, and so must the PR title.
   # The commit-msg hook does the same locally. This also covers commits made on GitHub's website.

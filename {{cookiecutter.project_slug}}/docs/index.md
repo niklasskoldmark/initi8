@@ -13,5 +13,5 @@ uv add {{cookiecutter.project_slug}}
 ## Quick start
 
 ```python
-import {{cookiecutter.project_slug}}
+import {{cookiecutter.package_name}}
 ```

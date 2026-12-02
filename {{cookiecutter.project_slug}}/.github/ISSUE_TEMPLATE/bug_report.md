@@ -10,15 +10,15 @@ assignees: ''
 
 - OS: <!-- e.g. macOS 15.2, Ubuntu 24.04, Windows 11 -->
 - Python version: <!-- e.g. 3.12.3 -->
-- {{ cookiecutter.project_slug }} version: <!-- e.g. 0.2.0 — run: python -c "import {{ cookiecutter.project_slug }}; print({{ cookiecutter.project_slug }}.__version__)" -->
+- {{ cookiecutter.project_slug }} version: <!-- e.g. 0.2.0 — run: python -c "import {{ cookiecutter.package_name }}; print({{ cookiecutter.package_name }}.__version__)" -->
 
 ## Steps to reproduce
 
 ```python
 # minimal example that reproduces the issue
-from {{ cookiecutter.project_slug }} import {{ cookiecutter.project_slug }}
+from {{ cookiecutter.package_name }} import {{ cookiecutter.class_name }}
 
-{{ cookiecutter.project_slug }}(...)
+{{ cookiecutter.class_name }}(...)
 ```
 
 ## Expected result

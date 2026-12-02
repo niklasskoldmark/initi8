@@ -44,6 +44,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -596,11 +597,14 @@ The section [Staying in sync with the template](#staying-in-sync-with-the-templa
 
 ```bash
 # with cruft (recommended — tracks template updates)
-uvx cruft create https://github.com/niklasskoldmark/initi8
+uvx cruft create --skip CHANGELOG.md https://github.com/niklasskoldmark/initi8
 
 # with cookiecutter
 uvx cookiecutter https://github.com/niklasskoldmark/initi8
 ```
+
+`--skip CHANGELOG.md` tells cruft that the changelog belongs to the project. A later template update never touches it.
+The template only ships an empty starting changelog, and git-cliff writes the rest.
 
 ### Variables
 
@@ -634,18 +638,27 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
 
 | Variable                | Default               | Description                                                      |
 |-------------------------|-----------------------|------------------------------------------------------------------|
-| `project_slug`          | `mypackage`           | Package name (PyPI slug, repo name)                              |
-| `class_name`            | from `project_slug`   | Main class name, e.g. `my_package` → `MyPackage`                 |
+| `project_slug`          | `mypackage`           | Project name: the PyPI name, the repo and the folder. Lowercase, hyphens allowed, like `my-package` |
+| `package_name`          | from `project_slug`   | Import name: `src/<package_name>/` and `import <package_name>`. `my-package` → `my_package` |
+| `class_name`            | from `project_slug`   | Main class name, e.g. `my-package` → `MyPackage`                 |
 | `project_description`   | `A short description` | One-line description                                             |
 | `author_name`           | `Niklas Sköldmark`    | Author name for pyproject.toml and LICENSE                       |
 | `github_username`       | `niklasskoldmark`     | GitHub username for URLs                                         |
-| `python_requires`       | `>=3.11`              | Minimum Python version                                           |
+| `python_requires`       | `>=3.11`              | Oldest Python version, in the form `>=3.N`. CI tests from there to the newest release, and the classifiers list the same versions. See [Python versions](#python-versions) |
 | `initial_version`       | `0.1.0`               | Starting version                                                 |
 | `license`               | `MIT`                 | Which license the project gets. See [License](#license) |
 | `use_mkdocs`            | `false`               | Docs site with mkdocs-material, deployed to GitHub Pages         |
 | `use_integration_tests` | `false`               | `tests/integration` and a workflow that runs it with secrets     |
 | `spell_languages`       | `en`                  | `en,sv` adds the Swedish dictionary. See [Spell checking](#spell-checking) |
 | `copilot_commit_messages` | `true`              | Instructions for Copilot's commit messages. See [Commit messages](#commit-messages) |
+
+A pre-generation hook checks the answers before any file is written:
+
+- `project_slug` is a valid PyPI name.
+- `package_name` is a valid Python name, not a keyword like `import`, and not a standard library module like `json`. Such a name would shadow the standard library, or be shadowed by it.
+- `python_requires` has the form `>=3.N`, from 3.11 to the newest version initi8 knows.
+
+A bad answer stops with a message that says what to change.
 
 ### First-time setup after generation
 
@@ -748,7 +761,7 @@ mypackage/
 ├── LICENSE
 ├── CHANGELOG.md            written by git-cliff
 ├── src/
-│   └── mypackage/
+│   └── mypackage/          package_name: my-package becomes my_package here
 │       ├── __init__.py     the public API and __version__
 │       ├── core.py         the main code
 │       ├── helpers.py      scratch space while the structure takes shape
@@ -1240,10 +1253,13 @@ A broken package then fails on the push that broke it, not at the release.
 </details>
 <!-- TOC end -->
 
-CI tests every Python version from `python_requires` up to the newest release: 3.11, 3.12, 3.13, 3.14 and 3.15.
+CI tests every Python version from `python_requires` up to the newest release. With the default `>=3.11`, that is 3.11, 3.12, 3.13, 3.14 and 3.15. With `>=3.13`, it is 3.13 to 3.15.
 One failing version doesn't cancel the others, so you see which versions break.
 The classifiers in `pyproject.toml` list the same versions. PyPI shows them on the package page.
-When a new Python version comes out, add it to the matrix in `ci.yml` and to the classifiers, in the template.
+The workflows that need only one Python version use the newest. The package check uses the oldest.
+
+The newest version is `_python_newest` in initi8's `cookiecutter.json`. The leading `_` means cookiecutter never asks for it.
+When a new Python version comes out, change it there. The next template update adds the version to every project's CI and classifiers.
 
 ### Typed package
 
@@ -1482,6 +1498,9 @@ Use it for projects with Swedish APIs, field names or documentation.
 
 </details>
 <!-- TOC end -->
+
+initi8 itself is under the MIT license. See [LICENSE](LICENSE). You may copy it, change it and use it for your own template.
+The projects it generates get the license you pick, below.
 
 The `license` choice decides three things:
 
@@ -1764,6 +1783,8 @@ Good to know:
 - If cruft can't merge a part, the pull request contains `.rej` files. Each one holds the part that didn't fit. Check out the branch, apply each `.rej` file by hand or drop it, delete the `.rej` files and push.
 - A pull request opened by a workflow doesn't start CI by itself. GitHub blocks that to stop workflows from starting each other in a loop. So the workflow starts CI on the branch itself.
 - If the branch `template-update` already exists, the workflow does nothing. Merge or close the open pull request first.
+- A manual run and the Monday run never run at the same time. The second one waits for the first.
+- `CHANGELOG.md` is never touched, if the project was created with `--skip CHANGELOG.md`. For an older project, add `"skip": ["CHANGELOG.md"]` to `.cruft.json` once, at the top level next to `"template"`.
 - A new template variable gets its default value. If you want another value, update by hand with `--variables-to-update`, as below.
 - The workflow is new and hasn't had its first real run yet. Watch its first pull request closely.
 
@@ -1844,6 +1865,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -1872,6 +1894,62 @@ Good to know:
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
 
+### 2026-12-02 — package names, Python versions, update test
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — package names, Python versions, update test**
+  - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- New variable `package_name`, the import name. It comes from `project_slug`: `my-package` becomes `my_package`. Before, a hyphen in `project_slug` gave a package nobody could import. See [Variables](#variables).
+- A pre-generation hook checks `project_slug`, `package_name` and `python_requires` before any file is written.
+- CI and the classifiers follow `python_requires`. A project with `>=3.13` no longer tests 3.11 and 3.12. See [Python versions](#python-versions).
+- initi8's CI tests `cruft update` from the previous commit, with the defaults and with every option on. See [Checks for initi8 itself](#checks-for-initi8-itself).
+- The Template update workflow can't run twice at the same time.
+- `cruft create --skip CHANGELOG.md` keeps template updates away from the changelog. For an existing project, see [Automatically, every week](#automatically-every-week).
+- initi8 itself has an MIT LICENSE now.
+- Existing projects: nothing to do. With an existing `project_slug`, `package_name` gets the same name, so no folder moves.
+
 ### 2026-12-02 — package check and release order
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1893,6 +1971,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - **2026-12-02 — package check and release order**
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -1945,6 +2024,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - **2026-12-02 — project layout**
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -1997,6 +2077,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - **2026-12-02 — commit message check, Python 3.14 and 3.15**
@@ -2051,6 +2132,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2103,6 +2185,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2151,6 +2234,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2200,6 +2284,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2248,6 +2333,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2297,6 +2383,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2346,6 +2433,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2394,6 +2482,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2443,6 +2532,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2496,6 +2586,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2545,6 +2636,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2598,6 +2690,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2647,6 +2740,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2702,6 +2796,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2750,6 +2845,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -2806,6 +2902,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
   - [2026-12-02 — project layout](#2026-12-02--project-layout)
   - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
@@ -3126,6 +3223,8 @@ An OpenTofu module template would follow the registry's rules from the start: a 
 <!-- TOC end -->
 
 
+A new Python version: change `_python_newest` in `cookiecutter.json`. CI, the classifiers and the pre-generation check follow.
+
 Once, after cloning: run `uv sync`. It installs initi8's own dev tools, and pre-commit runs them on every commit.
 
 When you change the template:
@@ -3184,11 +3283,13 @@ They run in two places.
 - The same lint, type and copy checks.
 - gitleaks on all of git history.
 - zizmor through zizmor-action. Findings show up in the Security tab.
+- The update job. It creates a project from the previous commit with `cruft create`, updates it to this commit with `cruft update`, and runs its checks. It runs twice: with the defaults, and with every option on. Any `.rej` file fails the job. So a change that existing projects can't take fails here, not in their Monday pull requests.
 - The template job. It generates five projects with different options, and runs each project's own checks in it:
   - nothing left unrendered, like a stray `cookiecutter.` variable;
   - ruff, ty, pytest with the coverage floor, and pip-audit;
   - zizmor on the generated workflows;
   - the package check: build, twine, `py.typed` in the wheel, import the wheel alone;
+  - CI's Python versions and the classifiers start at `python_requires`;
   - the tables of contents;
   - `mkdocs build --strict` when `use_mkdocs` is on.
 
@@ -3198,7 +3299,7 @@ They run in two places.
 | everything on | 3.15 | Apache-2.0, mkdocs, integration tests, Swedish, no Copilot instructions |
 | internal | 3.12 | Proprietary, integration tests, Swedish |
 | copyleft and docs | 3.13 | GPL-3.0-or-later, mkdocs |
-| EUPL, no Copilot | 3.14 | EUPL-1.2, no Copilot instructions |
+| EUPL, hyphenated name | 3.14 | `project_slug=my-generated`, so `package_name` is `my_generated`. EUPL-1.2, no Copilot instructions, `python_requires=>=3.13` |
 
 A new option gets a value in at least one row, both on and off. Add it to the matrix in `.github/workflows/ci.yml`.
 Each row also uses a different Python version, so all supported versions get a test project.
@@ -3217,8 +3318,14 @@ flowchart LR
   gen["five test projects<br>different options"]:::file
   checks("ruff, ty, pytest, pip-audit,<br>zizmor, markdown_toc, mkdocs"):::tool
   gl("gitleaks"):::tool
+  cr("cruft create<br>at the previous commit"):::tool
+  up("cruft update<br>to this commit"):::tool
+  old["two updated projects<br>defaults, everything on"]:::file
 
   push --> ci
+  ci --> cr
+  cr -- "generates" --> old
+  up -- "updates, no .rej allowed" --> old
   ci -- "ruff, ty, zizmor" --> own
   ci -- "all of git history" --> gl
   ci --> cc

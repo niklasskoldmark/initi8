@@ -147,6 +147,78 @@ jobs:
           inputs: .github
           advanced-security: ${{ !github.event.repository.private }}
 
+  # An existing project must be able to take this change with cruft update, without conflicts.
+  # Creates a project from the previous commit, updates it to this one, and runs its checks.
+  update:
+    name: template update (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: defaults
+            context: '{"project_slug": "updated"}'
+          - name: everything on
+            context: '{"project_slug": "updated", "license": "Apache-2.0", "use_mkdocs": "true", "use_integration_tests": "true", "spell_languages": "en,sv", "copilot_commit_messages": "false"}'
+
+    env:
+      CONTEXT: ${{ matrix.context }}
+      BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # the previous commit too
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: false
+          python-version: "3.13"
+
+      # Local branches, so cruft's clone of this repo has both versions by name.
+      # The previous version is the PR's base or the commit before the push. HEAD~1 when there is none.
+      - name: Create a project from the previous version
+        run: |
+          uv sync
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2> /dev/null; then
+            BEFORE=$(git rev-parse HEAD~1)
+          fi
+          git branch ci-before "$BEFORE"
+          git branch ci-after HEAD
+          uv run cruft create --no-input --checkout ci-before --extra-context "$CONTEXT" --output-dir "$RUNNER_TEMP" "$GITHUB_WORKSPACE"
+          echo "PROJECT=$RUNNER_TEMP/updated" >> "$GITHUB_ENV"
+
+      - name: Update it to this version
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          git init --quiet
+          git add --all
+          git -c user.name=ci -c user.email=ci@example.invalid commit --quiet --message "chore: project from the previous version"
+          uv run --project "$GITHUB_WORKSPACE" cruft update --skip-apply-ask --allow-untracked-files --checkout ci-after
+          rejects=$(find . -name "*.rej")
+          if [ -n "$rejects" ]; then
+            echo "cruft update left conflicts. An existing project would get these .rej files:"
+            echo "$rejects"
+            for file in $rejects; do
+              cat "$file"
+            done
+            exit 1
+          fi
+          uv run --project "$GITHUB_WORKSPACE" cruft check --checkout ci-after
+
+      - name: Checks in the updated project
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          uv sync --all-extras
+          uv run ruff check
+          uv run ruff format --check
+          uv run ty check
+          uv run pytest --tb=short -q
+
   template:
     name: template (${{ matrix.name }})
     runs-on: ubuntu-latest
@@ -168,12 +240,13 @@ jobs:
           - name: copyleft and docs
             python: "3.13"
             options: "license=GPL-3.0-or-later use_mkdocs=true"
-          - name: EUPL, no Copilot
+          - name: EUPL, hyphenated name, Python 3.13 and up
             python: "3.14"
-            options: "license=EUPL-1.2 copilot_commit_messages=false"
+            slug: my-generated
+            options: "license=EUPL-1.2 copilot_commit_messages=false python_requires=>=3.13"
 
     env:
-      SLUG: generated
+      SLUG: ${{ matrix.slug || 'generated' }}
       OPTIONS: ${{ matrix.options }}
 
     steps:
@@ -195,6 +268,7 @@ jobs:
           # shellcheck disable=SC2086
           uv run cookiecutter --no-input . -o "$RUNNER_TEMP" project_slug="$SLUG" $OPTIONS
           echo "PROJECT=$RUNNER_TEMP/$SLUG" >> "$GITHUB_ENV"
+          echo "PACKAGE=${SLUG//-/_}" >> "$GITHUB_ENV"
 
       # .cruft.json is meant to keep the template's variable names.
       - name: Nothing left unrendered
@@ -238,8 +312,18 @@ jobs:
         run: |
           uv build
           uvx twine check --strict dist/*
-          unzip -l dist/*.whl | grep -q "$SLUG/py.typed"
-          uv run --isolated --no-project --with dist/*.whl python -c "import $SLUG"
+          unzip -l dist/*.whl | grep -q "$PACKAGE/py.typed"
+          uv run --isolated --no-project --with dist/*.whl python -c "import $PACKAGE"
+
+      # The test matrix and the classifiers start at python_requires, and agree with each other.
+      - name: Python versions follow python_requires
+        working-directory: ${{ env.PROJECT }}
+        run: |
+          oldest=$(grep -oP 'requires-python = ">=3\.\K[0-9]+' pyproject.toml)
+          classifier=$(grep -oP '"Programming Language :: Python :: 3\.\K[0-9]+' pyproject.toml | head -1)
+          matrix=$(grep -oP 'python-version: \["3\.\K[0-9]+' .github/workflows/ci.yml)
+          echo "python_requires 3.$oldest, first classifier 3.$classifier, first CI version 3.$matrix"
+          [ "$oldest" = "$classifier" ] && [ "$oldest" = "$matrix" ]
 
       - name: Tables of contents up to date
         working-directory: ${{ env.PROJECT }}

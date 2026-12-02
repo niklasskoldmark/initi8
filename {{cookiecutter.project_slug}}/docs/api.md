@@ -1,3 +1,3 @@
 # API Reference
 
-::: {{cookiecutter.project_slug}}
+::: {{cookiecutter.package_name}}

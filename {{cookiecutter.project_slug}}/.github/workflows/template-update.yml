@@ -10,6 +10,12 @@ on:
 
 permissions: {}
 
+# A manual run and the Monday run never work on the template-update branch at the same time.
+# The second one waits instead of cancelling the first, which may be halfway through a push.
+concurrency:
+  group: template-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -28,7 +34,7 @@ jobs:
         uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
           enable-cache: false
-          python-version: "3.13"
+          python-version: "{{ cookiecutter._python_newest }}"
 
       # cruft at the version in uv.lock, not whatever is newest.
       - name: Install cruft

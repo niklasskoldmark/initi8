@@ -16,7 +16,7 @@ Organize it with as many subfolders as you like. git ignores them all.
 So a script anywhere in this folder can import the package directly, with no path tricks:
 
 ```python
-from {{cookiecutter.project_slug}} import {{cookiecutter.class_name}}
+from {{cookiecutter.package_name}} import {{cookiecutter.class_name}}
 
 print({{cookiecutter.class_name}}(option=1))
 ```
