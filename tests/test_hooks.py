@@ -2,10 +2,12 @@
 
 import json
 from pathlib import Path
+import subprocess
 import tomllib
 
 from cookiecutter.exceptions import FailedHookException
 import pytest
+from ruff.__main__ import find_ruff_bin
 
 COOKIECUTTER = json.loads((Path(__file__).resolve().parent.parent / "cookiecutter.json").read_text(encoding="utf-8"))
 NEWEST = int(COOKIECUTTER["_python_newest"].split(".")[1])
@@ -153,6 +155,15 @@ def test_scripts(generate):
   for name in ["scripts/release.sh", "scripts/template-update.sh", "scripts/ship.sh", "scripts/check.sh", ".github/scripts/wait_for_ci.sh"]:
     assert (project / name).stat().st_mode & 0o111, f"{name} is not executable"
   assert (project / "scripts" / "steps.sh").is_file()
+
+
+def test_requests_is_banned(generate):
+  project = generate()
+  (project / "src" / "mypackage" / "fetch.py").write_text('"""Fetch."""\n\nimport requests\n', encoding="utf-8")
+  command = [find_ruff_bin(), "check", "--select", "TID251", "--no-cache", "src"]
+  result = subprocess.run(command, cwd=project, capture_output=True, text=True, check=False)  # noqa: S603 - ruff from the venv, fixed arguments
+  assert result.returncode == 1
+  assert "Use httpx" in result.stdout
 
 
 def test_security_policy(generate):

@@ -37,6 +37,15 @@ The scripts in `scripts/` run the common jobs. Each one stops at the first step 
 | `scripts/release.sh [patch\|minor\|major]` | Waits for CI, raises the version, writes `CHANGELOG.md`, pushes the tag and creates the GitHub release. The release starts the Publish workflow, which uploads to PyPI |
 | `scripts/template-update.sh` | Brings in the newest initi8 release through a pull request. If a file doesn't merge, it stops and lists it. Fix it, then run `scripts/template-update.sh --continue` |
 
+## Conventions
+
+The choices this project makes once, so they don't need deciding again. ruff enforces the ones it can.
+
+- **HTTP:** httpx, not requests. It has the same API for sync and async code, and timeouts by default. ruff stops an `import requests`.
+- **Stored data:** SQLModel. One class is the table, the validation and the API schema. SQLAlchemy is underneath for complex queries.
+- **Data at the edges:** Pydantic for API payloads and files you read. pydantic-settings for configuration from the environment and `.env`.
+- **Small internal values:** dataclasses, when nothing is stored or validated.
+
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).

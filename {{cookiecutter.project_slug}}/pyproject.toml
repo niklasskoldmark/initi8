@@ -184,6 +184,10 @@ ignore = [
   "TD005",
 ]
 
+# The project's conventions, as lint errors with the reason. See Conventions in README.md.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"requests".msg = "Use httpx: the same API, sync and async, with timeouts by default."
+
 [tool.ruff.lint.per-file-ignores]
 ".github/scripts/*" = [
   "INP001",   # standalone scripts, not a package

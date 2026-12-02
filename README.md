@@ -21,6 +21,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [First-time setup after generation](#first-time-setup-after-generation)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -47,6 +48,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
@@ -812,6 +814,7 @@ Its advice on code still holds: avoid circular imports, hidden coupling and glob
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - **Checks in a generated project**
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -868,7 +871,65 @@ If a test reads a Markdown file at the top level, like a README example, move th
 | Commit messages  | conventional-pre-commit                 | A commit message or PR title isn't a Conventional Commit          |
 | Package          | `uv build`, then `uvx twine check --strict dist/*` | The built package is broken, or misses `py.typed`. CI only |
 
-Run all of them by hand with `uv run pre-commit run --all-files`.
+Run all of them by hand with `uv run pre-commit run --all-files`, or with `scripts/check.sh`.
+
+### Conventions
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - **Conventions**
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
+  - [Commit message check](#commit-message-check)
+  - [Package check](#package-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+A generated project's README has a Conventions section. It lists the choices made once, so they don't need deciding again:
+
+- **HTTP:** httpx, not requests. The same API for sync and async code, and timeouts by default.
+- **Stored data:** SQLModel. One class is the table, the validation and the API schema. SQLAlchemy is underneath for complex queries.
+- **Data at the edges:** Pydantic for API payloads and files the project reads. pydantic-settings for configuration from the environment and `.env`.
+- **Small internal values:** dataclasses, when nothing is stored or validated.
+
+ruff enforces what it can, with its `banned-api` rule (TID251) in `pyproject.toml`. An `import requests` fails the lint, with the reason:
+
+```toml
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"requests".msg = "Use httpx: the same API, sync and async, with timeouts by default."
+```
+
+A project that really needs a banned package removes its line there, or adds `# noqa: TID251` on the one import. A new convention goes in both places: the README section, and a rule if ruff can check it.
 
 ### Docstrings
 
@@ -882,6 +943,7 @@ Run all of them by hand with `uv run pre-commit run --all-files`.
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - **Docstrings**
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -928,6 +990,7 @@ A function that raises needs `Raises:`.
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - **Doctests**
   - [Coverage floor](#coverage-floor)
@@ -973,6 +1036,7 @@ If a module needs an optional dependency that isn't installed, add its path to `
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - **Coverage floor**
@@ -1020,6 +1084,7 @@ Doctests count too, so a high number doesn't prove the important code is tested.
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -1067,6 +1132,7 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -1118,6 +1184,7 @@ The template follows its advice:
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -1173,6 +1240,7 @@ A CI step fails the Dependabot PR until the two versions match, and says what to
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -1222,6 +1290,7 @@ Fix by adding or removing the dependency, with `uv add` or `uv remove`. For a fa
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -1271,6 +1340,7 @@ For every repo on your Mac, including ones not made from initi8, also list them 
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -1319,6 +1389,7 @@ GitHub offers it for public repos only. In a private repo, the people who can se
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -1390,6 +1461,7 @@ To fix a bad message:
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -1442,6 +1514,7 @@ A broken package then fails on the push that broke it, not at the release.
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -1491,6 +1564,7 @@ When a new Python version comes out, change it there. The next template update a
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -1537,6 +1611,7 @@ hatchling puts it in the wheel by itself.
 - [Usage](#usage)
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
   - [Docstrings](#docstrings)
   - [Doctests](#doctests)
   - [Coverage floor](#coverage-floor)
@@ -2137,6 +2212,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
@@ -2150,6 +2226,45 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
+  - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
+  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Conventions
+
+- Generated projects get a Conventions section in their README: httpx for HTTP, SQLModel for stored data, Pydantic and pydantic-settings at the edges, dataclasses for small internal values. See [Conventions](#conventions).
+- ruff now stops `import requests`, with a message to use httpx. A project that needs requests removes the line under `banned-api` in `pyproject.toml`, or adds `# noqa: TID251` to the import.
+- TODO: `database` (SQLModel) and `data` (dlt and DuckDB) choices at priority 2, `api` (FastAPI) and Supabase in the dev container at 3, dbt and Django at 4.
+
+Existing projects: after the update, run `uv run ruff check`. It lists any `import requests` to move to httpx.
+
 ### v0.24.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2171,6 +2286,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.24.0 — 2026-12-02**
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
@@ -2211,6 +2327,7 @@ Existing projects: the scripts arrive with this update. From the next release on
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - **v0.23.0 — 2026-12-02**
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
@@ -2251,6 +2368,7 @@ Existing projects: nothing to do.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
   - **v0.22.2 — 2026-12-02**
@@ -2312,6 +2430,8 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 2 | 2 | `docs/PROJECT.md`: purpose, features, architecture, decisions and references to standards and documentation. Plus `AGENTS.md`, which points every coding assistant to it, and the tool-specific files that link to it: `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` | One description of the project, written together with the assistants over time. Every tool, and every person, starts from the same picture. |
 | 2 | 2 | Secrets outside the project folder: a guide and a starting point for keeping keys, certificates and passwords in `~/.config/<project>/`, the macOS Keychain or 1Password, and loading them when the program runs. `.env` holds only paths and names | Anything in the project folder can be read by a coding assistant, ignore files and instructions or not. Out of the folder is the only reliable place. |
 | 2 | 2 | Working with coding agents: a guide and a macOS script for a separate agent user. The script creates the user with `sysadminctl`, a shared projects folder with a group and an inherited ACL, and checks that your home folder and secret files are closed to other users. The guide covers running the agent as that user: `sudo -iu` in the terminal, or VS Code's Remote - SSH to `agent@localhost`, with its own Keychain and its own GitHub token | A boundary the operating system enforces, whatever command the agent runs. Users already work this way on macOS, Linux and Windows. Its own token can push branches and open pull requests, while a ruleset keeps it from merging. |
+| 2 | 2 | `database` choice: none (default) or sqlmodel. Adds SQLModel, an example table model, a session helper, and a test against SQLite in memory. The database URL comes from pydantic-settings | Stored data starts on the convention from the first commit, with a working example to copy. |
+| 2 | 2 | `data` choice: none (default) or dlt with DuckDB. Adds a pipeline with an example source, the dlt config files with secrets kept out of git, and a test that runs the pipeline into DuckDB in a temporary folder | The data platform stack, ready in a new project. dlt owns the tables it loads. SQLModel is for the tables the project's own code writes. |
 | 3 | 1 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. With the GitHub App, the release it creates also starts the Publish workflow. One made with the built-in token doesn't. |
 | 3 | 1 | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |
 | 3 | 1 | Turn on GitHub's own security features in the README checklist: secret scanning push protection, private vulnerability reporting, CodeQL | Free for public repos, and they cover more than gitleaks and pip-audit. |
@@ -2327,6 +2447,8 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 3 | 2 | `.aiignore` as the one source of what coding assistants leave out, in `.gitignore` syntax. A pre-commit hook generates each tool's file from it: a marked block in `.cursorignore`, `.codeiumignore`, `.geminiignore` and `.aiexclude`, with a section below it for the tool's own lines that is never overwritten. For Claude Code, `Read()` deny rules in `.claude/settings.json`, tracked in `.claude/aiignore-managed.txt` so its other settings stay. A choice like `ai_tools` decides which files exist. CI fails when a generated part is out of date | One list instead of one per tool, and no drift between them. JetBrains and Qwen read `.aiignore` directly. Codex has no ignore file, and Copilot's exclusion is a repo setting, so the README says they aren't covered. This keeps noise out of the context. It is not a security boundary: assistants can still run commands that read any file. |
 | 3 | 2 | An optional agent workflow for issues and pull requests, like `@claude` in an issue. Triggers limited to the repo owner, with the smallest permissions | An assistant can pick up an issue and open a pull request. Anyone who can write an issue could try to steer it, hence the limits. Off by default. |
 | 3 | 2 | Mirroring external documents: a source list, empty by default, of OpenAPI files, PDFs, Excel sheets and pages. Converted to text with markitdown, and a pull request when one changes. Built on spar-upstream's experience | Changes in external specifications show up as diffs. The text is also good context for the assistants. |
+| 3 | 2 | `api` choice: none (default) or fastapi. App factory, settings from `.env`, health endpoint, uvicorn, API tests with httpx, and an OpenAPI schema check. Uses the SQLModel models when `database` is on | The skeleton for services. Builds on the database choice instead of its own models. |
+| 3 | 2 | Supabase in the dev container: a `supabase/` folder with migrations, and the local stack started with the Supabase CLI. SQLModel gets the Postgres URL | A service, not a library, so it belongs with the dev container, not the Python options. |
 | 3 | 3 | Project sizes: a `project_size` choice of simple, medium or complex | A small package shouldn't carry the structure of a big application, and a big one needs more than a small package. See [Project sizes](#project-sizes). |
 | 3 | 3 | Migration paths from a smaller size to a bigger one | A project that starts small can grow without starting over. See [Growing a project](#growing-a-project). Depends on project sizes. |
 | 3 | 3 | Deployment options: Docker, and Kubernetes or other targets | Services, like a FastAPI app, need an image and a way to run it. See [Deployment](#deployment). |
@@ -2340,9 +2462,10 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 4 | 1 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
 | 4 | 1 | Optional test tools: hypothesis for property-based tests, pytest-xdist for parallel tests | Only for projects with complex data or slow tests. Add them in the project that needs them first. |
 | 4 | 2 | Fleet housekeeping with the App: the same labels in every repo, stale branches removed, one overview of open security alerts | Saves doing the same chores per repo, once there are many. |
+| 4 | 2 | dbt for transformations, as a `transform/` folder with dbt-duckdb, run after the dlt pipeline | Its own project layout and config. Only for projects with a transformation layer. |
 | 4 | 3 | Marketplace kits for Azure, AWS and Google Cloud: the artifacts and a checklist | Marketplaces need a business account and a review, so only the preparation can be automated. See [Publishing targets](#publishing-targets). |
 | 4 | 3 | VM appliances: Packer builds, Vagrant boxes in a box registry | For full virtual machines, not packages. Dev containers cover development environments. |
-| 4 | 3 | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
+| 4 | 3 | Django as its own template, next to the package one | `manage.py`, settings and apps don't fit the package layout. Fits the row on project types as separate templates. |
 | 4 | 5 | Moving between Git hosts: the template and its projects can each move between GitHub, GitLab, Bitbucket and Azure Repos, and projects follow the template to its new home | A template collection that works on any host, and moves without breaking its projects. See [Moving between hosts](#moving-between-hosts). Depends on `git_platform`. |
 | 4 | 5 | Cloud deployment targets as OpenTofu modules: Azure, AWS, Google Cloud, OpenStack | One language for every cloud. See [Deployment](#deployment). |
 | 4 | 5 | App store targets for templates in other languages: Apple App Store, Google Play, Microsoft Store | Same skeleton: an API key or service account, an upload step, an instruction page. See [Publishing targets](#publishing-targets). |
