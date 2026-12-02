@@ -9,6 +9,9 @@ ignorePaths:
   - .cruft.json
   - "*.db"
   - private/**
+  # License texts are legal text, often in British spelling.
+  - LICENSE
+  - licenses/**
 words:
   # Tools and libraries in this template
   - addopts

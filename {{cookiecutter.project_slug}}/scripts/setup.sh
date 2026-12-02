@@ -12,4 +12,4 @@ run_steps \
   'gh auth status > /dev/null 2>&1 || { echo "Log in to GitHub first: gh auth login"; false; }' \
   'python3 .github/scripts/setup_checklist.py apply' \
   'git diff --quiet SETUP.md || git commit -q -m "chore: tick the setup steps that are done" SETUP.md' \
-  'echo "The steps marked FALSE or MANUAL are still open in SETUP.md. Push to get an issue for each one."'
+  'echo "FALSE and MANUAL steps are still open in SETUP.md: push to get an issue for each. NOT AVAILABLE ones are paid on a private repo: close their issues as not planned, unless you buy them."'

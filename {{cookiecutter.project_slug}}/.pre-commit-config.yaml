@@ -66,7 +66,7 @@ repos:
     hooks:
       - id: cspell
         name: spelling
-        entry: cspell --no-progress --no-must-find-files --config .github/cspell-cli.yaml
+        entry: cspell --no-progress --no-summary --no-must-find-files --config .github/cspell-cli.yaml
         language: node
         additional_dependencies: ["cspell@10.7.0", "@cspell/dict-sv@2.3.4"]
         types: [text]
