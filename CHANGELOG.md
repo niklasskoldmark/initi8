@@ -6,6 +6,22 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.37.0] - 2026-12-02
+
+### Added
+
+- The GitHub release and the PyPI upload start from the tag push (R5)
+- Import rules with import-linter, starting with no cycles (R8)
+- Git submodules in Dependabot, with a reminder (R9)
+- A new project's README starts with badges and the standard sections (R10)
+- Dependabot and template update pull requests merge once CI passed (R11)
+- A release starts the template update in every project right away (R3)
+- Copy files from other repos, with a pull request when one changes (R4)
+
+### Fixed
+
+- Quieter spelling hook, and setup.sh mentions NOT AVAILABLE steps
+
 ## [0.36.0] - 2026-12-02
 
 ### Added

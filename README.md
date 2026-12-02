@@ -53,10 +53,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
-  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
   - [Scripts for initi8](#scripts-for-initi8)
@@ -2683,10 +2682,9 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
-  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2697,7 +2695,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.37.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2722,10 +2720,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.37.0 — 2026-12-02**
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
-  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2804,10 +2801,9 @@ Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - **v0.36.0 — 2026-12-02**
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
-  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2864,10 +2860,9 @@ Then run `scripts/github-app.sh` once per project, to replace the "template upda
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
   - **v0.35.1 — 2026-12-02**
-  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2879,66 +2874,6 @@ Then run `scripts/github-app.sh` once per project, to replace the "template upda
 - `ROADMAP.md` shows the priority and effort scales as numbered lists, instead of one long paragraph.
 
 Existing projects: nothing to do.
-
-### v0.35.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Secrets](#secrets)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [File sync](#file-sync)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
-  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
-  - **v0.35.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Spelling
-
-- The spell checker knows the template's own words: pypi, pycache, htmlcov, mypy, pydantic, sqlalchemy, conftest, deptry, zizmor and more. VS Code's Problems tab no longer fills up with them.
-- It skips `.cruft.json`, where names with letters like ö are written as escape codes.
-- The author's name and GitHub account come from your answers, instead of a fixed name.
-
-#### Merge leftovers
-
-- pre-commit now stops a commit with conflict markers left in it, or a TOML or YAML file that no longer parses, like a duplicate key in `pyproject.toml`. Both happened in sweidentipy after template updates. initi8 checks its own files the same way.
-- Two more lessons learned in `ARCHITECTURE.md`, with what guards them now.
-
-#### Roadmap IDs
-
-- Every idea in `ROADMAP.md` has an ID, like R7, to refer to it in conversations, issues and commits. IDs never change or get reused. A test checks that they're unique, and that the table stays sorted.
-- The meta branch for issues that follow the repo moved to the ice box, priority 5.
-
-#### Setup checklist (R1)
-
-- Every project gets `SETUP.md`: the one-time GitHub settings it needs, as a checklist built from your answers. Dependabot alerts and security updates, private vulnerability reporting, push protection, credentials for template updates, PyPI trusted publishing, Pages and integration test secrets. See [Setup checklist](#setup-checklist).
-- `scripts/setup.sh` does the steps `gh` can do, checks the rest, prints TRUE, FALSE or MANUAL for each, and ticks the boxes that are done.
-- A new Setup workflow opens an issue for each open step, and closes it when its box is ticked. Closing an issue as not planned skips the step.
-- `scripts/new-project.sh` runs the setup before the first push.
-
-Existing projects: the update changes `cspell.config.yaml` and `.pre-commit-config.yaml`. pre-commit installs the new hooks on the next commit. The update also adds `SETUP.md`, `scripts/setup.sh` and the Setup workflow. Run `scripts/setup.sh`, then add `"SETUP.md"` to `"skip"` in `.cruft.json`.
 
 <!-- releases end -->
 
