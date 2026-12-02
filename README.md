@@ -50,10 +50,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
-  - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
@@ -2431,10 +2430,9 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
-  - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2445,7 +2443,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.29.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2468,10 +2466,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.29.0 — 2026-12-02**
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
-  - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2511,10 +2508,9 @@ Existing projects: the update adds `ARCHITECTURE.md` and changes `AGENTS.md`. Fi
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
   - **v0.28.0 — 2026-12-02**
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
-  - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2553,10 +2549,9 @@ Existing projects: the update changes `AGENTS.md`. If you added your own lines a
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - **v0.27.0 — 2026-12-02**
-  - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2570,51 +2565,6 @@ Existing projects: the update changes `AGENTS.md`. If you added your own lines a
 - initi8 has its own `AGENTS.md`, with the checklist for template changes: options, the CI matrix, every diagram, the comments at the top of each file, the shared script copies and the release notes.
 
 Existing projects: the update adds `AGENTS.md`. Put your own notes under Project notes at the end.
-
-### v0.26.1 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
-  - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
-  - **v0.26.1 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Fixes
-
-- `wait_for_ci.sh` waits up to 5 minutes for GitHub to start a run, instead of 2. When Actions is busy, a run can take that long to start. It prints a line every 30 seconds instead of every 2.
-
-#### Documentation
-
-- Every workflow now starts with a comment that says what it does and when it runs. initi8's own CI comment lists all its jobs.
-- The diagrams show the dev container: in the layers, the file-to-tool map, and as a choice in a project's setup step.
-- TODO: a new priority, 5, for the ice box. The SQLModel recommendation and starting sub-projects with `dlt init`, `supabase init`, `dbt init` or `django-admin` moved there. The agent user idea is out of initi8.
-
-Existing projects: the template update brings the new `wait_for_ci.sh` and the workflow comments. Nothing to do.
 
 <!-- releases end -->
 

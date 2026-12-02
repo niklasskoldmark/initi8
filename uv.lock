@@ -570,7 +570,7 @@ wheels = [
 
 [[package]]
 name = "initi8"
-version = "0.28.0"
+version = "0.29.0"
 source = { virtual = "." }
 
 [package.dev-dependencies]
