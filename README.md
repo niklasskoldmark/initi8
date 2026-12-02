@@ -46,10 +46,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
-  - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
   - [Scripts for initi8](#scripts-for-initi8)
@@ -2145,10 +2144,9 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
-  - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2159,7 +2157,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.32.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2183,10 +2181,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.32.0 — 2026-12-02**
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
-  - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2231,10 +2228,9 @@ Existing projects: the update adds the `.env` lines to `.gitignore`. Check that 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - **v0.31.0 — 2026-12-02**
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
-  - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2273,10 +2269,9 @@ Existing projects: nothing changes.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - **v0.30.0 — 2026-12-02**
-  - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2293,50 +2288,6 @@ Existing projects: nothing changes.
 - `wait_for_ci.sh` takes the run's URL from the same list it finds the run in. Asking for it separately could fail right after GitHub created the run.
 
 Existing projects: the update changes `AGENTS.md`, `ARCHITECTURE.md` and `wait_for_ci.sh`. If you filled in `ARCHITECTURE.md`, check the merge.
-
-### v0.29.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Secrets](#secrets)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
-  - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
-  - **v0.29.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Architecture overview and tests as requirements
-
-- Every project gets an `ARCHITECTURE.md`: purpose, a code map, flows, decisions, cleanup candidates and references. It starts as a skeleton to fill in as the project grows. See [Coding assistants](#coding-assistants).
-- `AGENTS.md` asks assistants to read `ARCHITECTURE.md` first, and to keep it up to date.
-- Tests record what was asked: every behavior a task asks for gets a test named after it. An assistant reads a function's tests before changing it, and never deletes or weakens one to make a change pass.
-- Assistants note cleanup candidates in `ARCHITECTURE.md` instead of fixing them mid-task, and suggest a cleanup pass over the whole project now and then.
-- initi8 has its own `ARCHITECTURE.md`, with two real cleanup candidates.
-
-Existing projects: the update adds `ARCHITECTURE.md` and changes `AGENTS.md`. Fill in `ARCHITECTURE.md` for your project, or ask an assistant to draft it from the code for you to check.
 
 <!-- releases end -->
 

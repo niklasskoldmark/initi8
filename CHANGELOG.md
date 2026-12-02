@@ -6,6 +6,16 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.32.0] - 2026-12-02
+
+### Added
+
+- Settings and secrets from outside the project folder
+
+### Documentation
+
+- One commit per topic in AGENTS.md
+
 ## [0.31.0] - 2026-12-02
 
 ### Added
