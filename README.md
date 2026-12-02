@@ -47,6 +47,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
@@ -843,6 +844,14 @@ Every check runs in two places.
 pre-commit runs it on your machine before each commit.
 CI runs it on GitHub for every push and pull request to `main`, on every supported Python version: 3.11 to 3.15.
 A new push to the same branch cancels the CI run that is still going.
+
+**Documentation-only changes are quick.** CI's first job sorts the changed files:
+- **Documentation:** anything in `docs/`, and Markdown files at the top level, like `README.md` and `CHANGELOG.md`.
+- **Workflows:** anything under `.github/`.
+- **Code:** everything else, Markdown files in other folders included.
+
+When only documentation changed, the tests and the package check are skipped, and zizmor only runs when a workflow changed. The commit message check and the secret scan always run. Locally, the pytest hook skips commits that only touch documentation.
+If a test reads a Markdown file at the top level, like a README example, move the file's pattern from documentation to code in the `changes` job in `ci.yml`, and in the pytest hook's `exclude`.
 
 | Check            | Command                                 | Fails when                                                        |
 |------------------|-----------------------------------------|-------------------------------------------------------------------|
@@ -2117,6 +2126,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
@@ -2130,6 +2140,47 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
+  - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
+  - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Documentation-only changes skip the slow checks
+
+- CI's first job sorts the changed files into documentation, workflows and code. A change to `docs/` or top-level Markdown files skips the tests and the package check. zizmor only runs when a workflow changed. See [Checks in a generated project](#checks-in-a-generated-project).
+- The pytest pre-commit hook skips commits that only change documentation.
+- initi8's own CI does the same: a README edit takes about half a minute instead of three.
+- If a project's tests read a top-level Markdown file, move its pattern to code, in the `changes` job and the pytest hook.
+- TODO: accepted issues that follow the repo, and zizmor without the Security tab wait.
+
+Existing projects: nothing to do.
+
 ### v0.22.2 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2151,6 +2202,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.22.2 — 2026-12-02**
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
@@ -2185,6 +2237,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - **v0.22.1 — 2026-12-02**
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
@@ -2220,6 +2273,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - **v0.22.0 — 2026-12-02**
@@ -2310,6 +2364,7 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 3 | 1 | Git submodules: a `gitsubmodule` entry for Dependabot, when the project has a `.gitmodules` | Dependabot already knows how to update submodules. It only needs the entry. |
 | 3 | 1 | Standard README sections in generated projects: badges for CI, Python versions and license, Features, Configuration, Contributing and Security | A new project's README then has the usual parts from the start. |
 | 3 | 1 | Auto-merge for template updates and Dependabot pull requests, once CI is green | Routine updates merge by themselves. Needs a ruleset that requires CI, so nothing merges on red. |
+| 3 | 1 | zizmor without the wait for the Security tab: upload findings only on main, or not at all in initi8 | The upload waits about three minutes for GitHub to process it, on every run, even with no findings. |
 | 3 | 2 | Template update workflow: copy answers for new variables from a settings file | New variables get defaults in automatic updates today. |
 | 3 | 2 | `container_registry` choice: ghcr (default), dockerhub with README sync, acr, ecr or gar | One place to pick where images go. See [Publishing targets](#publishing-targets). |
 | 3 | 2 | Apply repo settings from CI: a second GitHub App, with the Administration permission, that does the setup steps on the first push | No setup script to run. A separate App, since Administration is a big permission to keep in the update App. |
@@ -2322,6 +2377,7 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 3 | 3 | One shared environment for development, CI and deployment, built on the dev container | The same container in CI on any platform, and as the base of the deployed image. Depends on the dev container. See [Shared environment](#shared-environment). |
 | 3 | 3 | Publishing skeleton: every publish target ships switched off, with an instruction page. Turn one on with a secret and a repository variable | Adding a target becomes: follow the page, add the secret, flip the variable. No code changes. See [Publishing targets](#publishing-targets). |
 | 3 | 3 | Project bootstrap with OpenTofu: GitHub repo settings, registry repository and cloud OIDC trust, created once | Automates the manual setup steps this README lists. See [Publishing targets](#publishing-targets). |
+| 3 | 3 | Accepted issues that follow the repo: try git-issue's nested `.issues` repository, or one file per idea in `docs/roadmap/` with priority, effort and status. Issues on GitHub become a synced view, with the same mechanism as releases and the setup checklist. The README's TODO table is then generated from the files | Reports arrive on the platform, but once accepted, an item is project knowledge. It should move with the repo, and be linked to the commits that do it. |
 | 3 | 4 | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
 | 3 | 4 | Project types as separate templates in this repo: Python package (today), container service, compose stack, OpenTofu module | A compose stack or an OpenTofu module isn't a Python package, but shares the same CI, security and README conventions. See [Project types](#project-types). |
 | 4 | 1 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
@@ -2714,7 +2770,8 @@ They run in two places.
 
 **On every push and pull request**, through `.github/workflows/ci.yml` at the root:
 
-- The same lint, type, test and copy checks.
+- The same lint, type, test and copy checks. They always run, since the tests check this README too.
+- A `changes` job that sorts the changed files, like in a generated project. A documentation-only change skips the update and template jobs, and zizmor only runs when a workflow changed. A README edit then takes about half a minute, not three.
 - The diagrams job. It renders every Mermaid diagram in this README with mermaid-cli. A diagram GitHub can't draw fails here.
 - gitleaks on all of git history.
 - zizmor through zizmor-action. Findings show up in the Security tab.

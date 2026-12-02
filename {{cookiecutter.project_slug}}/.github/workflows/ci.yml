@@ -17,7 +17,53 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Sorts the changed files, so documentation-only changes skip the slow jobs.
+  # Documentation: docs/ and Markdown files at the top level. Anything under .github/ counts as a workflow change.
+  # Everything else, nested Markdown files included, counts as code. Without an earlier commit to compare with, everything runs.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      code: ${{ "{{" }} steps.sort.outputs.code {{ "}}" }}
+      workflows: ${{ "{{" }} steps.sort.outputs.workflows {{ "}}" }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # the earlier commit, to compare with
+          persist-credentials: false
+
+      - name: Sort the changed files
+        id: sort
+        env:
+          BASE: ${{ "{{" }} github.event.pull_request.base.sha || github.event.before {{ "}}" }}
+        run: |
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2> /dev/null; then
+            echo "No earlier commit to compare with. Every check runs."
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            echo "workflows=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          code=false
+          workflows=false
+          while IFS= read -r file; do
+            case "$file" in
+              .github/*) kind="workflow"; workflows=true; code=true ;;
+              docs/*) kind="documentation" ;;
+              */*) kind="code"; code=true ;;
+              *.md) kind="documentation" ;;
+              *) kind="code"; code=true ;;
+            esac
+            echo "$kind: $file"
+          done < <(git diff --name-only "$BASE" HEAD)
+          echo "Code changed: $code. Workflows changed: $workflows."
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "workflows=$workflows" >> "$GITHUB_OUTPUT"
+
   test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     strategy:
       # One failing Python version doesn't cancel the others. You see every version's result.
@@ -99,6 +145,8 @@ jobs:
   # Builds the wheel and the source archive, the same way the Publish workflow does, and checks them.
   # Tests run against src/. This proves the built package works on its own, before a release.
   package:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -188,6 +236,8 @@ jobs:
           exit "$failed"
 
   zizmor:
+    needs: changes
+    if: needs.changes.outputs.workflows == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
