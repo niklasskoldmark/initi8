@@ -132,15 +132,21 @@ Update it with `uv run pre-commit autoupdate`.
 Then update `GITLEAKS_VERSION` and `GITLEAKS_SHA256` in `ci.yml` to match.
 The checksum is in `gitleaks_<version>_checksums.txt` on the gitleaks release page.
 
-## Private notes
+## Private folder
 
-`private/` is in `.gitignore`.
-Use it for notes that only matter to you: links to AI sessions, debugging logs, half-finished ideas.
-git never sees the folder, so it can't be pushed by mistake.
-cSpell skips it too.
+`private/` is your own space in the project.
+Only `private/README.md` is committed. Everything else in the folder stays out of git, including subfolders.
+The README keeps the folder in every clone and explains it.
 
-It only exists on your machine. It isn't backed up with the repo, and a fresh clone doesn't have it.
-Put a conclusion that matters to others in the repo instead: a commit message, the README or a `docs/decisions/` note.
+Use it for one-off scripts, notes, links to AI sessions and test data you can't commit.
+Scripts there can import the package directly, because `uv sync` installs it into `.venv` in editable mode:
+
+```bash
+uv run python private/try_this.py
+```
+
+ruff, ty, pytest and cSpell skip the folder.
+It only exists on your machine, so put conclusions that matter to others in the repo.
 
 ## Integration tests
 
@@ -224,9 +230,9 @@ That moves `.cruft.json` to the new commit without applying the diff.
 Newest first.
 A generated project gets these changes with `uvx cruft update`.
 
-### 2026-12-02 — private notes
+### 2026-12-02 — private folder
 
-- **`private/`** in `.gitignore`, for personal notes. See [Private notes](#private-notes).
+- **`private/`** for one-off scripts and notes. Only its README is committed. See [Private folder](#private-folder).
 
 ### 2026-12-02 — checks and security
 

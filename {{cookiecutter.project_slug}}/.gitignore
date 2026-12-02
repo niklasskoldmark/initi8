@@ -38,5 +38,6 @@ coverage.xml
 .DS_Store
 Thumbs.db
 
-# Personal notes, never committed. See the README.
-private/
+# Personal notes and scripts. Only private/README.md is committed. See that file.
+private/*
+!private/README.md
