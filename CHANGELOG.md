@@ -6,6 +6,12 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.28.0] - 2026-12-02
+
+### Added
+
+- Working style and boundaries in AGENTS.md, and folder READMEs
+
 ## [0.27.0] - 2026-12-02
 
 ### Added

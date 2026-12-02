@@ -50,10 +50,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
-  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
@@ -2420,10 +2419,9 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
-  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2434,7 +2432,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.28.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2457,10 +2455,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.28.0 — 2026-12-02**
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
-  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2499,10 +2496,9 @@ Existing projects: the update changes `AGENTS.md`. If you added your own lines a
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - **v0.27.0 — 2026-12-02**
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
-  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2540,10 +2536,9 @@ Existing projects: the update adds `AGENTS.md`. Put your own notes under Project
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - **v0.26.1 — 2026-12-02**
-  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2561,47 +2556,6 @@ Existing projects: the update adds `AGENTS.md`. Put your own notes under Project
 - TODO: a new priority, 5, for the ice box. The SQLModel recommendation and starting sub-projects with `dlt init`, `supabase init`, `dbt init` or `django-admin` moved there. The agent user idea is out of initi8.
 
 Existing projects: the template update brings the new `wait_for_ci.sh` and the workflow comments. Nothing to do.
-
-### v0.26.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
-  - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
-  - **v0.26.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Dev container
-
-- New option `use_devcontainer`, off by default. `true` adds `.devcontainer/`: a Dockerfile with Debian and uv, `devcontainer.json`, and a setup script. VS Code's "Reopen in Container" and GitHub Codespaces use it. See [Dev container](#dev-container).
-- The container sees only the project folder, so a coding agent in it can't read your home folder. It has its own `.venv` in a Docker volume, so your Mac's `.venv` keeps working.
-- Dependabot updates the Debian and uv images, and initi8's CI builds the container and runs the tests inside it.
-
-Existing projects: nothing changes. To get the dev container: `uvx cruft update --variables-to-update '{"use_devcontainer": "true"}'`.
 
 <!-- releases end -->
 
