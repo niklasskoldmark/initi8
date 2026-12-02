@@ -132,6 +132,16 @@ Update it with `uv run pre-commit autoupdate`.
 Then update `GITLEAKS_VERSION` and `GITLEAKS_SHA256` in `ci.yml` to match.
 The checksum is in `gitleaks_<version>_checksums.txt` on the gitleaks release page.
 
+## Private notes
+
+`private/` is in `.gitignore`.
+Use it for notes that only matter to you: links to AI sessions, debugging logs, half-finished ideas.
+git never sees the folder, so it can't be pushed by mistake.
+cSpell skips it too.
+
+It only exists on your machine. It isn't backed up with the repo, and a fresh clone doesn't have it.
+Put a conclusion that matters to others in the repo instead: a commit message, the README or a `docs/decisions/` note.
+
 ## Integration tests
 
 With `use_integration_tests=true`, `tests/integration` holds tests that call real services.
@@ -213,6 +223,10 @@ That moves `.cruft.json` to the new commit without applying the diff.
 
 Newest first.
 A generated project gets these changes with `uvx cruft update`.
+
+### 2026-12-02 — private notes
+
+- **`private/`** in `.gitignore`, for personal notes. See [Private notes](#private-notes).
 
 ### 2026-12-02 — checks and security
 

@@ -7,6 +7,7 @@ ignorePaths:
   - .venv/**
   - uv.lock
   - "*.db"
+  - private/**
 words:
   # Tools and libraries in this template
   - addopts
