@@ -47,6 +47,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2142,6 +2143,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2182,6 +2184,65 @@ A generated project gets these changes with the Template update workflow, when t
 This section explains what a change means for your project, and what to do about it.
 [CHANGELOG.md](CHANGELOG.md) lists every change, sorted by release. git-cliff writes it from the commit messages.
 
+### 2026-12-02 — TODO: `.aiignore` and secrets outside the project
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — TODO: .aiignore and secrets outside the project**
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
+  - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
+  - [2026-12-02 — releases](#2026-12-02--releases)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
+  - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
+  - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- The TODO row for assistant ignore files now has a design: `.aiignore` as the source, each tool's file generated from it with a section of its own that's kept, and Claude Code's deny rules merged into its settings.
+- New TODO row: secrets outside the project folder. Ignore files and instructions don't stop an assistant that runs commands. Out of the folder is the only reliable place.
+
 ### 2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2203,6 +2264,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - **2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5**
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2261,6 +2323,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - **2026-12-02 — template updates that can push**
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2324,6 +2387,7 @@ Existing projects: nothing to do for the issue level. For pull requests, set up 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - **2026-12-02 — fixes for the optional TOC**
@@ -2382,6 +2446,7 @@ Existing projects: nothing to do for the issue level. For pull requests, set up 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2450,6 +2515,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2509,6 +2575,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2567,6 +2634,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2627,6 +2695,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2686,6 +2755,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2750,6 +2820,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2811,6 +2882,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2872,6 +2944,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2935,6 +3008,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -2996,6 +3070,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3053,6 +3128,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3111,6 +3187,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3168,6 +3245,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3226,6 +3304,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3284,6 +3363,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3341,6 +3421,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3399,6 +3480,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3461,6 +3543,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3519,6 +3602,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3581,6 +3665,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3639,6 +3724,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3703,6 +3789,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3760,6 +3847,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3825,6 +3913,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
@@ -3905,6 +3994,7 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 2 | 2 | Push a template release to every project at once: after an initi8 release, a workflow lists the repos the App is installed on, and starts their Template update workflow | Projects get a release the same day, not on the next Monday. Needs the App. |
 | 2 | 2 | Sync files from other repos: a list in the project, empty by default, of files to copy from other repos, like sweidentipy's test files from spar-upstream. Opens a pull request when one changes | Copies stay up to date without anyone remembering them. Private sources need the App or a token. |
 | 2 | 2 | `docs/PROJECT.md`: purpose, features, architecture, decisions and references to standards and documentation. Plus `AGENTS.md`, which points every coding assistant to it, and the tool-specific files that link to it: `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` | One description of the project, written together with the assistants over time. Every tool, and every person, starts from the same picture. |
+| 2 | 2 | Secrets outside the project folder: a guide and a starting point for keeping keys, certificates and passwords in `~/.config/<project>/`, the macOS Keychain or 1Password, and loading them when the program runs. `.env` holds only paths and names | Anything in the project folder can be read by a coding assistant, ignore files and instructions or not. Out of the folder is the only reliable place. |
 | 3 | 1 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. With the GitHub App, the release it creates also starts the Publish workflow. One made with the built-in token doesn't. |
 | 3 | 1 | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |
 | 3 | 1 | A task runner, like poethepoet in `pyproject.toml`: `uv run poe release` | One named command for the release steps. `uv run pre-commit run --all-files` already covers "check everything". poethepoet installs with the dev tools. just would need a separate install. |
@@ -3918,7 +4008,7 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 3 | 2 | Template update workflow: copy answers for new variables from a settings file | New variables get defaults in automatic updates today. |
 | 3 | 2 | `container_registry` choice: ghcr (default), dockerhub with README sync, acr, ecr or gar | One place to pick where images go. See [Publishing targets](#publishing-targets). |
 | 3 | 2 | Apply repo settings from CI: a second GitHub App, with the Administration permission, that does the setup steps on the first push | No setup script to run. A separate App, since Administration is a big permission to keep in the update App. |
-| 3 | 2 | Ignore rules for each coding assistant, so secrets, `private/` and test data stay out of their context | Each tool has its own mechanism. Check each tool's current documentation when building it. |
+| 3 | 2 | `.aiignore` as the one source of what coding assistants leave out, in `.gitignore` syntax. A pre-commit hook generates each tool's file from it: a marked block in `.cursorignore`, `.codeiumignore`, `.geminiignore` and `.aiexclude`, with a section below it for the tool's own lines that is never overwritten. For Claude Code, `Read()` deny rules in `.claude/settings.json`, tracked in `.claude/aiignore-managed.txt` so its other settings stay. A choice like `ai_tools` decides which files exist. CI fails when a generated part is out of date | One list instead of one per tool, and no drift between them. JetBrains and Qwen read `.aiignore` directly. Codex has no ignore file, and Copilot's exclusion is a repo setting, so the README says they aren't covered. This keeps noise out of the context. It is not a security boundary: assistants can still run commands that read any file. |
 | 3 | 2 | An optional agent workflow for issues and pull requests, like `@claude` in an issue. Triggers limited to the repo owner, with the smallest permissions | An assistant can pick up an issue and open a pull request. Anyone who can write an issue could try to steer it, hence the limits. Off by default. |
 | 3 | 2 | Mirroring external documents: a source list, empty by default, of OpenAPI files, PDFs, Excel sheets and pages. Converted to text with markitdown, and a pull request when one changes. Built on spar-upstream's experience | Changes in external specifications show up as diffs. The text is also good context for the assistants. |
 | 3 | 3 | Project sizes: a `project_size` choice of simple, medium or complex | A small package shouldn't carry the structure of a big application, and a big one needs more than a small package. See [Project sizes](#project-sizes). |
