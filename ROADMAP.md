@@ -6,9 +6,23 @@ When an idea is done, its row goes, and the release notes in `docs/releases/` sa
 ## Ideas
 
 Each idea has an ID, like R7, to refer to it in conversations, issues and commit messages. An ID never changes and is never reused. A new idea gets the next free number, wherever it lands in the table.
-Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future, 5 ice box: kept, but not planned.
-Effort: 1 about an hour, 2 about half a day, 3 a few days, 4 a week or two, 5 a month or more.
-For both, 1 is the one to pick first: most important, or quickest.
+For both priority and effort, 1 is the one to pick first: most important, or quickest.
+
+**Priority**
+
+1. Blocking
+2. Important
+3. Nice to have
+4. Future
+5. Ice box: kept, but not planned
+
+**Effort**
+
+1. About an hour
+2. About half a day
+3. A few days
+4. A week or two
+5. A month or more
 
 | ID | Priority | Effort | Idea | Why |
 |----|----------|--------|------|-----|
