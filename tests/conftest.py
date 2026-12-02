@@ -3,6 +3,8 @@
 from collections.abc import Callable
 import importlib.util
 from pathlib import Path
+import shutil
+import subprocess
 from types import ModuleType
 
 from cookiecutter.main import cookiecutter
@@ -26,8 +28,27 @@ def toc() -> ModuleType:
   return module
 
 
+@pytest.fixture(scope="session")
+def template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+  """Copy the files git tracks to a clean folder, and use that as the template.
+
+  cookiecutter copies everything in the template folder, tracked or not.
+  A leftover __pycache__, .ruff_cache or .DS_Store in a local clone would otherwise end up in the test projects.
+
+  Returns:
+    The clean copy of the repo.
+  """
+  tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout.decode().split("\0")  # noqa: S607  git from PATH
+  clean = tmp_path_factory.mktemp("initi8")
+  for name in filter(None, tracked):
+    if (ROOT / name).is_file():
+      (clean / name).parent.mkdir(parents=True, exist_ok=True)
+      shutil.copy2(ROOT / name, clean / name)
+  return clean
+
+
 @pytest.fixture
-def generate(tmp_path: Path) -> Callable[..., Path]:
+def generate(tmp_path: Path, template: Path) -> Callable[..., Path]:
   """Generate projects from the template, in a temporary folder.
 
   Returns:
@@ -35,6 +56,6 @@ def generate(tmp_path: Path) -> Callable[..., Path]:
   """
 
   def run(**context: str) -> Path:
-    return Path(cookiecutter(str(ROOT), no_input=True, extra_context=context, output_dir=str(tmp_path)))
+    return Path(cookiecutter(str(template), no_input=True, extra_context=context, output_dir=str(tmp_path)))
 
   return run
