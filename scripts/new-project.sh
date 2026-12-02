@@ -31,7 +31,7 @@ run_steps \
   'test ! -e "$slug" || { echo "$PWD/$slug already exists."; false; }' \
   'echo "Not sure which license to pick? Read $licenses"' \
   'test -n "$release" || { echo "initi8 has no releases."; false; }' \
-  'uvx cruft create --checkout "$release" --skip CHANGELOG.md --extra-context "{\"project_slug\": \"$slug\"}" "$TEMPLATE"' \
+  'uvx cruft create --checkout "$release" --skip CHANGELOG.md --skip README.md --extra-context "{\"project_slug\": \"$slug\"}" "$TEMPLATE"' \
   'cd "$slug"' \
   'git init --quiet --initial-branch main' \
   'uv sync --all-extras' \

@@ -46,6 +46,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
@@ -232,14 +233,22 @@ The diagrams that show how the parts work together are in [ARCHITECTURE.md](ARCH
 
 ```bash
 # with cruft (recommended — tracks template updates)
-uvx cruft create --skip CHANGELOG.md https://github.com/niklasskoldmark/initi8
+uvx cruft create --skip CHANGELOG.md --skip README.md https://github.com/niklasskoldmark/initi8
 
 # with cookiecutter
 uvx cookiecutter https://github.com/niklasskoldmark/initi8
 ```
 
-`--skip CHANGELOG.md` tells cruft that the changelog belongs to the project. A later template update never touches it.
-The template only ships an empty starting changelog, and git-cliff writes the rest.
+`--skip` tells cruft that a file belongs to the project. A later template update never touches it.
+
+- `CHANGELOG.md`: the template only ships an empty starting changelog, and git-cliff writes the rest.
+- `README.md`: the template writes a starting README, and after that it's yours. What the template keeps up to date, like the scripts and the conventions, is in `CONTRIBUTING.md` instead.
+
+`scripts/new-project.sh` skips both. For a project created without them, add the names to `"skip"` in its `.cruft.json`:
+
+```json
+"skip": ["CHANGELOG.md", "README.md"],
+```
 
 ### Variables
 
@@ -2144,6 +2153,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
@@ -2157,6 +2167,46 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
+  - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
+  - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Template updates leave the README alone
+
+- New projects skip `README.md` on template updates, like `CHANGELOG.md`. The template writes the starting README, and after that it's the project's own. `scripts/new-project.sh` and the commands in the README pass `--skip README.md`. See [Create a new project](#create-a-new-project).
+
+Existing projects: add `"README.md"` to `"skip"` in `.cruft.json`, next to `"CHANGELOG.md"`. Then a template update never conflicts with your README again.
+
 ### v0.32.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2181,6 +2231,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.32.0 — 2026-12-02**
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
@@ -2228,6 +2279,7 @@ Existing projects: the update adds the `.env` lines to `.gitignore`. Check that 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - **v0.31.0 — 2026-12-02**
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
@@ -2269,6 +2321,7 @@ Existing projects: nothing changes.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - **v0.30.0 — 2026-12-02**
