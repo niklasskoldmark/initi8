@@ -47,6 +47,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2143,6 +2144,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2184,6 +2186,66 @@ A generated project gets these changes with the Template update workflow, when t
 This section explains what a change means for your project, and what to do about it.
 [CHANGELOG.md](CHANGELOG.md) lists every change, sorted by release. git-cliff writes it from the commit messages.
 
+### 2026-12-02 — TODO: boundaries for coding agents
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — TODO: boundaries for coding agents**
+  - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
+  - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
+  - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
+  - [2026-12-02 — releases](#2026-12-02--releases)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
+  - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
+  - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- The optional dev container moves up to priority 2. Inside it, an agent only sees the project.
+- New TODO row: a guide and a macOS script for a separate agent user, with shared and private folders like between people who share a computer.
+
 ### 2026-12-02 — TODO: `.aiignore` and secrets outside the project
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2205,6 +2267,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - **2026-12-02 — TODO: .aiignore and secrets outside the project**
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2264,6 +2327,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - **2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5**
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2323,6 +2387,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - **2026-12-02 — template updates that can push**
@@ -2387,6 +2452,7 @@ Existing projects: nothing to do for the issue level. For pull requests, set up 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2446,6 +2512,7 @@ Existing projects: nothing to do for the issue level. For pull requests, set up 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2515,6 +2582,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2575,6 +2643,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2634,6 +2703,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2695,6 +2765,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2755,6 +2826,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2820,6 +2892,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2882,6 +2955,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -2944,6 +3018,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3008,6 +3083,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3070,6 +3146,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3128,6 +3205,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3187,6 +3265,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3245,6 +3324,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3304,6 +3384,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3363,6 +3444,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3421,6 +3503,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3480,6 +3563,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3543,6 +3627,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3602,6 +3687,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3665,6 +3751,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3724,6 +3811,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3789,6 +3877,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3847,6 +3936,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3913,6 +4003,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — TODO: boundaries for coding agents](#2026-12-02--todo-boundaries-for-coding-agents)
   - [2026-12-02 — TODO: .aiignore and secrets outside the project](#2026-12-02--todo-aiignore-and-secrets-outside-the-project)
   - [2026-12-02 — TODO: coding assistants, document mirroring, effort 1 to 5](#2026-12-02--todo-coding-assistants-document-mirroring-effort-1-to-5)
   - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
@@ -3989,18 +4080,19 @@ For both, 1 is the one to pick first: most important, or quickest.
 | Priority | Effort | Idea | Why |
 |----------|--------|------|-----|
 | 2 | 1 | Release and pull request steps with `gh`: wait for CI with `gh run watch`, then release. `gh pr create --fill`, `gh pr checks --watch` and `gh pr merge --squash --delete-branch` for updates. As tasks for the task runner | The whole release, or a whole template update, becomes one command instead of a visit to the Actions tab. |
+| 2 | 1 | An optional dev container: `use_devcontainer`, one `.devcontainer/devcontainer.json` with Python and uv | A boundary for coding agents: inside the container they only see the project, never your home folder or the secrets kept outside it. Also Codespaces and VS Code's "Reopen in Container", with every tool in place. Changes nothing when off, and leaves CI as it is. Do it before the Docker deployment option, so both share one base image. See [Shared environment](#shared-environment). |
 | 2 | 2 | Setup checklist: `SETUP.md` built from the chosen options, a workflow that turns its steps into issues on the first push, and a `gh` setup script that does the steps with an API, closes their issues, and checks the rest | Every new project needs a few one-time settings, and missing one breaks things quietly. `SETUP.md` works on any host. Where a handler exists, its steps become issues that can be closed as done or as not planned. |
 | 2 | 2 | Create the GitHub App from a manifest: a small script that opens the form with the permissions filled in, and stores the App's client ID and key as repo variables and secrets with `gh` | Today the App is created by hand, see [Automatically, every week](#automatically-every-week). With a manifest it's a few clicks, for you and for anyone else who uses initi8. |
 | 2 | 2 | Push a template release to every project at once: after an initi8 release, a workflow lists the repos the App is installed on, and starts their Template update workflow | Projects get a release the same day, not on the next Monday. Needs the App. |
 | 2 | 2 | Sync files from other repos: a list in the project, empty by default, of files to copy from other repos, like sweidentipy's test files from spar-upstream. Opens a pull request when one changes | Copies stay up to date without anyone remembering them. Private sources need the App or a token. |
 | 2 | 2 | `docs/PROJECT.md`: purpose, features, architecture, decisions and references to standards and documentation. Plus `AGENTS.md`, which points every coding assistant to it, and the tool-specific files that link to it: `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` | One description of the project, written together with the assistants over time. Every tool, and every person, starts from the same picture. |
 | 2 | 2 | Secrets outside the project folder: a guide and a starting point for keeping keys, certificates and passwords in `~/.config/<project>/`, the macOS Keychain or 1Password, and loading them when the program runs. `.env` holds only paths and names | Anything in the project folder can be read by a coding assistant, ignore files and instructions or not. Out of the folder is the only reliable place. |
+| 2 | 2 | Working with coding agents: a guide and a macOS script for a separate agent user. The script creates the user with `sysadminctl`, a shared projects folder with a group and an inherited ACL, and checks that your home folder and secret files are closed to other users. The guide covers running the agent as that user: `sudo -iu` in the terminal, or VS Code's Remote - SSH to `agent@localhost`, with its own Keychain and its own GitHub token | A boundary the operating system enforces, whatever command the agent runs. Users already work this way on macOS, Linux and Windows. Its own token can push branches and open pull requests, while a ruleset keeps it from merging. |
 | 3 | 1 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. With the GitHub App, the release it creates also starts the Publish workflow. One made with the built-in token doesn't. |
 | 3 | 1 | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |
 | 3 | 1 | A task runner, like poethepoet in `pyproject.toml`: `uv run poe release` | One named command for the release steps. `uv run pre-commit run --all-files` already covers "check everything". poethepoet installs with the dev tools. just would need a separate install. |
 | 3 | 1 | Turn on GitHub's own security features in the README checklist: secret scanning push protection, private vulnerability reporting, CodeQL | Free for public repos, and they cover more than gitleaks and pip-audit. |
 | 3 | 1 | cspell in CI and pre-commit | Spelling is only checked in VS Code today. |
-| 3 | 1 | An optional dev container: `use_devcontainer`, one `.devcontainer/devcontainer.json` with Python and uv | Codespaces and VS Code's "Reopen in Container", with every tool in place. Changes nothing when off, and leaves CI as it is. Do it before the Docker deployment option, so both share one base image. See [Shared environment](#shared-environment). |
 | 3 | 1 | import-linter, with a contract against circular imports. Layer contracts for bigger projects: interface, domain, persistence | Both layout guides warn about modules that import each other. ruff can't see the import graph. Fits with project sizes: a medium or complex project gets layer contracts. |
 | 3 | 1 | Git submodules: a `gitsubmodule` entry for Dependabot, when the project has a `.gitmodules` | Dependabot already knows how to update submodules. It only needs the entry. |
 | 3 | 1 | Standard README sections in generated projects: badges for CI, Python versions and license, Features, Configuration, Contributing and Security | A new project's README then has the usual parts from the start. |
