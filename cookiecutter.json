@@ -13,12 +13,21 @@
     "en",
     "en,sv"
   ],
+  "copilot_commit_messages": [
+    "true",
+    "false"
+  ],
   "_copy_without_render": [],
   "__prompts__": {
     "spell_languages": {
       "__prompt__": "Spell check languages",
       "en": "English",
       "en,sv": "English and Swedish (for projects with Swedish APIs, field names or docs)"
+    },
+    "copilot_commit_messages": {
+      "__prompt__": "Copilot commit message instructions in VS Code",
+      "true": "Yes: the sparkle button writes Conventional Commits with short bullets",
+      "false": "No"
     }
   }
 }

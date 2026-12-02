@@ -8,25 +8,26 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 |------|------|--------------|-------|
 | Create and update | **cookiecutter** | Creates a new project by copying this template and filling in your answers, like the project name. | [Home](https://www.cookiecutter.io) · [Docs](https://cookiecutter.readthedocs.io) · [GitHub](https://github.com/cookiecutter/cookiecutter) |
 |  | **cruft** | Wraps cookiecutter and remembers which template version a project came from, in `.cruft.json`. Later it brings template changes into the project. | [Docs](https://cruft.github.io/cruft/) · [GitHub](https://github.com/cruft/cruft) |
-| Environment and build | **uv** | Installs Python, creates the virtual environment `.venv` and installs the packages the project needs. Runs the other tools with `uv run`. | [Docs](https://docs.astral.sh/uv/) · [GitHub](https://github.com/astral-sh/uv) |
+| Environment and build | **uv** | Installs Python, creates the virtual environment `.venv` and installs the packages the project needs. Runs the other tools with `uv run`. | [Docs](https://docs.astral.sh/uv/) · [GitHub](https://github.com/astral-sh/uv) · [Wikipedia: package manager](https://en.wikipedia.org/wiki/Package_manager) |
 |  | **hatchling** | Packs the project into the files PyPI accepts: a wheel (`.whl`) that pip installs, and a source archive (`.tar.gz`). `uv build` calls it. You rarely touch it directly. | [Docs](https://hatch.pypa.io/latest/) · [GitHub](https://github.com/pypa/hatch) |
 | Write code | **VS Code** | The editor. With the recommended extensions it shows ruff, ty and spelling problems as you type. | [Home](https://code.visualstudio.com) · [GitHub](https://github.com/microsoft/vscode) · [Wikipedia](https://en.wikipedia.org/wiki/Visual_Studio_Code) |
-|  | **ruff** | Finds bugs and style problems (linting) and formats the code. 2-space indent, line length 140, Google-style docstrings. | [Docs](https://docs.astral.sh/ruff/) · [GitHub](https://github.com/astral-sh/ruff) |
-|  | **ty** | Checks that types add up, e.g. that a function gets a number where it expects a number. | [Docs](https://docs.astral.sh/ty/) · [GitHub](https://github.com/astral-sh/ty) |
+|  | **ruff** | Finds bugs and style problems (linting) and formats the code. 2-space indent, line length 140, Google-style docstrings. | [Docs](https://docs.astral.sh/ruff/) · [GitHub](https://github.com/astral-sh/ruff) · [Wikipedia: linting](https://en.wikipedia.org/wiki/Lint_(software)) |
+|  | **ty** | Checks that types add up, e.g. that a function gets a number where it expects a number. | [Docs](https://docs.astral.sh/ty/) · [GitHub](https://github.com/astral-sh/ty) · [Wikipedia: type system](https://en.wikipedia.org/wiki/Type_system) |
 |  | **cSpell** | Spell checks code and comments in VS Code. English, or English and Swedish. | [Home](https://cspell.org) · [GitHub](https://github.com/streetsidesoftware/cspell) |
+|  | **GitHub Copilot** (optional) | Writes a commit message from your staged changes when you click the sparkle button in Source Control. With `copilot_commit_messages=true` it follows Conventional Commits. See [Commit messages](#commit-messages). | [Docs](https://docs.github.com/copilot) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub_Copilot) |
 | Test | **pytest** | Runs the tests in `tests/` and the examples in docstrings (doctests). | [Home](https://pytest.org) · [Docs](https://docs.pytest.org) · [GitHub](https://github.com/pytest-dev/pytest) · [Wikipedia](https://en.wikipedia.org/wiki/Pytest) |
-|  | **pytest-cov** | Measures how much of the code the tests run (coverage). Fails under 80%. | [Docs](https://pytest-cov.readthedocs.io) · [GitHub](https://github.com/pytest-dev/pytest-cov) |
+|  | **pytest-cov** | Measures how much of the code the tests run (coverage). Fails under 80%. | [Docs](https://pytest-cov.readthedocs.io) · [GitHub](https://github.com/pytest-dev/pytest-cov) · [Wikipedia: code coverage](https://en.wikipedia.org/wiki/Code_coverage) |
 | Security | **pip-audit** | Checks the installed packages against a list of known vulnerabilities. | [GitHub](https://github.com/pypa/pip-audit) |
 |  | **gitleaks** | Finds tokens, keys and passwords before they are committed, and in all of git history. | [Home](https://gitleaks.io) · [GitHub](https://github.com/gitleaks/gitleaks) |
 |  | **zizmor** | Finds unsafe patterns in the GitHub Actions workflows. | [Docs](https://docs.zizmor.sh) · [GitHub](https://github.com/zizmorcore/zizmor) |
 | Automation | **pre-commit** | Runs the checks on your machine every time you commit. Stops the commit if one fails. | [Home](https://pre-commit.com) · [GitHub](https://github.com/pre-commit/pre-commit) |
-|  | **GitHub Actions** | Runs the workflows in `.github/workflows/` on GitHub: CI, security, template updates, publishing and optional integration tests. | [Docs](https://docs.github.com/actions) |
-|  | **Dependabot** | Opens a pull request every week when a package or a GitHub Action is outdated. | [Docs](https://docs.github.com/code-security/dependabot) · [GitHub](https://github.com/dependabot/dependabot-core) |
-| Release | **bump-my-version** | Raises the version number in pyproject.toml and `__init__.py`, commits and tags it. | [Docs](https://callowayproject.github.io/bump-my-version/) · [GitHub](https://github.com/callowayproject/bump-my-version) |
-|  | **git-cliff** | Writes `CHANGELOG.md` from the commit messages. | [Home](https://git-cliff.org) · [GitHub](https://github.com/orhun/git-cliff) |
+|  | **GitHub Actions** | Runs the workflows in `.github/workflows/` on GitHub: CI, security, template updates, publishing and optional integration tests. | [Docs](https://docs.github.com/actions) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub#GitHub_Actions) |
+|  | **Dependabot** | Opens a pull request every week when a package or a GitHub Action is outdated. | [Docs](https://docs.github.com/code-security/dependabot) · [GitHub](https://github.com/dependabot/dependabot-core) · [Wikipedia: software bot](https://en.wikipedia.org/wiki/Software_bot) |
+| Release | **bump-my-version** | Raises the version number in pyproject.toml and `__init__.py`, commits and tags it. | [Docs](https://callowayproject.github.io/bump-my-version/) · [GitHub](https://github.com/callowayproject/bump-my-version) · [Wikipedia: software versioning](https://en.wikipedia.org/wiki/Software_versioning) |
+|  | **git-cliff** | Writes `CHANGELOG.md` from the commit messages. | [Home](https://git-cliff.org) · [GitHub](https://github.com/orhun/git-cliff) · [Wikipedia: changelog](https://en.wikipedia.org/wiki/Changelog) |
 |  | **PyPI** | The Python Package Index. Where `pip install` gets packages. The Publish workflow uploads releases there. | [Home](https://pypi.org) · [Docs](https://docs.pypi.org) · [Wikipedia](https://en.wikipedia.org/wiki/Python_Package_Index) |
-| Docs (optional) | **mkdocs-material** | Builds a documentation website from Markdown files. With `use_mkdocs=true`. | [Docs](https://squidfunk.github.io/mkdocs-material/) · [GitHub](https://github.com/squidfunk/mkdocs-material) |
-|  | **Mermaid** | Draws the diagrams in this README from text. GitHub shows them as pictures. | [Docs](https://mermaid.js.org) · [GitHub](https://github.com/mermaid-js/mermaid) |
+| Docs (optional) | **mkdocs-material** | Builds a documentation website from Markdown files. With `use_mkdocs=true`. | [Docs](https://squidfunk.github.io/mkdocs-material/) · [GitHub](https://github.com/squidfunk/mkdocs-material) · [Wikipedia: MkDocs](https://en.wikipedia.org/wiki/MkDocs) |
+|  | **Mermaid** | Draws the diagrams in this README from text. GitHub shows them as pictures. | [Docs](https://mermaid.js.org) · [GitHub](https://github.com/mermaid-js/mermaid) · [Wikipedia](https://en.wikipedia.org/wiki/Mermaid_(software)) |
 
 ## How it fits together
 
@@ -269,6 +270,7 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
 | `use_mkdocs`            | `false`               | Docs site with mkdocs-material, deployed to GitHub Pages         |
 | `use_integration_tests` | `false`               | `tests/integration` and a workflow that runs it with secrets     |
 | `spell_languages`       | `en`                  | `en,sv` adds the Swedish dictionary. See [Spell checking](#spell-checking) |
+| `copilot_commit_messages` | `true`              | Instructions for Copilot's commit messages. See [Commit messages](#commit-messages) |
 
 ### First-time setup after generation
 
@@ -414,6 +416,21 @@ With `spell_languages=en,sv`, the project also gets:
 
 Use it for projects with Swedish APIs, field names or documentation.
 
+## Commit messages
+
+git-cliff builds `CHANGELOG.md` from the commit messages, so they follow [Conventional Commits](https://www.conventionalcommits.org): `feat: ...`, `fix: ...`, `docs: ...` and so on.
+
+With `copilot_commit_messages=true`, VS Code can write them for you:
+
+1. Stage your changes in Source Control.
+2. Click the sparkle button in the commit message box.
+3. Read the suggestion and edit it. Copilot sees what changed, but not always why.
+
+The instructions are in `.vscode/settings.json` under `github.copilot.chat.commitMessageGeneration.instructions`.
+They ask for a Conventional Commits summary line, short bullets that say why, and no trailers.
+Change them there if your project wants another style.
+It needs a GitHub Copilot subscription and the Copilot Chat extension, which VS Code recommends.
+
 ## Release workflow
 
 ```bash
@@ -498,6 +515,11 @@ Good to know:
 
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
+
+### 2026-12-02 — Copilot commit messages
+
+- New option **`copilot_commit_messages`**. See [Commit messages](#commit-messages).
+- README: more Wikipedia links in the stack table. Tools without their own article link to the concept, like linting for ruff.
 
 ### 2026-12-02 — template updates and diagrams
 

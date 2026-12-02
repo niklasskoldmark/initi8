@@ -51,3 +51,22 @@ if "sv" in LANGUAGES:
   settings = json.loads(settings_path.read_text(encoding="utf-8"))
   settings["editor.unicodeHighlight.allowedCharacters"] = dict.fromkeys("\u2018\u2019\u201c\u201d\u2013", True)
   settings_path.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+# ------------------------------------------------------------------------------
+# Copilot commit messages — instructions for the sparkle button in Source Control.
+# Conventional Commits, so git-cliff can sort them into the changelog.
+# ------------------------------------------------------------------------------
+if "{{cookiecutter.copilot_commit_messages}}" == "true":  # noqa: PLR0133  rendered by cookiecutter
+  settings_path = ROOT / ".vscode" / "settings.json"
+  settings = json.loads(settings_path.read_text(encoding="utf-8"))
+  settings["github.copilot.chat.commitMessageGeneration.instructions"] = [
+    {"text": "Use Conventional Commits: feat, fix, docs, refactor, perf, test, ci or chore, then a colon and a short summary in lowercase imperative, max 72 characters."},
+    {"text": "After a blank line, list the changes as short bullets. One idea per bullet. Say why, not only what."},
+    {"text": "Never add Co-Authored-By or other trailers."},
+  ]
+  settings_path.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+  extensions_path = ROOT / ".vscode" / "extensions.json"
+  extensions = json.loads(extensions_path.read_text(encoding="utf-8"))
+  extensions["recommendations"].append("github.copilot-chat")
+  extensions_path.write_text(json.dumps(extensions, indent=2) + "\n", encoding="utf-8")
