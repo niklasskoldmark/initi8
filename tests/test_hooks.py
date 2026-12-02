@@ -147,6 +147,14 @@ def test_devcontainer(generate, enabled):
     assert "FROM ghcr.io/astral-sh/uv:" in (project / ".devcontainer" / "Dockerfile").read_text(encoding="utf-8")
 
 
+def test_agents_md(generate):
+  project = generate(project_slug="my-tool")
+  agents = (project / "AGENTS.md").read_text(encoding="utf-8")
+  assert "working on my-tool" in agents
+  assert "src/my_tool/" in agents
+  assert agents.rstrip().endswith("decisions an assistant should know about.")
+
+
 def test_template_readme_keeps_the_tag():
   # initi8's own TOC hook and workflow must skip the template folder. A generated list there would end up in every project.
   readme = (Path(__file__).resolve().parent.parent / "{{cookiecutter.project_slug}}" / "README.md").read_text(encoding="utf-8")

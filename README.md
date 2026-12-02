@@ -37,6 +37,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -49,6 +50,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
@@ -75,6 +77,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -104,6 +107,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 |  | **Pydantic** (convention) | For data at the edges: API payloads and files the project reads. pydantic-settings for configuration from the environment and `.env`. | [Docs](https://docs.pydantic.dev) · [GitHub](https://github.com/pydantic/pydantic) · [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) |
 |  | **EditorConfig** | Tells any editor the basic file rules: 2-space indent, UTF-8, a newline at the end. VS Code reads it with the EditorConfig extension. JetBrains and many others read it by themselves. | [Home](https://editorconfig.org) · [GitHub](https://github.com/editorconfig/editorconfig) · [Wikipedia](https://en.wikipedia.org/wiki/EditorConfig) |
 |  | **cSpell** | Spell checks code and comments in VS Code. English, or English and Swedish. | [Home](https://cspell.org) · [GitHub](https://github.com/streetsidesoftware/cspell) |
+|  | **AGENTS.md** | Instructions for coding assistants: the commands, the code style, what a finished change includes, and what never to do. Claude Code, Codex, Copilot, Cursor and most others read it by themselves. A Project notes section at the end is for your own. See [Coding assistants](#coding-assistants). | [Home](https://agents.md) · [GitHub](https://github.com/agentsmd/agents.md) |
 |  | **GitHub Copilot** (optional) | Writes a commit message from your staged changes when you click the sparkle button in Source Control. With `copilot_commit_messages=true` it follows Conventional Commits. See [Commit messages](#commit-messages). | [Docs](https://docs.github.com/copilot) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub_Copilot) |
 | Test | **pytest** | Runs the tests in `tests/` and the examples in docstrings (doctests). | [Home](https://pytest.org) · [Docs](https://docs.pytest.org) · [GitHub](https://github.com/pytest-dev/pytest) · [Wikipedia](https://en.wikipedia.org/wiki/Pytest) |
 |  | **pytest-cov** | Measures how much of the code the tests run (coverage). Fails under 80%. | [Docs](https://pytest-cov.readthedocs.io) · [GitHub](https://github.com/pytest-dev/pytest-cov) · [Wikipedia: code coverage](https://en.wikipedia.org/wiki/Code_coverage) |
@@ -144,6 +148,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -185,6 +190,7 @@ The diagrams use three kinds of boxes:
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -227,6 +233,7 @@ flowchart TB
     cj[".cruft.json"]:::file
     wf[".github/"]:::file
     scr["scripts/"]:::file
+    agm["AGENTS.md"]:::file
     dcf[".devcontainer/<br>optional"]:::file
   end
 
@@ -294,6 +301,7 @@ Read it from the top:
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -335,6 +343,7 @@ flowchart LR
   wfs[".github/workflows/"]:::file --> actions{{"GitHub Actions"}}:::service
   dpb[".github/dependabot.yml"]:::file --> dep{{"Dependabot"}}:::service
   dcj[".devcontainer/"]:::file --> devc{{"Docker, VS Code<br>and Codespaces"}}:::service
+  agm["AGENTS.md"]:::file --> agents("coding assistants:<br>Claude Code, Codex, Copilot, Cursor"):::tool
   scr["scripts/"]:::file --> steps("check, ship, release,<br>template update"):::tool
 
   classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
@@ -361,6 +370,7 @@ flowchart LR
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -428,6 +438,7 @@ flowchart TB
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -505,6 +516,7 @@ sequenceDiagram
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -567,6 +579,7 @@ The section [Staying in sync with the template](#staying-in-sync-with-the-templa
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -598,6 +611,7 @@ The section [Staying in sync with the template](#staying-in-sync-with-the-templa
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -640,6 +654,7 @@ The template only ships an empty starting changelog, and git-cliff writes the re
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -711,6 +726,7 @@ The template keeps neutral defaults for everyone else. You still see every quest
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -775,6 +791,7 @@ Find the folder with `git config --show-origin --get-all core.hooksPath`.
 - **Project layout**
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -797,6 +814,7 @@ mypackage/
 ├── pyproject.toml          metadata, dependencies and tool settings
 ├── uv.lock                 exact versions, written by uv
 ├── README.md
+├── AGENTS.md               instructions for coding assistants
 ├── LICENSE
 ├── SECURITY.md             how to report a vulnerability privately
 ├── CHANGELOG.md            written by git-cliff
@@ -856,6 +874,7 @@ Its advice on code still holds: avoid circular imports, hidden coupling and glob
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -928,6 +947,7 @@ Run all of them by hand with `uv run pre-commit run --all-files`, or with `scrip
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -987,6 +1007,7 @@ A project that really needs a banned package removes its line there, or adds `# 
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1035,6 +1056,7 @@ A function that raises needs `Raises:`.
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1082,6 +1104,7 @@ If a module needs an optional dependency that isn't installed, add its path to `
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1131,6 +1154,7 @@ Doctests count too, so a high number doesn't prove the important code is tested.
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1180,6 +1204,7 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1233,6 +1258,7 @@ The template follows its advice:
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1290,6 +1316,7 @@ A CI step fails the Dependabot PR until the two versions match, and says what to
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1341,6 +1368,7 @@ Fix by adding or removing the dependency, with `uv add` or `uv remove`. For a fa
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1392,6 +1420,7 @@ For every repo on your Mac, including ones not made from initi8, also list them 
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1442,6 +1471,7 @@ GitHub offers it for public repos only. In a private repo, the people who can se
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1515,6 +1545,7 @@ To fix a bad message:
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1569,6 +1600,7 @@ A broken package then fails on the push that broke it, not at the release.
   - [Typed package](#typed-package)
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1620,6 +1652,7 @@ When a new Python version comes out, change it there. The next template update a
   - **Typed package**
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1668,6 +1701,7 @@ hatchling puts it in the wheel by itself.
   - [Typed package](#typed-package)
   - **Editor settings**
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1700,6 +1734,7 @@ Markdown keeps trailing spaces, since two spaces at the end of a line are a line
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - **Dev container**
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1741,6 +1776,50 @@ To add a dev container to an existing project, run the template update with the 
 uvx cruft update --variables-to-update '{"use_devcontainer": "true"}'
 ```
 
+## Coding assistants
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- **Coding assistants**
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+Every project gets an `AGENTS.md`. It tells a coding assistant how to work on the project:
+
+- the folders, and the commands that check a change;
+- the code style: 2-space indent, short sentences, Google docstrings, Conventional Commits;
+- to use the standard library or a maintained package before writing code of its own;
+- what a finished change includes: tests, docstrings, the README, its diagrams, and the comments at the top of each file;
+- which files came from the template, and why to change them in initi8 instead;
+- what never to do, like committing secrets or system files.
+
+[AGENTS.md](https://agents.md) is an open format that most assistants read by themselves: Codex, Cursor, GitHub Copilot's coding agent, Zed, Windsurf and others. Claude Code reads it too, when the project has no `CLAUDE.md`. Gemini CLI needs a setting: `"context": {"fileName": ["AGENTS.md"]}` in its `settings.json`.
+
+The template's part of the file updates with the template. Add what's specific to your project under **Project notes** at the end, where template updates rarely reach.
+
+initi8 has its own `AGENTS.md` at the root, for work on the template. Its checklist is longer: options, the CI matrix, the shared script copies, every diagram, and the release notes. Things that fall behind quietly, because no check fails when they're missing.
+
 ## Private folder
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1754,6 +1833,7 @@ uvx cruft update --variables-to-update '{"use_devcontainer": "true"}'
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - **Private folder**
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1797,6 +1877,7 @@ It only exists on your machine, so put conclusions that matter to others in the 
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - **Integration tests**
 - [Spell checking](#spell-checking)
@@ -1845,6 +1926,7 @@ RUN_INTEGRATION_TESTS=1 uv run pytest tests/integration --no-cov
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - **Spell checking**
@@ -1883,6 +1965,7 @@ Use it for projects with Swedish APIs, field names or documentation.
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1937,6 +2020,7 @@ This table is a summary, not legal advice. For work code, check your organizatio
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2004,6 +2088,7 @@ Good to know about the boxes:
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2045,6 +2130,7 @@ It needs a GitHub Copilot subscription and the Copilot Chat extension, which VS 
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2097,6 +2183,7 @@ The release commit is a `chore`, so it passes the commit message check and doesn
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2134,6 +2221,7 @@ No API tokens needed.
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2168,6 +2256,7 @@ cruft compares that commit with the newest one in initi8, and turns the differen
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2247,6 +2336,7 @@ Good to know:
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2317,6 +2407,7 @@ Good to know:
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2326,6 +2417,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
@@ -2339,6 +2431,47 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
+  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
+  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Coding assistants
+
+- Every project gets an `AGENTS.md`: the commands, the code style, a checklist for a finished change, and what never to do. Most coding assistants read it by themselves. See [Coding assistants](#coding-assistants).
+- It asks assistants to use the standard library or a maintained package before writing their own code.
+- initi8 has its own `AGENTS.md`, with the checklist for template changes: options, the CI matrix, every diagram, the comments at the top of each file, the shared script copies and the release notes.
+
+Existing projects: the update adds `AGENTS.md`. Put your own notes under Project notes at the end.
+
 ### v0.26.1 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2352,6 +2485,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2361,6 +2495,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.26.1 — 2026-12-02**
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
@@ -2395,6 +2530,7 @@ Existing projects: the template update brings the new `wait_for_ci.sh` and the w
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2404,6 +2540,7 @@ Existing projects: the template update brings the new `wait_for_ci.sh` and the w
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - **v0.26.0 — 2026-12-02**
   - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
@@ -2434,6 +2571,7 @@ Existing projects: nothing changes. To get the dev container: `uvx cruft update 
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2443,6 +2581,7 @@ Existing projects: nothing changes. To get the dev container: `uvx cruft update 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
   - **v0.25.1 — 2026-12-02**
@@ -2479,6 +2618,7 @@ Changes from before the first release are in [before-v0.19.0.md](docs/releases/b
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2505,7 +2645,7 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 2 | 2 | Create the GitHub App from a manifest: a small script that opens the form with the permissions filled in, and stores the App's client ID and key as repo variables and secrets with `gh` | Today the App is created by hand, see [Automatically, every week](#automatically-every-week). With a manifest it's a few clicks, for you and for anyone else who uses initi8. |
 | 2 | 2 | Push a template release to every project at once: after an initi8 release, a workflow lists the repos the App is installed on, and starts their Template update workflow | Projects get a release the same day, not on the next Monday. Needs the App. |
 | 2 | 2 | Sync files from other repos: a list in the project, empty by default, of files to copy from other repos, like sweidentipy's test files from spar-upstream. Opens a pull request when one changes | Copies stay up to date without anyone remembering them. Private sources need the App or a token. |
-| 2 | 2 | `docs/PROJECT.md`: purpose, features, architecture, decisions and references to standards and documentation. Plus `AGENTS.md`, which points every coding assistant to it, and the tool-specific files that link to it: `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` | One description of the project, written together with the assistants over time. Every tool, and every person, starts from the same picture. |
+| 2 | 2 | `docs/PROJECT.md`: purpose, features, architecture, decisions and references to standards and documentation. `AGENTS.md` points to it | One description of the project, written together with the assistants over time. Every tool, and every person, starts from the same picture. `AGENTS.md` is done. |
 | 2 | 2 | Secrets outside the project folder: a guide and a starting point for keeping keys, certificates and passwords in `~/.config/<project>/`, the macOS Keychain or 1Password, and loading them when the program runs. `.env` holds only paths and names | Anything in the project folder can be read by a coding assistant, ignore files and instructions or not. Out of the folder is the only reliable place. |
 | 3 | 1 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. With the GitHub App, the release it creates also starts the Publish workflow. One made with the built-in token doesn't. |
 | 3 | 1 | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |
@@ -2560,6 +2700,7 @@ For both, 1 is the one to pick first: most important, or quickest.
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2759,6 +2900,7 @@ An OpenTofu module template would follow the registry's rules from the start: a 
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2785,7 +2927,7 @@ If the template changes it, `cruft update` tries to patch every project's real `
 
 Once, after cloning: run `uv sync`. It installs initi8's own dev tools, and pre-commit runs them on every commit.
 
-When you change the template:
+When you change the template, `AGENTS.md` at the root has the checklist. Coding assistants read it by themselves. In short:
 
 1. Push to a branch and open a pull request. CI generates test projects and runs their checks. See [Checks for initi8 itself](#checks-for-initi8-itself).
 2. Update this README in the same change, not later:
@@ -2810,6 +2952,7 @@ When you change the template:
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2852,6 +2995,7 @@ Generated projects get `check.sh`, `ship.sh`, their own `release.sh`, and `templ
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2950,6 +3094,7 @@ Release when a set of changes is done and CI is green, not after every commit.
 - [Project layout](#project-layout)
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
