@@ -6,6 +6,12 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.35.1] - 2026-12-02
+
+### Documentation
+
+- Priority and effort as numbered lists in ROADMAP.md
+
 ## [0.35.0] - 2026-12-02
 
 ### Added

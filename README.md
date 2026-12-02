@@ -49,10 +49,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
-  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
   - [Scripts for initi8](#scripts-for-initi8)
@@ -2337,10 +2336,9 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
-  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2351,7 +2349,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.35.1 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2375,10 +2373,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.35.1 — 2026-12-02**
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
-  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2415,10 +2412,9 @@ Existing projects: nothing to do.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - **v0.35.0 — 2026-12-02**
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
-  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2474,10 +2470,9 @@ Existing projects: the update changes `cspell.config.yaml` and `.pre-commit-conf
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - **v0.34.0 — 2026-12-02**
-  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2497,59 +2492,6 @@ Existing projects: the update changes `cspell.config.yaml` and `.pre-commit-conf
 - `scripts/template-update.sh` and the weekly Template update workflow both run the block sync.
 
 Existing projects: the update changes `scripts/template-update.sh`, `scripts/README.md`, `CONTRIBUTING.md` and the Template update workflow, and adds the markers to `AGENTS.md`. After that update, add `"AGENTS.md"` and `"ARCHITECTURE.md"` to `"skip"` in `.cruft.json`.
-
-### v0.33.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Secrets](#secrets)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
-  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
-  - **v0.33.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Template updates leave the README alone
-
-- New projects skip `README.md` on template updates, like `CHANGELOG.md`. The template writes the starting README, and after that it's the project's own. `scripts/new-project.sh` and the commands in the README pass `--skip README.md`. See [Create a new project](#create-a-new-project).
-
-#### CONTRIBUTING.md
-
-- What the template keeps up to date moved from a project's README to a new `CONTRIBUTING.md`: setup, the scripts, commit messages, the conventions, configuration and coding assistants. GitHub links it from the repo page, and from new issues and pull requests. See [Project layout](#project-layout).
-- A new project's README is short: install, usage, and a link to `CONTRIBUTING.md`.
-
-#### Fixes
-
-- `scripts/template-update.sh --continue` no longer stops at a file you already fixed. It looked at git's "unmerged" mark, which stays until the file is added. It now looks for conflict markers left in the file.
-
-#### Architecture
-
-- A decision and a lesson learned in `ARCHITECTURE.md`: the template owns whole files, never text a project rewrote. sweidentipy's first update in a while hit a README conflict, which led to the two changes above.
-
-Existing projects: the update adds `CONTRIBUTING.md`, and changes `AGENTS.md`. Add `"README.md"` to `"skip"` in `.cruft.json`, next to `"CHANGELOG.md"`. Then a template update never conflicts with your README again. The scripts table and Conventions in your README can then go, since `CONTRIBUTING.md` has them.
 
 <!-- releases end -->
 
