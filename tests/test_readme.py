@@ -40,3 +40,13 @@ def test_links_to_files():
   local = {link.split("#")[0] for link in LINK.findall(README) if not link.startswith(("#", "http://", "https://", "mailto:"))}
   missing = {link for link in local if not (ROOT / link).exists()}
   assert not missing
+
+
+def working_style(path):
+  text = path.read_text(encoding="utf-8")
+  start = text.index("## Working style")
+  return text[start : text.index("\n## ", start + 1)]
+
+
+def test_agents_files_share_the_working_style():
+  assert working_style(ROOT / "AGENTS.md") == working_style(ROOT / "{{cookiecutter.project_slug}}" / "AGENTS.md")

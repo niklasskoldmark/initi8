@@ -42,6 +42,33 @@ Code you write is code someone has to maintain.
 - Then a tool's own feature, like a ruff rule, a pre-commit hook or a GitHub Action, before a script.
 - Write your own only when nothing fits. Say why in a comment.
 
+## Working style
+
+These rules come from mistakes coding assistants often make. Follow them even when another way looks smarter.
+
+**Fit in.** Before you write, read the code next to where the change goes. Use its names, its structure and its patterns. A new function looks like its neighbours. A new file is named like the files beside it.
+
+**Change as little as the task needs.** Don't refactor, rename, move or reformat code the task didn't ask about. If you think a bigger change is worth it, say so and ask first.
+
+**One way to do each thing.** Before you write a function, search for one that already does it, and extend that one. When new code replaces old code, delete the old code and move every caller over, in the same change. Never leave a `_v2`, a `new_` or a near copy next to the original.
+
+**Readable over clever.** This code runs scripts and integrations, not a search engine. Spend some CPU to make it easy to read:
+
+| Prefer | Over |
+|--------|------|
+| a plain `for` loop with a clear body | a nested comprehension or a long chain of calls |
+| a named variable for each step | one expression that does everything |
+| `if` and `else` on their own lines | stacked conditional expressions |
+| a descriptive name, like `active_users` | a short one, like `au` |
+| the obvious way, until a measurement says it's too slow | an optimization nobody asked for |
+
+**Document briefly, where people look.**
+
+- A docstring's first line says what the function does. Add Args, Returns and Raises. Add more only when the code can't say it.
+- A comment says why, not what. No comments that repeat the code, and no history of changes. git has that.
+- A folder with more than a few files has a `README.md`: one or two sentences on what the folder is for, then one line per file. Update it when you add, rename or remove a file there.
+- No walls of text. If a README section grows past a screen, split it or cut it.
+
 ## A change is done when
 
 Go through every point. Most of them are easy to forget, because nothing fails when they're missing.
@@ -66,7 +93,13 @@ Go through every point. Most of them are easy to forget, because nothing fails w
 7. **Shared copies** are the same in both places: `markdown_toc.py`, `wait_for_ci.sh`, `steps.sh`, `ship.sh` and `check.sh`. CI checks it.
 8. **The generated tables of contents** are regenerated: `uv run python .github/scripts/markdown_toc.py --details --sections README.md`. So is What's new: `uv run python .github/scripts/release_notes.py readme`. pre-commit does both, and the tests check them.
 
-## Never
+## Boundaries
+
+**Always:** run `scripts/check.sh` before you call a change done. Follow the checklist above.
+
+**Ask first:** before adding a dependency, moving or renaming files, changing a default answer in `cookiecutter.json`, or changing something every project will get on its next update in a way it has to act on.
+
+**Never:**
 
 - Never edit the template's `.cruft.json`. It's a placeholder, and every project would get a `.rej` file on update.
 - Never commit `.DS_Store`, `._*`, `Thumbs.db` or other system files.

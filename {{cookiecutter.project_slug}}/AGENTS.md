@@ -40,6 +40,33 @@ Code you write is code someone has to maintain.
 
 The README's Conventions section lists the choices already made: httpx for HTTP, SQLModel for stored data, Pydantic at the edges, dataclasses for small internal values.
 
+## Working style
+
+These rules come from mistakes coding assistants often make. Follow them even when another way looks smarter.
+
+**Fit in.** Before you write, read the code next to where the change goes. Use its names, its structure and its patterns. A new function looks like its neighbours. A new file is named like the files beside it.
+
+**Change as little as the task needs.** Don't refactor, rename, move or reformat code the task didn't ask about. If you think a bigger change is worth it, say so and ask first.
+
+**One way to do each thing.** Before you write a function, search for one that already does it, and extend that one. When new code replaces old code, delete the old code and move every caller over, in the same change. Never leave a `_v2`, a `new_` or a near copy next to the original.
+
+**Readable over clever.** This code runs scripts and integrations, not a search engine. Spend some CPU to make it easy to read:
+
+| Prefer | Over |
+|--------|------|
+| a plain `for` loop with a clear body | a nested comprehension or a long chain of calls |
+| a named variable for each step | one expression that does everything |
+| `if` and `else` on their own lines | stacked conditional expressions |
+| a descriptive name, like `active_users` | a short one, like `au` |
+| the obvious way, until a measurement says it's too slow | an optimization nobody asked for |
+
+**Document briefly, where people look.**
+
+- A docstring's first line says what the function does. Add Args, Returns and Raises. Add more only when the code can't say it.
+- A comment says why, not what. No comments that repeat the code, and no history of changes. git has that.
+- A folder with more than a few files has a `README.md`: one or two sentences on what the folder is for, then one line per file. Update it when you add, rename or remove a file there.
+- No walls of text. If a README section grows past a screen, split it or cut it.
+
 ## A change is done when
 
 1. `scripts/check.sh` passes, and new code has tests. Coverage stays at 80% or more.
@@ -57,7 +84,13 @@ Files that came from the template merge on every update. A change to them here c
 - Don't edit `CHANGELOG.md`. git-cliff writes it.
 - A fix that every project needs belongs in initi8, not here.
 
-## Never
+## Boundaries
+
+**Always:** run `scripts/check.sh` before you call a change done.
+
+**Ask first:** before adding a dependency, moving or renaming files, changing the public API in `__init__.py`, or deleting tests.
+
+**Never:**
 
 - Never put secrets in the repo, in examples or in tests. Use obviously fake values.
 - Never commit `.DS_Store`, `._*`, `Thumbs.db` or other system files.

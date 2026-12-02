@@ -50,6 +50,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
@@ -829,7 +830,7 @@ mypackage/
 │   └── integration/        optional
 ├── docs/                   optional, with mkdocs
 ├── private/                your own files, kept out of git
-├── scripts/                check, ship, release and template-update
+├── scripts/                check, ship, release and template-update, with a README.md
 ├── .devcontainer/          optional: Dockerfile, devcontainer.json, post-create.sh
 └── .github/, .vscode/ and the other tool settings
 ```
@@ -1809,9 +1810,12 @@ Every project gets an `AGENTS.md`. It tells a coding assistant how to work on th
 - the folders, and the commands that check a change;
 - the code style: 2-space indent, short sentences, Google docstrings, Conventional Commits;
 - to use the standard library or a maintained package before writing code of its own;
+- a working style, against the mistakes assistants often make: fit in with the names and patterns already there, change only what the task needs, keep one way to do each thing and delete what it replaces, prefer readable code over clever code, and document briefly, with a short `README.md` per folder;
 - what a finished change includes: tests, docstrings, the README, its diagrams, and the comments at the top of each file;
 - which files came from the template, and why to change them in initi8 instead;
-- what never to do, like committing secrets or system files.
+- boundaries in three levels: what to always do, what to ask about first, like a new dependency or moving files, and what never to do.
+
+The shape follows what works in practice. GitHub's study of over 2,500 `AGENTS.md` files found the useful ones cover commands, testing, project structure, code style, git workflow and boundaries. Specific rules, short tables and numbered checklists work. Vague advice like "write clean code" doesn't. The file stays near 100 lines, so assistants read all of it.
 
 [AGENTS.md](https://agents.md) is an open format that most assistants read by themselves: Codex, Cursor, GitHub Copilot's coding agent, Zed, Windsurf and others. Claude Code reads it too, when the project has no `CLAUDE.md`. Gemini CLI needs a setting: `"context": {"fileName": ["AGENTS.md"]}` in its `settings.json`.
 
@@ -2416,6 +2420,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
@@ -2429,6 +2434,48 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
+  - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
+  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Coding assistants
+
+- `AGENTS.md` has a Working style section: fit in with the names and patterns already there, change only what the task needs, keep one way to do each thing, readable code over clever code, and brief documentation with a `README.md` per folder. See [Coding assistants](#coding-assistants).
+- Boundaries now come in three levels: always, ask first, and never. Ask first covers new dependencies, moving or renaming files, the public API and deleting tests.
+- `scripts/` gets a `README.md` with one line per script.
+- initi8's own `scripts/`, `.github/scripts/` and `tests/` got one too. A test keeps the Working style the same in both `AGENTS.md` files.
+
+Existing projects: the update changes `AGENTS.md`. If you added your own lines above Project notes, check the merge.
+
 ### v0.27.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2452,6 +2499,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.27.0 — 2026-12-02**
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
@@ -2492,6 +2540,7 @@ Existing projects: the update adds `AGENTS.md`. Put your own notes under Project
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - **v0.26.1 — 2026-12-02**
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
@@ -2536,6 +2585,7 @@ Existing projects: the template update brings the new `wait_for_ci.sh` and the w
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - **v0.26.0 — 2026-12-02**
