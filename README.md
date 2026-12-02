@@ -48,10 +48,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
-  - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
@@ -2224,10 +2223,9 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
-  - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2238,7 +2236,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.25.1 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2259,10 +2257,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.25.1 — 2026-12-02**
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
-  - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2298,10 +2295,9 @@ Existing projects: nothing to do. Only initi8's README changed.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - **v0.25.0 — 2026-12-02**
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
-  - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2337,10 +2333,9 @@ Existing projects: after the update, run `uv run ruff check`. It lists any `impo
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
   - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - **v0.24.0 — 2026-12-02**
-  - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2356,47 +2351,6 @@ Existing projects: after the update, run `uv run ruff check`. It lists any `impo
 - TODO: the issues that follow the repo get a design, a `meta` branch next to the code. The task runner moves to 4, since the scripts do the work.
 
 Existing projects: the scripts arrive with this update. From the next release on, run `scripts/template-update.sh` instead of the commands by hand.
-
-### v0.23.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
-  - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
-  - **v0.23.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Documentation-only changes skip the slow checks
-
-- CI's first job sorts the changed files into documentation, workflows and code. A change to `docs/` or top-level Markdown files skips the tests and the package check. zizmor only runs when a workflow changed. See [Checks in a generated project](#checks-in-a-generated-project).
-- The pytest pre-commit hook skips commits that only change documentation.
-- initi8's own CI does the same: a README edit takes about half a minute instead of three.
-- If a project's tests read a top-level Markdown file, move its pattern to code, in the `changes` job and the pytest hook.
-- TODO: accepted issues that follow the repo, and zizmor without the Security tab wait.
-
-Existing projects: nothing to do.
 
 <!-- releases end -->
 
