@@ -49,6 +49,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
@@ -113,7 +114,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 | Security | **pip-audit** | Checks the installed packages against a list of known vulnerabilities. | [GitHub](https://github.com/pypa/pip-audit) |
 |  | **deptry** | Checks that every package `src/` imports is declared in `pyproject.toml`, and that every declared package is used. See [Dependency check](#dependency-check). | [Docs](https://deptry.com) · [GitHub](https://github.com/fpgmaas/deptry) · [Wikipedia: dependency hell](https://en.wikipedia.org/wiki/Dependency_hell) |
 |  | **gitleaks** | Finds tokens, keys and passwords before they are committed, and in all of git history. | [Home](https://gitleaks.io) · [GitHub](https://github.com/gitleaks/gitleaks) |
-|  | **zizmor** | Finds unsafe patterns in the GitHub Actions workflows. In CI through the official zizmor-action, which shows findings in the Security tab. | [Docs](https://docs.zizmor.sh) · [GitHub](https://github.com/zizmorcore/zizmor) · [Action](https://github.com/zizmorcore/zizmor-action) |
+|  | **zizmor** | Finds unsafe patterns in the GitHub Actions workflows. In CI as annotations on the run. On public repos, the Code scanning workflow sends the findings to the Security tab, through the official zizmor-action. | [Docs](https://docs.zizmor.sh) · [GitHub](https://github.com/zizmorcore/zizmor) · [Action](https://github.com/zizmorcore/zizmor-action) |
 | Automation | **pre-commit** | Runs the checks on your machine every time you commit. Stops the commit if one fails. Also checks the commit message. | [Home](https://pre-commit.com) · [GitHub](https://github.com/pre-commit/pre-commit) |
 |  | **conventional-pre-commit** | Checks that a commit message follows Conventional Commits, like `feat: add a parser`. git-cliff needs that format. Runs as a pre-commit hook after you write the message, and in CI. See [Commit message check](#commit-message-check). | [GitHub](https://github.com/compilerla/conventional-pre-commit) · [Conventional Commits](https://www.conventionalcommits.org) |
 |  | **GitHub Actions** | Runs the workflows in `.github/workflows/` on GitHub: CI, security, template updates, publishing and optional integration tests. | [Docs](https://docs.github.com/actions) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub#GitHub_Actions) |
@@ -924,9 +925,8 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
 <!-- TOC end -->
 
 zizmor checks the GitHub Actions workflows for unsafe patterns.
-Locally the pre-commit hook runs it. In CI the official [zizmor-action](https://github.com/zizmorcore/zizmor-action) runs it in a job of its own.
-On public repos its findings show up in the Security tab, under Code scanning, where you can review and dismiss them.
-On private repos without GitHub Advanced Security they show up in the job's log, and fail the job.
+Locally the pre-commit hook runs it. In CI it runs in a job of its own, and shows its findings as annotations on the run. A finding fails the job. That takes seconds.
+On public repos, the Code scanning workflow also sends the findings to the Security tab, under Code scanning, where you can review and dismiss them. It runs the official [zizmor-action](https://github.com/zizmorcore/zizmor-action) after a push to main that changes a workflow, and every Monday. It's kept out of CI on purpose: GitHub takes about three minutes to process the upload, and CI, `scripts/ship.sh` and `scripts/release.sh` would wait for it every time.
 The template follows its advice:
 
 - Actions are pinned to commit SHAs, with the version in a comment. A tag like `@v7` can be moved by the action's owner. A SHA can't. Dependabot updates the SHA and the comment together.
@@ -2336,6 +2336,7 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
@@ -2349,6 +2350,48 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
+  - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
+  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### zizmor without the wait (R12)
+
+- CI runs zizmor itself, and shows its findings as annotations on the run. A finding still fails the job. The job takes seconds instead of about three minutes, so `scripts/ship.sh` and `scripts/release.sh` are faster too. See [Workflow security](#workflow-security).
+- A new Code scanning workflow sends the findings to the Security tab on public repos: after a push to main that changes a workflow, and every Monday.
+- initi8's own CI runs zizmor the same way, without the Security tab.
+
+Existing projects: the update changes `ci.yml` and adds `code-scanning.yml`. Nothing to do.
+
 ### v0.35.1 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2373,6 +2416,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.35.1 — 2026-12-02**
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
@@ -2412,6 +2456,7 @@ Existing projects: nothing to do.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - **v0.35.0 — 2026-12-02**
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
@@ -2470,6 +2515,7 @@ Existing projects: the update changes `cspell.config.yaml` and `.pre-commit-conf
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.35.1 — 2026-12-02](#v0351--2026-12-02)
   - [v0.35.0 — 2026-12-02](#v0350--2026-12-02)
   - **v0.34.0 — 2026-12-02**
@@ -2783,7 +2829,7 @@ They run in two places.
 - A `changes` job that sorts the changed files, like in a generated project. A documentation-only change skips the update and template jobs, and zizmor only runs when a workflow changed. A README edit then takes about half a minute, not three.
 - The diagrams job. It renders every Mermaid diagram in this README with mermaid-cli. A diagram GitHub can't draw fails here.
 - gitleaks on all of git history.
-- zizmor through zizmor-action. Findings show up in the Security tab.
+- zizmor, with its findings as annotations on the run. No upload to the Security tab, which made every run wait about three minutes.
 - The update job. It creates a project from the previous commit with `cruft create`, updates it to this commit with `cruft update`, and runs its checks. It runs twice: with the defaults, and with every option on. Any `.rej` file fails the job. So a change that existing projects can't take fails here, not in their Monday pull requests.
 - The template job. It generates five projects with different options, and runs each project's own checks in it:
   - nothing left unrendered, like a stray `cookiecutter.` variable;

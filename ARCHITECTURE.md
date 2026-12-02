@@ -210,7 +210,7 @@ sequenceDiagram
   and security job
     GH->>GH: gitleaks on all history
   and zizmor job
-    GH->>GH: zizmor-action, findings to the Security tab
+    GH->>GH: zizmor, findings as annotations. The Security tab gets them later, from the Code scanning workflow
   end
   GH-->>You: green or red mark on the commit
 

@@ -1,0 +1,31 @@
+name: Code scanning
+
+# Sends zizmor's findings on the workflows to the repo's Security tab, under Code scanning, where you can review and dismiss them.
+# Runs after a push to main that changes a workflow, and every Monday. CI checks the workflows too, but without this upload:
+# GitHub takes minutes to process it, and CI shouldn't wait for that.
+# Only on public repos. A private repo needs GitHub's paid code scanning for the Security tab, so CI's check is all it gets.
+on:
+  push:
+    branches: [main]
+    paths: [".github/**"]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  zizmor:
+    if: ${{ "{{" }} !github.event.repository.private {{ "}}" }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write  # findings go to the repo's Security tab
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Workflow lint
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
