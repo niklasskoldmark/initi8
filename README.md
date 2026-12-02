@@ -2322,7 +2322,12 @@ A project gets a release through the Template update workflow, or by hand with `
 - It skips `.cruft.json`, where names with letters like ö are written as escape codes.
 - The author's name and GitHub account come from your answers, instead of a fixed name.
 
-Existing projects: the update changes `cspell.config.yaml`.
+#### Merge leftovers
+
+- pre-commit now stops a commit with conflict markers left in it, or a TOML or YAML file that no longer parses, like a duplicate key in `pyproject.toml`. Both happened in sweidentipy after template updates. initi8 checks its own files the same way.
+- Two more lessons learned in `ARCHITECTURE.md`, with what guards them now.
+
+Existing projects: the update changes `cspell.config.yaml` and `.pre-commit-config.yaml`. pre-commit installs the new hooks on the next commit.
 
 ### v0.34.0 — 2026-12-02
 

@@ -325,6 +325,8 @@ Mistakes that got past the checks once. Each one is now guarded by a test or a c
 | A release refused for missing notes left a changed `pyproject.toml` behind | Check before anything changes, in bump-my-version's `setup_hooks` | `release_notes.py check` |
 | GitHub started a workflow run several minutes after the push, and the wait gave up | Wait up to 5 minutes, and say what to check | `wait_for_ci.sh` |
 | The template kept editing a project's README, so every project that had written its own got a conflict on update | The template writes the README once. What it keeps current lives in files it owns, like `CONTRIBUTING.md`. Projects skip `README.md` on update | `--skip README.md` in `new-project.sh`, `test_contributing_holds_what_the_template_keeps_current` |
+| Fixing a conflict in sweidentipy's `pyproject.toml` left a duplicate key. Another time, conflict markers were left in. ruff and VS Code couldn't read the file, and nothing stopped the commit | Check every commit for conflict markers, and that TOML and YAML still parse | pre-commit's `check-merge-conflict`, `check-toml` and `check-yaml` |
+| `template-update.sh --continue` stopped at a file that was already fixed. git marks a file unmerged until it's added | Look for conflict markers left in the file, not at git's mark | `tests/test_scripts.py` |
 | A Mermaid hexagon, `{{"..."}}`, in a template file is Jinja syntax, so cookiecutter replaced it and broke the diagram | Wrap it in `{% raw %}` and `{% endraw %}` | `test_architecture_md` |
 
 ## Cleanup candidates

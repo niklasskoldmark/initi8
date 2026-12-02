@@ -60,6 +60,15 @@ repos:
         pass_filenames: false
         exclude: ^(docs/.*|[^/]*\.md)$
 
+  # Stops what a merge or a template update can leave behind: conflict markers, and TOML or YAML that no longer parses,
+  # like a duplicate key in pyproject.toml.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+
   # Checks that the commit message follows Conventional Commits, like "feat: add a parser".
   # git-cliff builds the changelog from these messages. Runs at the commit-msg stage, after you write the message.
   # Keep the version in step with CPC_VERSION in .github/workflows/ci.yml.
