@@ -38,6 +38,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1447,6 +1448,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1469,6 +1471,48 @@ Good to know:
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
 
+### 2026-12-02 — publishing ideas
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — publishing ideas**
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- TODO: a publishing skeleton where every target ships switched off, project types, registries, marketplaces and app stores. See [Publishing targets](#publishing-targets) and [Project types](#project-types).
+
 ### 2026-12-02 — one Contents box open at a time
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1489,6 +1533,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - **2026-12-02 — one Contents box open at a time**
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1530,6 +1575,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - **2026-12-02 — Contents box under every heading**
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1572,6 +1618,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - **2026-12-02 — zizmor-action**
@@ -1614,6 +1661,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1655,6 +1703,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1697,6 +1746,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1743,6 +1793,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1785,6 +1836,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1831,6 +1883,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1873,6 +1926,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1921,6 +1975,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -1962,6 +2017,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -2011,6 +2067,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
   - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
   - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
@@ -2082,6 +2139,14 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 | 3 | Deployment options: Docker, and Kubernetes or other targets | Services, like a FastAPI app, need an image and a way to run it. See [Deployment](#deployment). |
 | 3 | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
 | 3 | One shared environment for development, CI and deployment, as a dev container | The same container locally, in CI on any platform, and as the base of the deployed image. See [Shared environment](#shared-environment). |
+| 3 | Publishing skeleton: every publish target ships switched off, with an instruction page. Turn one on with a secret and a repository variable | Adding a target becomes: follow the page, add the secret, flip the variable. No code changes. See [Publishing targets](#publishing-targets). |
+| 3 | Project bootstrap with OpenTofu: GitHub repo settings, registry repository and cloud OIDC trust, created once | Automates the manual setup steps this README lists. See [Publishing targets](#publishing-targets). |
+| 3 | `container_registry` choice: ghcr (default), dockerhub with README sync, acr, ecr or gar | One place to pick where images go. See [Publishing targets](#publishing-targets). |
+| 3 | Project types as separate templates in this repo: Python package (today), container service, compose stack, OpenTofu module | A compose stack or an OpenTofu module isn't a Python package, but shares the same CI, security and README conventions. See [Project types](#project-types). |
+| 4 | Cloud deployment targets as OpenTofu modules: Azure, AWS, Google Cloud, OpenStack | One language for every cloud. See [Deployment](#deployment). |
+| 4 | Marketplace kits for Azure, AWS and Google Cloud: the artifacts and a checklist | Marketplaces need a business account and a review, so only the preparation can be automated. See [Publishing targets](#publishing-targets). |
+| 4 | App store targets for templates in other languages: Apple App Store, Google Play, Microsoft Store | Same skeleton: an API key or service account, an upload step, an instruction page. See [Publishing targets](#publishing-targets). |
+| 4 | VM appliances: Packer builds, Vagrant boxes in a box registry | For full virtual machines, not packages. Dev containers cover development environments. |
 | 4 | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
 | 4 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
 
@@ -2221,6 +2286,34 @@ Suggested order:
 1. Make the CI files thin wrappers around one portable command. With a [shared environment](#shared-environment), the command runs inside the same container everywhere.
 2. A Renovate option.
 3. A `git_platform` choice that generates each platform's wrappers, templates and label sync. Start with the platform that is actually needed.
+
+#### Publishing targets
+
+Every target ships with every generated project, switched off.
+Turning one on takes no code changes:
+
+1. Read its page in `docs/publishing/`, like `docs/publishing/dockerhub.md`. It says which account to create, where to connect it, and what to name the secret.
+2. Add the secret under Settings → Secrets and variables → Actions → Secrets. Skip this where the target supports OIDC, like PyPI's trusted publishing.
+3. Set the repository variable, like `PUBLISH_DOCKERHUB` = `true`, under the Variables tab next to it.
+
+Each target's job checks its variable, like `if: vars.PUBLISH_DOCKERHUB == 'true'`, so a target that is off is skipped, not failed.
+
+| Kind | Targets | Can be automated |
+|------|---------|------------------|
+| Package registries | PyPI (today), npm, crates.io | Fully. Often OIDC, no secret |
+| Container registries | GHCR (default, no setup), Docker Hub with the README synced to its page, Azure ACR, AWS ECR, Google Artifact Registry | Fully. GHCR uses the workflow's own token |
+| Module registries | OpenTofu and Terraform registries | Releases fully. A module is added once by submitting an issue, then every git tag is a version |
+| Cloud marketplaces | Azure, AWS, Google Cloud | Only the preparation. Listing needs a business account, an offer type and a review. Offers use the cloud's own format, like ARM or Bicep on Azure |
+| App stores | Apple App Store, Google Play, Microsoft Store | The upload. Accounts, store listings and reviews stay manual |
+
+A one-time **bootstrap** with OpenTofu could create the outside half of each target: the registry repository, the cloud's OIDC trust for this repo, and the GitHub repo settings this README asks you to set by hand.
+
+#### Project types
+
+A compose stack, an OpenTofu module or a container service isn't a Python package.
+They would be separate templates, side by side in this repo, sharing the same CI, security and README conventions.
+cookiecutter and cruft support several templates in one repo. `.cruft.json` remembers which one a project came from, in its `directory` field.
+An OpenTofu module template would follow the registry's rules from the start: a repo named `terraform-<target>-<name>`, the standard layout and version tags.
 
 ## Maintaining this template
 
