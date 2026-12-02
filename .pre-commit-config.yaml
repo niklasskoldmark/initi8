@@ -60,12 +60,18 @@ repos:
         files: \.md$
         exclude: ^\{\{cookiecutter\.project_slug\}\}/
 
-      - id: shared-script
-        name: markdown_toc.py in step with the template's copy
-        entry: diff .github/scripts/markdown_toc.py "{{cookiecutter.project_slug}}/.github/scripts/markdown_toc.py"
+      - id: shared-scripts
+        name: shared scripts in step with the template's copies
+        entry: bash -c 'for script in .github/scripts/markdown_toc.py .github/scripts/wait_for_ci.sh scripts/steps.sh scripts/ship.sh scripts/check.sh; do diff "$script" "{{cookiecutter.project_slug}}/$script" || exit 1; done'
         language: system
         pass_filenames: false
-        files: markdown_toc\.py$
+        files: (markdown_toc\.py|wait_for_ci\.sh|steps\.sh|ship\.sh|check\.sh)$
+
+      - id: shellcheck
+        name: shellcheck
+        entry: uv run shellcheck -x
+        language: system
+        types: [shell]
 
   # Checks that the commit message follows Conventional Commits, like "feat: add a parser".
   # git-cliff builds the changelog from these messages. Runs at the commit-msg stage, after you write the message.

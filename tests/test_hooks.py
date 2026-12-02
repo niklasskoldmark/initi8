@@ -23,7 +23,7 @@ LICENSES = {
 
 # Files that are only in a project with the option on. .ruff.toml and .licenses never reach a project.
 OPTIONAL = ["mkdocs.yml", "docs", ".github/workflows/docs.yml", "tests/integration", ".github/workflows/integration.yml"]
-OPTIONAL += [".github/scripts", ".github/workflows/markdown-toc.yml"]
+OPTIONAL += [".github/scripts/markdown_toc.py", ".github/workflows/markdown-toc.yml"]
 OPTIONAL += [".ruff.toml", ".licenses"]
 PYTHON_CLASSIFIER = "Programming Language :: Python :: 3."
 
@@ -146,6 +146,13 @@ def test_template_update_workflow(generate):
   assert "permission-workflows: write" in workflow
   assert "secrets.TEMPLATE_UPDATE_TOKEN" in workflow
   assert "gh issue create" in workflow
+
+
+def test_scripts(generate):
+  project = generate()
+  for name in ["scripts/release.sh", "scripts/template-update.sh", "scripts/ship.sh", "scripts/check.sh", ".github/scripts/wait_for_ci.sh"]:
+    assert (project / name).stat().st_mode & 0o111, f"{name} is not executable"
+  assert (project / "scripts" / "steps.sh").is_file()
 
 
 def test_security_policy(generate):

@@ -96,9 +96,15 @@ jobs:
       - name: Test
         run: uv run pytest -q
 
-      # The script exists twice: for initi8's README, and in the template. Both copies must be the same.
-      - name: Shared script in step
-        run: diff .github/scripts/markdown_toc.py "{{cookiecutter.project_slug}}/.github/scripts/markdown_toc.py"
+      # These scripts exist twice: for initi8 itself, and in the template. Both copies must be the same.
+      - name: Shared scripts in step
+        run: |
+          for script in .github/scripts/markdown_toc.py .github/scripts/wait_for_ci.sh scripts/steps.sh scripts/ship.sh scripts/check.sh; do
+            diff "$script" "{{cookiecutter.project_slug}}/$script"
+          done
+
+      - name: Shell scripts
+        run: uv run shellcheck -x scripts/*.sh .github/scripts/*.sh "{{cookiecutter.project_slug}}"/scripts/*.sh "{{cookiecutter.project_slug}}"/.github/scripts/*.sh
 
   # Every Mermaid diagram in the README renders. GitHub shows a broken diagram as an error box.
   # Node is on the runner already. The mermaid-cli version is pinned here, and updated by hand.

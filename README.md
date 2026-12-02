@@ -47,12 +47,14 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
+  - [Scripts for initi8](#scripts-for-initi8)
   - [Releasing initi8](#releasing-initi8)
   - [Checks for initi8 itself](#checks-for-initi8-itself)
 
@@ -784,6 +786,7 @@ mypackage/
 │   └── integration/        optional
 ├── docs/                   optional, with mkdocs
 ├── private/                your own files, kept out of git
+├── scripts/                check, ship, release and template-update
 └── .github/, .vscode/ and the other tool settings
 ```
 
@@ -2074,10 +2077,20 @@ Good to know:
 </details>
 <!-- TOC end -->
 
+The quickest way is the project's own script:
+
+```bash
+scripts/template-update.sh
+```
+
+It finds the newest initi8 release, runs `cruft update` on a new branch `template-update`, and stops if a file didn't merge, with a list of them. Fix those, then run `scripts/template-update.sh --continue`. That runs the checks, commits, pushes, opens the pull request, waits for CI on it, squash-merges it and deletes the branch.
+
+The same steps by hand:
+
 ```bash
 git switch -c template-update
-uvx cruft check --checkout v0.19.0
-GIT_PAGER=cat uvx cruft update --checkout v0.19.0
+uvx cruft check --checkout v0.23.0
+GIT_PAGER=cat uvx cruft update --checkout v0.23.0
 ```
 
 Use the newest release, from initi8's [tags](https://github.com/niklasskoldmark/initi8/tags) or [CHANGELOG.md](CHANGELOG.md).
@@ -2125,6 +2138,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
@@ -2138,6 +2152,47 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
+  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
+  - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Scripts for the common jobs
+
+- Every project gets `scripts/`: `check.sh` runs every check, `ship.sh` pushes and waits for CI, `release.sh` releases, and `template-update.sh` brings in the newest initi8 release through a pull request. See [Checks in a generated project](#checks-in-a-generated-project) and [By hand](#by-hand).
+- Each script stops at the first step that fails, and lists the steps it didn't run. `template-update.sh` stops when a file doesn't merge, and goes on with `--continue` once you fixed it.
+- initi8 has `release.sh`, `ship.sh`, `check.sh`, and `new-project.sh`, which creates a project from the newest release and puts it on GitHub. See [Scripts for initi8](#scripts-for-initi8).
+- shellcheck checks every script, in pre-commit and CI.
+- TODO: the issues that follow the repo get a design, a `meta` branch next to the code. The task runner moves to 4, since the scripts do the work.
+
+Existing projects: the scripts arrive with this update. From the next release on, run `scripts/template-update.sh` instead of the commands by hand.
+
 ### v0.23.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2159,6 +2214,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.23.0 — 2026-12-02**
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
@@ -2199,6 +2255,7 @@ Existing projects: nothing to do.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
   - **v0.22.2 — 2026-12-02**
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
@@ -2233,6 +2290,7 @@ Existing projects: nothing to do.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
   - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - **v0.22.1 — 2026-12-02**
@@ -2287,7 +2345,6 @@ For both, 1 is the one to pick first: most important, or quickest.
 
 | Priority | Effort | Idea | Why |
 |----------|--------|------|-----|
-| 2 | 1 | Release and pull request steps with `gh`: wait for CI with `gh run watch`, then release. `gh pr create --fill`, `gh pr checks --watch` and `gh pr merge --squash --delete-branch` for updates. As tasks for the task runner | The whole release, or a whole template update, becomes one command instead of a visit to the Actions tab. |
 | 2 | 1 | An optional dev container: `use_devcontainer`, one `.devcontainer/devcontainer.json` with Python and uv | A boundary for coding agents: inside the container they only see the project, never your home folder or the secrets kept outside it. Also Codespaces and VS Code's "Reopen in Container", with every tool in place. Changes nothing when off, and leaves CI as it is. Do it before the Docker deployment option, so both share one base image. See [Shared environment](#shared-environment). |
 | 2 | 2 | Setup checklist: `SETUP.md` built from the chosen options, a workflow that turns its steps into issues on the first push, and a `gh` setup script that does the steps with an API, closes their issues, and checks the rest | Every new project needs a few one-time settings, and missing one breaks things quietly. `SETUP.md` works on any host. Where a handler exists, its steps become issues that can be closed as done or as not planned. |
 | 2 | 2 | Create the GitHub App from a manifest: a small script that opens the form with the permissions filled in, and stores the App's client ID and key as repo variables and secrets with `gh` | Today the App is created by hand, see [Automatically, every week](#automatically-every-week). With a manifest it's a few clicks, for you and for anyone else who uses initi8. |
@@ -2298,7 +2355,6 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 2 | 2 | Working with coding agents: a guide and a macOS script for a separate agent user. The script creates the user with `sysadminctl`, a shared projects folder with a group and an inherited ACL, and checks that your home folder and secret files are closed to other users. The guide covers running the agent as that user: `sudo -iu` in the terminal, or VS Code's Remote - SSH to `agent@localhost`, with its own Keychain and its own GitHub token | A boundary the operating system enforces, whatever command the agent runs. Users already work this way on macOS, Linux and Windows. Its own token can push branches and open pull requests, while a ruleset keeps it from merging. |
 | 3 | 1 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. With the GitHub App, the release it creates also starts the Publish workflow. One made with the built-in token doesn't. |
 | 3 | 1 | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |
-| 3 | 1 | A task runner, like poethepoet in `pyproject.toml`: `uv run poe release` | One named command for the release steps. `uv run pre-commit run --all-files` already covers "check everything". poethepoet installs with the dev tools. just would need a separate install. |
 | 3 | 1 | Turn on GitHub's own security features in the README checklist: secret scanning push protection, private vulnerability reporting, CodeQL | Free for public repos, and they cover more than gitleaks and pip-audit. |
 | 3 | 1 | cspell in CI and pre-commit | Spelling is only checked in VS Code today. |
 | 3 | 1 | import-linter, with a contract against circular imports. Layer contracts for bigger projects: interface, domain, persistence | Both layout guides warn about modules that import each other. ruff can't see the import graph. Fits with project sizes: a medium or complex project gets layer contracts. |
@@ -2318,9 +2374,10 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 3 | 3 | One shared environment for development, CI and deployment, built on the dev container | The same container in CI on any platform, and as the base of the deployed image. Depends on the dev container. See [Shared environment](#shared-environment). |
 | 3 | 3 | Publishing skeleton: every publish target ships switched off, with an instruction page. Turn one on with a secret and a repository variable | Adding a target becomes: follow the page, add the secret, flip the variable. No code changes. See [Publishing targets](#publishing-targets). |
 | 3 | 3 | Project bootstrap with OpenTofu: GitHub repo settings, registry repository and cloud OIDC trust, created once | Automates the manual setup steps this README lists. See [Publishing targets](#publishing-targets). |
-| 3 | 3 | Accepted issues that follow the repo: try git-issue's nested `.issues` repository, or one file per idea in `docs/roadmap/` with priority, effort and status. Issues on GitHub become a synced view, with the same mechanism as releases and the setup checklist. The README's TODO table is then generated from the files | Reports arrive on the platform, but once accepted, an item is project knowledge. It should move with the repo, and be linked to the commits that do it. |
+| 3 | 3 | Accepted issues that follow the repo, as a `meta` branch with its own history: issues, TODO, wiki pages, milestones and tasks as files. A script or the dev container checks it out next to the code with `git worktree add .meta meta`, so `git pull` brings both. Issues and the wiki on GitHub become synced views, with the same mechanism as releases and the setup checklist. Compare with git-issue's nested `.issues` repository and git-bug's own refs first | Reports arrive on the platform, but once accepted, an item is project knowledge. A branch moves with every clone and mirror, needs no server changes, and CI can ignore it, so meta commits never start the code checks. |
 | 3 | 4 | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
 | 3 | 4 | Project types as separate templates in this repo: Python package (today), container service, compose stack, OpenTofu module | A compose stack or an OpenTofu module isn't a Python package, but shares the same CI, security and README conventions. See [Project types](#project-types). |
+| 4 | 1 | A task runner, like poethepoet in `pyproject.toml`, as short names for the scripts: `uv run poe release` | The scripts in `scripts/` already do the work. A task runner would only add shorter names, and a list of them with `uv run poe`. |
 | 4 | 1 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
 | 4 | 1 | Optional test tools: hypothesis for property-based tests, pytest-xdist for parallel tests | Only for projects with complex data or slow tests. Add them in the project that needs them first. |
 | 4 | 2 | Fleet housekeeping with the App: the same labels in every repo, stale branches removed, one overview of open security alerts | Saves doing the same chores per repo, once there are many. |
@@ -2552,6 +2609,7 @@ An OpenTofu module template would follow the registry's rules from the start: a 
 - [What's new](#whats-new)
 - [TODO](#todo)
 - **Maintaining this template**
+  - [Scripts for initi8](#scripts-for-initi8)
   - [Releasing initi8](#releasing-initi8)
   - [Checks for initi8 itself](#checks-for-initi8-itself)
 
@@ -2578,6 +2636,47 @@ When you change the template:
    Commit messages follow Conventional Commits here too. The commit-msg hook and CI check them.
 4. Render the diagrams to check them, for example at [mermaid.live](https://mermaid.live).
 
+### Scripts for initi8
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+  - **Scripts for initi8**
+  - [Releasing initi8](#releasing-initi8)
+  - [Checks for initi8 itself](#checks-for-initi8-itself)
+
+</details>
+<!-- TOC end -->
+
+The scripts in `scripts/` run the common jobs. Each one stops at the first step that fails, and lists the steps it didn't run, with `scripts/steps.sh`:
+
+| Script | What it does |
+|--------|--------------|
+| `scripts/check.sh` | Every check on all files, like CI |
+| `scripts/ship.sh` | Pushes main, and waits for CI on that commit |
+| `scripts/release.sh [patch\|minor\|major]` | Releases initi8. See [Releasing initi8](#releasing-initi8) |
+| `scripts/new-project.sh <project-slug> [--public]` | Run it in the folder where the project should go, like `~/local/repos`. Creates the project from the newest release with your `~/.cookiecutterrc` defaults, makes the first commit, and creates the GitHub repo. Private unless you add `--public` |
+
+Generated projects get `check.sh`, `ship.sh`, their own `release.sh`, and `template-update.sh`. `steps.sh`, `ship.sh`, `check.sh` and `.github/scripts/wait_for_ci.sh` are the same in both. CI and pre-commit check that the copies match, and shellcheck checks every script.
+
 ### Releasing initi8
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2601,6 +2700,7 @@ When you change the template:
 - [What's new](#whats-new)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
+  - [Scripts for initi8](#scripts-for-initi8)
   - **Releasing initi8**
   - [Checks for initi8 itself](#checks-for-initi8-itself)
 
@@ -2611,13 +2711,18 @@ Projects only get released versions. A release is a tag, like `v0.22.0`.
 
 **While you work,** write what each change means for a project in `docs/releases/unreleased.md`. One `##` heading per topic, with short bullets below it: what changed, why, and what an existing project has to do. The What's new section in this README shows it right away.
 
-**To release,** push the last change, wait for CI, then bump and push the tag:
+**To release,** run:
 
 ```bash
-git push && .github/scripts/wait_for_ci.sh && git pull && uv run bump-my-version bump minor && git push --follow-tags && .github/scripts/wait_for_ci.sh release.yml && gh release view
+scripts/release.sh minor
 ```
 
-`wait_for_ci.sh` finds the run for the exact commit you are on, waits for it, and fails if it fails. Each `&&` only goes on when the step before it worked, so a red CI stops the release.
+Use `patch` for fixes, and `major` for changes a project has to act on. The script stops at the first step that fails, and lists the steps it didn't run:
+
+1. checks that you're on main, with nothing uncommitted, and that `unreleased.md` has notes;
+2. pushes, and waits for CI on that commit with `.github/scripts/wait_for_ci.sh`;
+3. runs `bump-my-version`, pushes the tag, and waits for the Release workflow;
+4. shows the new GitHub Release.
 
 `bump-my-version` first checks that `unreleased.md` has notes. Without them it stops before changing anything: a release without notes tells a project nothing. Then it:
 
@@ -2690,6 +2795,7 @@ Release when a set of changes is done and CI is green, not after every commit.
 - [What's new](#whats-new)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
+  - [Scripts for initi8](#scripts-for-initi8)
   - [Releasing initi8](#releasing-initi8)
   - **Checks for initi8 itself**
 
