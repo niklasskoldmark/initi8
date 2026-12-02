@@ -1,5 +1,6 @@
 """Post-generation hook — cleans up optional features."""
 
+import json
 import shutil
 from pathlib import Path
 
@@ -25,3 +26,21 @@ if "{{cookiecutter.use_mkdocs}}" != "true":  # noqa: PLR0133  rendered by cookie
 # In a generated project it would exclude every file and override [tool.ruff].
 # ------------------------------------------------------------------------------
 (ROOT / ".ruff.toml").unlink(missing_ok=True)
+
+# ------------------------------------------------------------------------------
+# Swedish — dictionary extension and Swedish quotes for projects with Swedish text.
+# Done here so the template's JSON files stay valid JSON without Jinja in them.
+# ------------------------------------------------------------------------------
+LANGUAGES = "{{cookiecutter.spell_languages}}".split(",")  # noqa: SIM905  rendered by cookiecutter
+if "sv" in LANGUAGES:
+  extensions_path = ROOT / ".vscode" / "extensions.json"
+  extensions = json.loads(extensions_path.read_text(encoding="utf-8"))
+  extensions["recommendations"].append("streetsidesoftware.code-spell-checker-swedish")
+  extensions_path.write_text(json.dumps(extensions, indent=2) + "\n", encoding="utf-8")
+
+  # Swedish texts copied from authorities use typographic quotes and dashes.
+  # VS Code flags them as look-alike characters unless they are allowed here.
+  settings_path = ROOT / ".vscode" / "settings.json"
+  settings = json.loads(settings_path.read_text(encoding="utf-8"))
+  settings["editor.unicodeHighlight.allowedCharacters"] = dict.fromkeys("\u2018\u2019\u201c\u201d\u2013", True)
+  settings_path.write_text(json.dumps(settings, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

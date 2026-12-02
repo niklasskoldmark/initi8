@@ -40,6 +40,8 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
 | `python_requires`     | `>=3.11`              | Minimum Python version                     |
 | `initial_version`     | `0.1.0`               | Starting version                           |
 | `license`             | `MIT`                 | License                                    |
+| `use_mkdocs`          | `false`               | Docs site with mkdocs-material             |
+| `spell_languages`     | `en`                  | `en,sv` adds the Swedish dictionary        |
 
 ### First-time setup after generation
 

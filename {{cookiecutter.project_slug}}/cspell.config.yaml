@@ -1,7 +1,8 @@
 # Spell checking for the Code Spell Checker extension (cSpell) and the cspell CLI.
-# Add a language with e.g. "language: en,sv" and its dictionary extension.
+# Languages come from the spell_languages choice in initi8.
+# Swedish needs the VS Code extension "Swedish - Code Spell Checker". It is in .vscode/extensions.json.
 version: "0.2"
-language: en
+language: {{ cookiecutter.spell_languages }}
 ignorePaths:
   - .venv/**
   - uv.lock

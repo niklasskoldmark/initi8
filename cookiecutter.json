@@ -8,5 +8,16 @@
   "initial_version": "0.1.0",
   "license": "MIT",
   "use_mkdocs": "false",
-  "_copy_without_render": []
+  "spell_languages": [
+    "en",
+    "en,sv"
+  ],
+  "_copy_without_render": [],
+  "__prompts__": {
+    "spell_languages": {
+      "__prompt__": "Spell check languages",
+      "en": "English",
+      "en,sv": "English and Swedish (for projects with Swedish APIs, field names or docs)"
+    }
+  }
 }
