@@ -3,6 +3,7 @@
 GitLab, Bitbucket and others render these tags themselves. GitHub doesn't.
 This script replaces a tag on its own line with a list of links to the headings.
 A tag at the end of a heading, like "## Usage [TOC]", works too: the list goes right under that heading.
+With --sections, every heading also gets a small collapsed box with the main sections, so a reader can jump anywhere from anywhere.
 The list sits between two comments. Later runs rewrite only what is between them, so the list never grows.
 The start comment remembers the tag, so --restore can turn the list back into it, for example before moving to GitLab.
 
@@ -12,6 +13,7 @@ Usage:
   python .github/scripts/markdown_toc.py --check README.md        exit 1 if a file would change
   python .github/scripts/markdown_toc.py --restore README.md      turn the lists back into the tags
   python .github/scripts/markdown_toc.py --details README.md      the list in a collapsible box
+  python .github/scripts/markdown_toc.py --sections README.md     also a small box under every heading
 """
 
 from __future__ import annotations
@@ -26,6 +28,7 @@ import sys
 
 MARKERS = ("[TOC]", "[[_TOC_]]")
 END = "<!-- TOC end -->"
+SECTION_START = "<!-- TOC section: generated. Edit the headings, not this list. -->"
 START_RE = re.compile(r"^<!-- TOC start: generated from (\[TOC\]|\[\[_TOC_\]\])\. .*-->$")
 HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$")
 FENCE_RE = re.compile(r"^[ ]{0,3}(`{3,}|~{3,})")
@@ -192,7 +195,7 @@ def split_heading_tags(lines: list[str]) -> list[str]:
   return out
 
 
-def update(text: str, levels: range, *, restore: bool = False, details: bool = False) -> str:
+def update(text: str, levels: range, *, restore: bool = False, details: bool = False, sections: bool = False) -> str:
   r"""Expand the tags, refresh the generated lists, or turn the lists back into tags.
 
   Args:
@@ -200,6 +203,7 @@ def update(text: str, levels: range, *, restore: bool = False, details: bool = F
     levels: Heading levels to include.
     restore: Turn the generated lists back into the tags they came from.
     details: Put the list in a collapsible box, closed until the reader clicks Contents.
+    sections: Also put a small box under every heading, when the file has a full list.
 
   Returns:
     The new content. The same as the input when nothing changes.
@@ -220,7 +224,7 @@ def update(text: str, levels: range, *, restore: bool = False, details: bool = F
     >>> update(once, range(2, 4), restore=True)
     '# T\n\n[TOC]\n\n## A\n'
   """
-  lines = split_heading_tags(text.split("\n"))
+  lines = without_sections(split_heading_tags(text.split("\n")))
   out: list[str] = []
   fence = ""
   index = 0
@@ -243,7 +247,94 @@ def update(text: str, levels: range, *, restore: bool = False, details: bool = F
     else:
       out.append(line)
     index += 1
+  if sections and not restore and any(START_RE.match(line.strip()) for line in out):
+    out = with_sections(out, levels)
   return "\n".join(out)
+
+
+def section_box(found: list[tuple[int, int, str, str]], current: int, levels: range) -> list[str]:
+  """Build the small box for one heading: the main sections, and the subsections of the current one.
+
+  Args:
+    found: All headings, from headings().
+    current: Index in found of the heading the box goes under.
+    levels: Heading levels to include.
+
+  Returns:
+    The box's lines, markers included. The current heading is bold and not a link.
+
+  Examples:
+    >>> found = headings(["# T", "## A", "### A1", "## B", "### B1"])
+    >>> section_box(found, 2, range(2, 4))[4:-3]
+    ['- [A](#a)', '  - **A1**', '- [B](#b)']
+  """
+  top, rest = levels.start, levels.stop - 1
+  parent = next(i for i in range(current, -1, -1) if found[i][1] <= top)
+  lines = []
+  for index, (_, level, text, slug) in enumerate(found):
+    if level not in levels:
+      continue
+    inside = index > parent and all(found[i][1] > top for i in range(parent + 1, index + 1))
+    if level == top or (inside and level <= rest):
+      item = f"**{text}**" if index == current else f"[{text}](#{slug})"
+      lines.append(f"{'  ' * (level - top)}- {item}")
+  return [SECTION_START, "<details>", "<summary>Contents</summary>", "", *lines, "", "</details>", END]
+
+
+def without_sections(lines: list[str]) -> list[str]:
+  """Remove the boxes that --sections added, with the blank line before each.
+
+  Args:
+    lines: The file's lines.
+
+  Returns:
+    The lines without section boxes.
+
+  Examples:
+    >>> without_sections(["## A", "", SECTION_START, "x", END, "", "text"])
+    ['## A', '', 'text']
+  """
+  out: list[str] = []
+  index = 0
+  while index < len(lines):
+    if lines[index] == SECTION_START and END in lines[index:]:
+      if out and not out[-1]:
+        out.pop()
+      index = lines.index(END, index) + 1
+      continue
+    out.append(lines[index])
+    index += 1
+  return out
+
+
+def with_sections(lines: list[str], levels: range) -> list[str]:
+  """Add a box under every heading at the given levels, except where a full list already is.
+
+  Args:
+    lines: The file's lines, without section boxes.
+    levels: Heading levels that get a box, and that the boxes list.
+
+  Returns:
+    The lines with a box after each of those headings.
+
+  Examples:
+    >>> out = with_sections(["# T", "## A", "", "text", "## B", "", "text"], range(2, 4))
+    >>> [line for line in out if line.startswith(("#", "- "))]
+    ['# T', '## A', '- **A**', '- [B](#b)', '## B', '- [A](#a)', '- **B**']
+  """
+  found = headings(lines)
+  full = {number for number, line in enumerate(lines) if START_RE.match(line.strip())}
+  boxes = {}
+  for index, (number, level, _, _) in enumerate(found):
+    following = found[index + 1][0] if index + 1 < len(found) else len(lines)
+    if level in levels and not any(number < start < following for start in full):
+      boxes[number] = section_box(found, index, levels)
+  out: list[str] = []
+  for number, line in enumerate(lines):
+    out.append(line)
+    if number in boxes:
+      out += ["", *boxes[number]]
+  return out
 
 
 def on_github() -> bool:
@@ -270,6 +361,7 @@ def main() -> int:
   parser.add_argument("--if-github", action="store_true", help="do nothing unless the repo is on GitHub")
   parser.add_argument("--restore", action="store_true", help="turn generated lists back into [TOC] or [[_TOC_]]")
   parser.add_argument("--details", action="store_true", help="put the list in a collapsible box")
+  parser.add_argument("--sections", action="store_true", help="also put a small box under every heading")
   parser.add_argument("--min-level", type=int, default=2, help="highest heading level to list, default 2 (##)")
   parser.add_argument("--max-level", type=int, default=3, help="lowest heading level to list, default 3 (###)")
   args = parser.parse_args()
@@ -279,7 +371,7 @@ def main() -> int:
   changed = []
   for path in args.files:
     old = path.read_text(encoding="utf-8")
-    new = update(old, levels, restore=args.restore, details=args.details)
+    new = update(old, levels, restore=args.restore, details=args.details, sections=args.sections)
     if new != old:
       changed.append(path)
       if not args.check:

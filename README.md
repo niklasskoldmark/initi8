@@ -38,6 +38,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
   - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
   - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
@@ -58,6 +59,30 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 
 ## Stack
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- **Stack**
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 | Role | Tool | What it does | Links |
 |------|------|--------------|-------|
 | Create and update | **cookiecutter** | Creates a new project by copying this template and filling in your answers, like the project name. | [Home](https://www.cookiecutter.io) · [Docs](https://cookiecutter.readthedocs.io) · [GitHub](https://github.com/cookiecutter/cookiecutter) |
@@ -77,7 +102,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 | Automation | **pre-commit** | Runs the checks on your machine every time you commit. Stops the commit if one fails. | [Home](https://pre-commit.com) · [GitHub](https://github.com/pre-commit/pre-commit) |
 |  | **GitHub Actions** | Runs the workflows in `.github/workflows/` on GitHub: CI, security, template updates, publishing and optional integration tests. | [Docs](https://docs.github.com/actions) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub#GitHub_Actions) |
 |  | **Dependabot** | Opens a pull request every week when a package or a GitHub Action is outdated. | [Docs](https://docs.github.com/code-security/dependabot) · [GitHub](https://github.com/dependabot/dependabot-core) · [Wikipedia: software bot](https://en.wikipedia.org/wiki/Software_bot) |
-|  | **Markdown TOC** | Turns `[TOC]` or `[[_TOC_]]` in a Markdown file into a table of contents, on GitHub only. A pre-commit hook and a workflow keep it up to date. See [Table of contents](#table-of-contents). | [Wikipedia: table of contents](https://en.wikipedia.org/wiki/Table_of_contents) |
+|  | **Markdown TOC** | Turns `[TOC]` or `[[_TOC_]]` in a Markdown file into a table of contents, on GitHub only, with a small Contents box under every heading. A pre-commit hook and a workflow keep it up to date. See [Table of contents](#table-of-contents). | [Wikipedia: table of contents](https://en.wikipedia.org/wiki/Table_of_contents) |
 | Release | **bump-my-version** | Raises the version number in pyproject.toml and `__init__.py`, commits and tags it. | [Docs](https://callowayproject.github.io/bump-my-version/) · [GitHub](https://github.com/callowayproject/bump-my-version) · [Wikipedia: software versioning](https://en.wikipedia.org/wiki/Software_versioning) |
 |  | **git-cliff** | Writes `CHANGELOG.md` from the commit messages. | [Home](https://git-cliff.org) · [GitHub](https://github.com/orhun/git-cliff) · [Wikipedia: changelog](https://en.wikipedia.org/wiki/Changelog) |
 |  | **PyPI** | The Python Package Index. Where `pip install` gets packages. The Publish workflow uploads releases there. | [Home](https://pypi.org) · [Docs](https://docs.pypi.org) · [Wikipedia](https://en.wikipedia.org/wiki/Python_Package_Index) |
@@ -85,6 +110,35 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 |  | **Mermaid** | Draws the diagrams in this README from text. GitHub shows them as pictures. | [Docs](https://mermaid.js.org) · [GitHub](https://github.com/mermaid-js/mermaid) · [Wikipedia](https://en.wikipedia.org/wiki/Mermaid_(software)) |
 
 ## How it fits together
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- **How it fits together**
+  - [The layers](#the-layers)
+  - [Which file configures which tool](#which-file-configures-which-tool)
+  - [A project's lifetime](#a-projects-lifetime)
+  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
+  - [How template updates reach a project](#how-template-updates-reach-a-project)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 New to this kind of setup? Start here. The diagrams go from the big picture to the details.
 
@@ -95,6 +149,35 @@ The diagrams use three kinds of boxes:
 - **Green, six-sided:** a service that runs on GitHub or PyPI.
 
 ### The layers
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+  - **The layers**
+  - [Which file configures which tool](#which-file-configures-which-tool)
+  - [A project's lifetime](#a-projects-lifetime)
+  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
+  - [How template updates reach a project](#how-template-updates-reach-a-project)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 A generated project involves four places.
 The **template** is where it comes from.
@@ -171,6 +254,35 @@ Read it from the top:
 
 ### Which file configures which tool
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+  - [The layers](#the-layers)
+  - **Which file configures which tool**
+  - [A project's lifetime](#a-projects-lifetime)
+  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
+  - [How template updates reach a project](#how-template-updates-reach-a-project)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 Most tools read their settings from `pyproject.toml`.
 To change how a tool behaves, look there first.
 The rest have their own small files.
@@ -201,6 +313,35 @@ flowchart LR
 ```
 
 ### A project's lifetime
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+  - [The layers](#the-layers)
+  - [Which file configures which tool](#which-file-configures-which-tool)
+  - **A project's lifetime**
+  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
+  - [How template updates reach a project](#how-template-updates-reach-a-project)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 This is the loop you go through while working on a project.
 The dotted arrows are changes that come to you as pull requests.
@@ -236,6 +377,35 @@ flowchart TB
 - Step 6 happens when you want to publish a new version.
 
 ### What happens on a commit and a push
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+  - [The layers](#the-layers)
+  - [Which file configures which tool](#which-file-configures-which-tool)
+  - [A project's lifetime](#a-projects-lifetime)
+  - **What happens on a commit and a push**
+  - [How template updates reach a project](#how-template-updates-reach-a-project)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 The same checks run twice: on your machine before a commit, and on GitHub after a push.
 The local run catches problems early. The GitHub run makes sure nothing slips past, even with `git commit --no-verify`.
@@ -276,6 +446,35 @@ sequenceDiagram
 
 ### How template updates reach a project
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+  - [The layers](#the-layers)
+  - [Which file configures which tool](#which-file-configures-which-tool)
+  - [A project's lifetime](#a-projects-lifetime)
+  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
+  - **How template updates reach a project**
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 ```mermaid
 sequenceDiagram
   participant T as initi8 (template)
@@ -305,7 +504,61 @@ The section [Staying in sync with the template](#staying-in-sync-with-the-templa
 
 ## Usage
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- **Usage**
+  - [Create a new project](#create-a-new-project)
+  - [Variables](#variables)
+  - [First-time setup after generation](#first-time-setup-after-generation)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 ### Create a new project
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+  - **Create a new project**
+  - [Variables](#variables)
+  - [First-time setup after generation](#first-time-setup-after-generation)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 ```bash
 # with cruft (recommended — tracks template updates)
@@ -316,6 +569,33 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
 ```
 
 ### Variables
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+  - [Create a new project](#create-a-new-project)
+  - **Variables**
+  - [First-time setup after generation](#first-time-setup-after-generation)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 | Variable                | Default               | Description                                                      |
 |-------------------------|-----------------------|------------------------------------------------------------------|
@@ -333,6 +613,33 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
 | `copilot_commit_messages` | `true`              | Instructions for Copilot's commit messages. See [Commit messages](#commit-messages) |
 
 ### First-time setup after generation
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+  - [Create a new project](#create-a-new-project)
+  - [Variables](#variables)
+  - **First-time setup after generation**
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 ```bash
 cd <project_slug>
@@ -358,6 +665,36 @@ Find the folder with `git config --show-origin --get-all core.hooksPath`.
 
 ## Checks in a generated project
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- **Checks in a generated project**
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 Every check runs in two places.
 pre-commit runs it on your machine before each commit.
 CI runs it on GitHub for every push and pull request to `main`.
@@ -377,6 +714,36 @@ Run all of them by hand with `uv run pre-commit run --all-files`.
 
 ### Docstrings
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - **Docstrings**
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 Docstrings use the Google style, with `Args:`, `Returns:`, `Raises:` and `Examples:` sections.
 ruff checks that the sections match the code.
 A function that returns something needs `Returns:`.
@@ -384,11 +751,71 @@ A function that raises needs `Raises:`.
 
 ### Doctests
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - **Doctests**
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 The `Examples:` sections in docstrings run as tests.
 pytest imports every module under `src/` to find them.
 If a module needs an optional dependency that isn't installed, add its path to `collect_ignore` in `conftest.py`.
 
 ### Coverage floor
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - **Coverage floor**
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 pytest fails when total coverage is under 80%.
 The number is `fail_under` in `[tool.coverage.report]` in pyproject.toml.
@@ -398,6 +825,36 @@ Doctests count too, so a high number doesn't prove the important code is tested.
 
 ### Secret scanning
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - **Secret scanning**
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 gitleaks looks for tokens, keys and passwords.
 The pre-commit hook checks the files you are about to commit.
 CI scans the full git history, so a secret committed with `--no-verify` is still found.
@@ -405,6 +862,36 @@ The first commit builds gitleaks from source. pre-commit downloads Go for it if 
 If gitleaks stops a commit, remove the secret from the file. Don't commit it and remove it later. It stays in the history.
 
 ### Workflow security
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - **Workflow security**
+  - [Dependabot](#dependabot)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 zizmor checks the GitHub Actions workflows for unsafe patterns.
 Locally the pre-commit hook runs it. In CI the official [zizmor-action](https://github.com/zizmorcore/zizmor-action) runs it in a job of its own.
@@ -418,6 +905,36 @@ The template follows its advice:
 
 ### Dependabot
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - **Dependabot**
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 Dependabot opens weekly PRs for outdated GitHub Actions and packages in `uv.lock`.
 It waits 7 days after a release before suggesting it.
 A hijacked release is usually found and pulled within that time.
@@ -429,6 +946,30 @@ Then update `GITLEAKS_VERSION` and `GITLEAKS_SHA256` in `ci.yml` to match.
 The checksum is in `gitleaks_<version>_checksums.txt` on the gitleaks release page.
 
 ## Private folder
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- **Private folder**
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 `private/` is your own space in the project.
 Only `private/README.md` is committed. Everything else in the folder stays out of git, including subfolders.
@@ -446,6 +987,30 @@ VS Code runs a script in its own folder, so output files land next to it, not in
 It only exists on your machine, so put conclusions that matter to others in the repo.
 
 ## Integration tests
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- **Integration tests**
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 With `use_integration_tests=true`, `tests/integration` holds tests that call real services.
 Plain `pytest` skips the folder.
@@ -469,6 +1034,30 @@ RUN_INTEGRATION_TESTS=1 uv run pytest tests/integration --no-cov
 
 ## Spell checking
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- **Spell checking**
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 `cspell.config.yaml` holds the languages and the project's own words.
 VS Code underlines unknown words when the Code Spell Checker extension is installed.
 
@@ -480,6 +1069,30 @@ With `spell_languages=en,sv`, the project also gets:
 Use it for projects with Swedish APIs, field names or documentation.
 
 ## License
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- **License**
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 The `license` choice decides three things:
 
@@ -506,6 +1119,30 @@ This table is a summary, not legal advice. For work code, check your organizatio
 
 ## Table of contents
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- **Table of contents**
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 GitHub doesn't render `[TOC]` or `[[_TOC_]]`. GitLab, Bitbucket and others do.
 So on GitHub, `.github/scripts/markdown_toc.py` turns the tag into a list of links to the headings:
 
@@ -530,11 +1167,42 @@ Good to know:
 
 This README uses it too: its Contents list is generated.
 
-Every tag in a file is expanded, so you can put one under any heading you like.
-Each one is a collapsed Contents box, so a reader far down the page can open it without scrolling back to the top.
-A tag at the end of a heading moves to its own line under the heading, and the list goes there. `--restore` keeps it on that line.
+Every heading in a file with a tag also gets a small collapsed **Contents** box.
+Open it to see the main sections, and the subsections of the one you are in, with your place in bold.
+So a reader far down the page can jump anywhere without scrolling back to the top.
+That is `--sections`, on in the hook and the workflow. A README can't have a list that floats beside the text, so this is the closest thing.
+
+Good to know about the boxes:
+
+- They are rebuilt from the headings on every run, like the main list. Remove the tag and they disappear.
+- They make the raw file much longer. On the rendered page each box is one line until it is opened.
+- You can still put extra tags under headings for a full list there. A tag at the end of a heading, like `## Usage [TOC]`, moves to its own line under the heading.
 
 ## Commit messages
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- **Commit messages**
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 git-cliff builds `CHANGELOG.md` from the commit messages, so they follow [Conventional Commits](https://www.conventionalcommits.org): `feat: ...`, `fix: ...`, `docs: ...` and so on.
 
@@ -550,6 +1218,31 @@ Change them there if your project wants another style.
 It needs a GitHub Copilot subscription and the Copilot Chat extension, which VS Code recommends.
 
 ## Release workflow
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- **Release workflow**
+  - [PyPI trusted publishing setup](#pypi-trusted-publishing-setup)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 ```bash
 # bump version
@@ -569,6 +1262,31 @@ gh release create v0.1.1 --generate-notes
 
 ### PyPI trusted publishing setup
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+  - **PyPI trusted publishing setup**
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 In your PyPI project settings, add a trusted publisher:
 - Owner:        `<github_username>`
 - Repository:   `<project_slug>`
@@ -579,11 +1297,63 @@ No API tokens needed.
 
 ## Staying in sync with the template
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- **Staying in sync with the template**
+  - [Automatically, every week](#automatically-every-week)
+  - [By hand](#by-hand)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 A project created with cruft has a `.cruft.json`.
 It records the template's URL, the initi8 commit the project is on, and your answers to the variables.
 cruft compares that commit with the newest one in initi8, and turns the difference into a change in your project.
 
 ### Automatically, every week
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+  - **Automatically, every week**
+  - [By hand](#by-hand)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 The **Template update** workflow (`.github/workflows/template-update.yml`) runs every Monday.
 If initi8 has changed, it runs `cruft update` on the branch `template-update`, opens a pull request and starts CI on it.
@@ -601,6 +1371,32 @@ Good to know:
 - The workflow is new and hasn't had its first real run yet. Watch its first pull request closely.
 
 ### By hand
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+  - [Automatically, every week](#automatically-every-week)
+  - **By hand**
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 ```bash
 git switch -c template-update
@@ -631,24 +1427,245 @@ Good to know:
 
 ## What's new
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- **What's new**
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
 
+### 2026-12-02 — Contents box under every heading
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — Contents box under every heading**
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- With a `[TOC]` tag in a file, every `##` and `###` heading also gets a small collapsed Contents box: the main sections, and the subsections of the current one. See [Table of contents](#table-of-contents).
+- This README uses it. The per-heading lists added earlier are gone, since every heading now has a box.
+
 ### 2026-12-02 — zizmor-action
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - **2026-12-02 — zizmor-action**
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 - CI runs zizmor through the official [zizmor-action](https://github.com/zizmorcore/zizmor-action) instead of our own step. Findings show up in the Security tab on public repos. See [Workflow security](#workflow-security).
 - The pre-commit hook still runs zizmor locally.
 
 ### 2026-12-02 — tags at the end of headings
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - **2026-12-02 — tags at the end of headings**
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 - `## Usage [TOC]` works too: the list goes right under the heading, and the tag leaves the heading. Before, the tag became part of the heading's name.
 
 ### 2026-12-02 — table of contents
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - **2026-12-02 — table of contents**
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 - **Markdown TOC**: `[TOC]` or `[[_TOC_]]` becomes a table of contents on GitHub, kept up to date by a pre-commit hook and a workflow. See [Table of contents](#table-of-contents).
 - This README has a generated Contents list.
 
 ### 2026-12-02 — license choice
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - **2026-12-02 — license choice**
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 - **`license`** is now a choice of seven licenses, each with a one-line explanation in the prompt. See [License](#license).
 - Fixed: the project always got the MIT text, whatever the answer was. Now `LICENSE` holds the chosen license.
@@ -659,10 +1676,82 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 
 ### 2026-12-02 — Copilot commit messages
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - **2026-12-02 — Copilot commit messages**
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 - New option **`copilot_commit_messages`**. See [Commit messages](#commit-messages).
 - README: more Wikipedia links in the stack table. Tools without their own article link to the concept, like linting for ruff.
 
 ### 2026-12-02 — template updates and diagrams
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - **2026-12-02 — template updates and diagrams**
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 - **Template update workflow**: every Monday it checks initi8 for changes and opens a pull request with them. See [Staying in sync with the template](#staying-in-sync-with-the-template).
 - CI can also be started by hand or by another workflow (`workflow_dispatch`).
@@ -673,10 +1762,82 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 
 ### 2026-12-02 — private folder
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - **2026-12-02 — private folder**
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 - **`private/`** for one-off scripts and notes. Only its README is committed. See [Private folder](#private-folder).
 - **VS Code runs a script in its own folder**, so output files land next to the script.
 
 ### 2026-12-02 — checks and security
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - **2026-12-02 — checks and security**
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 - **ty** type checks in CI and pre-commit.
 - **gitleaks** scans for secrets. Staged files on commit, full history in CI.
@@ -689,9 +1850,81 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 
 ### 2026-12-02 — Swedish spell checking
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - **2026-12-02 — Swedish spell checking**
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 - New option **`spell_languages`**. See [Spell checking](#spell-checking).
 
 ### 2026-12-02 — Python 3.11, docstrings, doctests, Dependabot
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - **2026-12-02 — Python 3.11, docstrings, doctests, Dependabot**
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 - **Python 3.11+**. On 3.10, uv kept vulnerable versions of filelock and wcmatch, and pip-audit failed.
 - **GitHub Actions v7**, and CI installs all extras.
@@ -705,6 +1938,42 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 
 ### 2026-12-01 — fixes
 
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - **2026-12-01 — fixes**
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
 - pyproject.toml is rendered. It was copied with the `{{ }}` placeholders left in.
 - `pytest-cov` added. `addopts` used `--cov` without it.
 - New variable **`class_name`**. The class was named after the slug, which isn't a valid class name with `-`.
@@ -712,6 +1981,31 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - The template's `.ruff.toml` is removed from generated projects. It turned linting off.
 
 ## TODO
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details>
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- **TODO**
+  - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
 
 Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 
@@ -737,29 +2031,15 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 
 ### Notes on the bigger ideas
 
-<!-- TOC start: generated from [TOC]. Edit the headings, not this list. -->
+<!-- TOC section: generated. Edit the headings, not this list. -->
 <details>
 <summary>Contents</summary>
 
 - [Contents](#contents)
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
-  - [The layers](#the-layers)
-  - [Which file configures which tool](#which-file-configures-which-tool)
-  - [A project's lifetime](#a-projects-lifetime)
-  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
-  - [How template updates reach a project](#how-template-updates-reach-a-project)
 - [Usage](#usage)
-  - [Create a new project](#create-a-new-project)
-  - [Variables](#variables)
-  - [First-time setup after generation](#first-time-setup-after-generation)
 - [Checks in a generated project](#checks-in-a-generated-project)
-  - [Docstrings](#docstrings)
-  - [Doctests](#doctests)
-  - [Coverage floor](#coverage-floor)
-  - [Secret scanning](#secret-scanning)
-  - [Workflow security](#workflow-security)
-  - [Dependabot](#dependabot)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -767,23 +2047,10 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 - [Table of contents](#table-of-contents)
 - [Commit messages](#commit-messages)
 - [Release workflow](#release-workflow)
-  - [PyPI trusted publishing setup](#pypi-trusted-publishing-setup)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
-  - [Automatically, every week](#automatically-every-week)
-  - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
-  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
-  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
-  - [2026-12-02 — license choice](#2026-12-02--license-choice)
-  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
-  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
-  - [2026-12-02 — private folder](#2026-12-02--private-folder)
-  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
-  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
-  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
-  - [2026-12-01 — fixes](#2026-12-01--fixes)
 - [TODO](#todo)
+  - **Notes on the bigger ideas**
 - [Maintaining this template](#maintaining-this-template)
 
 </details>
@@ -791,59 +2058,6 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 
 
 #### Project sizes
-
-<!-- TOC start: generated from [TOC]. Edit the headings, not this list. -->
-<details>
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-  - [The layers](#the-layers)
-  - [Which file configures which tool](#which-file-configures-which-tool)
-  - [A project's lifetime](#a-projects-lifetime)
-  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
-  - [How template updates reach a project](#how-template-updates-reach-a-project)
-- [Usage](#usage)
-  - [Create a new project](#create-a-new-project)
-  - [Variables](#variables)
-  - [First-time setup after generation](#first-time-setup-after-generation)
-- [Checks in a generated project](#checks-in-a-generated-project)
-  - [Docstrings](#docstrings)
-  - [Doctests](#doctests)
-  - [Coverage floor](#coverage-floor)
-  - [Secret scanning](#secret-scanning)
-  - [Workflow security](#workflow-security)
-  - [Dependabot](#dependabot)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-  - [PyPI trusted publishing setup](#pypi-trusted-publishing-setup)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-  - [Automatically, every week](#automatically-every-week)
-  - [By hand](#by-hand)
-- [What's new](#whats-new)
-  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
-  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
-  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
-  - [2026-12-02 — license choice](#2026-12-02--license-choice)
-  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
-  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
-  - [2026-12-02 — private folder](#2026-12-02--private-folder)
-  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
-  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
-  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
-  - [2026-12-01 — fixes](#2026-12-01--fixes)
-- [TODO](#todo)
-  - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
 
 
 One choice that decides the structure, not the quality bar.
@@ -857,59 +2071,6 @@ The post-gen hook already removes files for options that are off. The sizes woul
 
 #### Growing a project
 
-<!-- TOC start: generated from [TOC]. Edit the headings, not this list. -->
-<details>
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-  - [The layers](#the-layers)
-  - [Which file configures which tool](#which-file-configures-which-tool)
-  - [A project's lifetime](#a-projects-lifetime)
-  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
-  - [How template updates reach a project](#how-template-updates-reach-a-project)
-- [Usage](#usage)
-  - [Create a new project](#create-a-new-project)
-  - [Variables](#variables)
-  - [First-time setup after generation](#first-time-setup-after-generation)
-- [Checks in a generated project](#checks-in-a-generated-project)
-  - [Docstrings](#docstrings)
-  - [Doctests](#doctests)
-  - [Coverage floor](#coverage-floor)
-  - [Secret scanning](#secret-scanning)
-  - [Workflow security](#workflow-security)
-  - [Dependabot](#dependabot)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-  - [PyPI trusted publishing setup](#pypi-trusted-publishing-setup)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-  - [Automatically, every week](#automatically-every-week)
-  - [By hand](#by-hand)
-- [What's new](#whats-new)
-  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
-  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
-  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
-  - [2026-12-02 — license choice](#2026-12-02--license-choice)
-  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
-  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
-  - [2026-12-02 — private folder](#2026-12-02--private-folder)
-  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
-  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
-  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
-  - [2026-12-01 — fixes](#2026-12-01--fixes)
-- [TODO](#todo)
-  - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
 
 cruft can already do half of this.
 `uvx cruft update --variables-to-update '{"project_size": "medium"}'` renders the template with the new answer, so the new structure's files arrive as a normal template update.
@@ -918,59 +2079,6 @@ That part needs a migration script per step, for example `simple → medium`, th
 Each script would be tested in initi8's own CI, on a generated project of the smaller size.
 
 #### Shared environment
-
-<!-- TOC start: generated from [TOC]. Edit the headings, not this list. -->
-<details>
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-  - [The layers](#the-layers)
-  - [Which file configures which tool](#which-file-configures-which-tool)
-  - [A project's lifetime](#a-projects-lifetime)
-  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
-  - [How template updates reach a project](#how-template-updates-reach-a-project)
-- [Usage](#usage)
-  - [Create a new project](#create-a-new-project)
-  - [Variables](#variables)
-  - [First-time setup after generation](#first-time-setup-after-generation)
-- [Checks in a generated project](#checks-in-a-generated-project)
-  - [Docstrings](#docstrings)
-  - [Doctests](#doctests)
-  - [Coverage floor](#coverage-floor)
-  - [Secret scanning](#secret-scanning)
-  - [Workflow security](#workflow-security)
-  - [Dependabot](#dependabot)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-  - [PyPI trusted publishing setup](#pypi-trusted-publishing-setup)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-  - [Automatically, every week](#automatically-every-week)
-  - [By hand](#by-hand)
-- [What's new](#whats-new)
-  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
-  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
-  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
-  - [2026-12-02 — license choice](#2026-12-02--license-choice)
-  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
-  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
-  - [2026-12-02 — private folder](#2026-12-02--private-folder)
-  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
-  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
-  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
-  - [2026-12-01 — fixes](#2026-12-01--fixes)
-- [TODO](#todo)
-  - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
 
 
 Development, CI and deployment all need an environment: an OS, Python, uv and system libraries.
@@ -1011,59 +2119,6 @@ Watch out for:
 
 #### Deployment
 
-<!-- TOC start: generated from [TOC]. Edit the headings, not this list. -->
-<details>
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-  - [The layers](#the-layers)
-  - [Which file configures which tool](#which-file-configures-which-tool)
-  - [A project's lifetime](#a-projects-lifetime)
-  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
-  - [How template updates reach a project](#how-template-updates-reach-a-project)
-- [Usage](#usage)
-  - [Create a new project](#create-a-new-project)
-  - [Variables](#variables)
-  - [First-time setup after generation](#first-time-setup-after-generation)
-- [Checks in a generated project](#checks-in-a-generated-project)
-  - [Docstrings](#docstrings)
-  - [Doctests](#doctests)
-  - [Coverage floor](#coverage-floor)
-  - [Secret scanning](#secret-scanning)
-  - [Workflow security](#workflow-security)
-  - [Dependabot](#dependabot)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-  - [PyPI trusted publishing setup](#pypi-trusted-publishing-setup)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-  - [Automatically, every week](#automatically-every-week)
-  - [By hand](#by-hand)
-- [What's new](#whats-new)
-  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
-  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
-  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
-  - [2026-12-02 — license choice](#2026-12-02--license-choice)
-  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
-  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
-  - [2026-12-02 — private folder](#2026-12-02--private-folder)
-  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
-  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
-  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
-  - [2026-12-01 — fixes](#2026-12-01--fixes)
-- [TODO](#todo)
-  - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
 
 Deployment files solve different layers. Most projects need only the first one or two.
 
@@ -1087,59 +2142,6 @@ This fits best together with the FastAPI service option, since a service is what
 The `runtime` stage in [Shared environment](#shared-environment) is the image that gets deployed.
 
 #### Other platforms
-
-<!-- TOC start: generated from [TOC]. Edit the headings, not this list. -->
-<details>
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-  - [The layers](#the-layers)
-  - [Which file configures which tool](#which-file-configures-which-tool)
-  - [A project's lifetime](#a-projects-lifetime)
-  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
-  - [How template updates reach a project](#how-template-updates-reach-a-project)
-- [Usage](#usage)
-  - [Create a new project](#create-a-new-project)
-  - [Variables](#variables)
-  - [First-time setup after generation](#first-time-setup-after-generation)
-- [Checks in a generated project](#checks-in-a-generated-project)
-  - [Docstrings](#docstrings)
-  - [Doctests](#doctests)
-  - [Coverage floor](#coverage-floor)
-  - [Secret scanning](#secret-scanning)
-  - [Workflow security](#workflow-security)
-  - [Dependabot](#dependabot)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-  - [PyPI trusted publishing setup](#pypi-trusted-publishing-setup)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-  - [Automatically, every week](#automatically-every-week)
-  - [By hand](#by-hand)
-- [What's new](#whats-new)
-  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
-  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
-  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
-  - [2026-12-02 — license choice](#2026-12-02--license-choice)
-  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
-  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
-  - [2026-12-02 — private folder](#2026-12-02--private-folder)
-  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
-  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
-  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
-  - [2026-12-01 — fixes](#2026-12-01--fixes)
-- [TODO](#todo)
-  - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
 
 
 No single format covers CI, pull requests, issues, labels and wikis on every platform.
@@ -1166,29 +2168,15 @@ Suggested order:
 
 ## Maintaining this template
 
-<!-- TOC start: generated from [TOC]. Edit the headings, not this list. -->
+<!-- TOC section: generated. Edit the headings, not this list. -->
 <details>
 <summary>Contents</summary>
 
 - [Contents](#contents)
 - [Stack](#stack)
 - [How it fits together](#how-it-fits-together)
-  - [The layers](#the-layers)
-  - [Which file configures which tool](#which-file-configures-which-tool)
-  - [A project's lifetime](#a-projects-lifetime)
-  - [What happens on a commit and a push](#what-happens-on-a-commit-and-a-push)
-  - [How template updates reach a project](#how-template-updates-reach-a-project)
 - [Usage](#usage)
-  - [Create a new project](#create-a-new-project)
-  - [Variables](#variables)
-  - [First-time setup after generation](#first-time-setup-after-generation)
 - [Checks in a generated project](#checks-in-a-generated-project)
-  - [Docstrings](#docstrings)
-  - [Doctests](#doctests)
-  - [Coverage floor](#coverage-floor)
-  - [Secret scanning](#secret-scanning)
-  - [Workflow security](#workflow-security)
-  - [Dependabot](#dependabot)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1196,24 +2184,10 @@ Suggested order:
 - [Table of contents](#table-of-contents)
 - [Commit messages](#commit-messages)
 - [Release workflow](#release-workflow)
-  - [PyPI trusted publishing setup](#pypi-trusted-publishing-setup)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
-  - [Automatically, every week](#automatically-every-week)
-  - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
-  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
-  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
-  - [2026-12-02 — license choice](#2026-12-02--license-choice)
-  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
-  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
-  - [2026-12-02 — private folder](#2026-12-02--private-folder)
-  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
-  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
-  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
-  - [2026-12-01 — fixes](#2026-12-01--fixes)
 - [TODO](#todo)
-  - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
+- **Maintaining this template**
 
 </details>
 <!-- TOC end -->

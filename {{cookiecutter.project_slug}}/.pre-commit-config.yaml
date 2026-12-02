@@ -29,7 +29,7 @@ repos:
 
       - id: markdown-toc
         name: markdown table of contents
-        entry: uv run python .github/scripts/markdown_toc.py --if-github --details
+        entry: uv run python .github/scripts/markdown_toc.py --if-github --details --sections
         language: system
         files: \.md$
 
