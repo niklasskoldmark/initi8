@@ -27,6 +27,7 @@ LICENSES = {
 OPTIONAL = ["mkdocs.yml", "docs", ".github/workflows/docs.yml", "tests/integration", ".github/workflows/integration.yml"]
 OPTIONAL += [".github/scripts/markdown_toc.py", ".github/workflows/markdown-toc.yml"]
 OPTIONAL += [".ruff.toml", "licenses", ".devcontainer"]
+OPTIONAL += ["src/mypackage/settings.py", "tests/test_settings.py", ".env.example"]
 PYTHON_CLASSIFIER = "Programming Language :: Python :: 3."
 
 
@@ -79,7 +80,7 @@ def test_names(generate, slug, package, class_name):
 
 
 def test_nothing_left_unrendered(generate):
-  project = generate(use_mkdocs="true", use_integration_tests="true", markdown_toc="true", use_devcontainer="true")
+  project = generate(use_mkdocs="true", use_integration_tests="true", markdown_toc="true", use_devcontainer="true", use_settings="true")
   for path in project.rglob("*"):
     if path.is_file() and path.name != ".cruft.json":
       assert "cookiecutter." not in path.read_text(encoding="utf-8"), path
@@ -163,6 +164,27 @@ def test_architecture_md(generate):
   assert "`src/my_tool/core.py`" in architecture
   assert 'ext{{"external services"}}:::service' in architecture
   assert "Read `ARCHITECTURE.md` before you start." in (project / "AGENTS.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_settings_read_secrets_from_outside_the_project(generate, enabled):
+  project = generate(project_slug="my-tool", use_settings=str(enabled).lower())
+  assert (project / "src" / "my_tool" / "settings.py").is_file() is enabled
+  assert (project / "tests" / "test_settings.py").is_file() is enabled
+  assert (project / ".env.example").is_file() is enabled
+  dependencies = pyproject(project)["project"]["dependencies"]
+  assert ("pydantic-settings>=2.10" in dependencies) is enabled
+  assert ("keyring>=25" in dependencies) is enabled
+  if enabled:
+    settings = (project / "src" / "my_tool" / "settings.py").read_text(encoding="utf-8")
+    assert 'env_prefix="MY_TOOL_"' in settings
+    assert 'SERVICE = "my-tool"' in settings
+
+
+def test_env_files_stay_out_of_git(generate):
+  ignored = (generate() / ".gitignore").read_text(encoding="utf-8").splitlines()
+  assert ".env" in ignored
+  assert "!.env.example" in ignored
 
 
 def test_template_readme_keeps_the_tag():

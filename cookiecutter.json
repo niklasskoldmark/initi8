@@ -34,6 +34,10 @@
     "false",
     "true"
   ],
+  "use_settings": [
+    "false",
+    "true"
+  ],
   "_python_newest": "3.15",
   "_copy_without_render": [],
   "__prompts__": {
@@ -59,6 +63,11 @@
       "__prompt__": "A dev container: VS Code and Codespaces open the project in Docker, with uv and every tool in place",
       "false": "No",
       "true": "Yes: .devcontainer/ with a Dockerfile and devcontainer.json"
+    },
+    "use_settings": {
+      "__prompt__": "Settings and secrets: a Settings class that reads secrets from outside the project folder",
+      "false": "No",
+      "true": "Yes: settings.py with pydantic-settings and keyring, and .env.example"
     },
     "license": {
       "__prompt__": "License. Which to pick: https://github.com/niklasskoldmark/initi8#license",

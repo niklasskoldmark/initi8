@@ -103,7 +103,7 @@ Files that came from the template merge on every update. A change to them here c
 
 **Never:**
 
-- Never put secrets in the repo, in examples or in tests. Use obviously fake values.
+- Never put secrets in the repo, in `.env`, in examples or in tests. Use obviously fake values. Secrets live outside the project folder: the keychain, `~/.config/{{cookiecutter.project_slug}}/`, or a password manager.
 - Never commit `.DS_Store`, `._*`, `Thumbs.db` or other system files.
 - Never use `pull_request_target` in a workflow.
 

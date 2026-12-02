@@ -33,6 +33,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -45,6 +46,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
   - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
@@ -71,6 +73,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -98,6 +101,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 |  | **httpx** (convention) | The HTTP client to use, instead of requests. ruff stops `import requests`. Not installed: add it with `uv add httpx` when the project needs HTTP. See [Conventions](#conventions). | [Docs](https://www.python-httpx.org) · [GitHub](https://github.com/encode/httpx) |
 |  | **SQLModel** (convention) | For data the project stores in a database. One class is the table, the validation and the API schema. Not installed until a project needs it. | [Docs](https://sqlmodel.tiangolo.com) · [GitHub](https://github.com/fastapi/sqlmodel) · [Wikipedia: ORM](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) |
 |  | **Pydantic** (convention) | For data at the edges: API payloads and files the project reads. pydantic-settings for configuration from the environment and `.env`. | [Docs](https://docs.pydantic.dev) · [GitHub](https://github.com/pydantic/pydantic) · [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) |
+|  | **pydantic-settings** and **keyring** (optional) | Read settings and secrets from outside the project folder: environment variables, a file in `~/.config/`, or the system's keychain. With `use_settings=true`. See [Secrets](#secrets). | [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) · [keyring](https://github.com/jaraco/keyring) · [Wikipedia: keychain](https://en.wikipedia.org/wiki/Keychain_(software)) |
 |  | **EditorConfig** | Tells any editor the basic file rules: 2-space indent, UTF-8, a newline at the end. VS Code reads it with the EditorConfig extension. JetBrains and many others read it by themselves. | [Home](https://editorconfig.org) · [GitHub](https://github.com/editorconfig/editorconfig) · [Wikipedia](https://en.wikipedia.org/wiki/EditorConfig) |
 |  | **cSpell** | Spell checks code and comments in VS Code. English, or English and Swedish. | [Home](https://cspell.org) · [GitHub](https://github.com/streetsidesoftware/cspell) |
 |  | **AGENTS.md** and **ARCHITECTURE.md** | `AGENTS.md` tells coding assistants how to work: the commands, the code style, what a finished change includes, and what never to do. Claude Code, Codex, Copilot, Cursor and most others read it by themselves. `ARCHITECTURE.md` gives them, and you, the overview: purpose, parts, flows and decisions. See [Coding assistants](#coding-assistants). | [AGENTS.md](https://agents.md) · [GitHub](https://github.com/agentsmd/agents.md) · [ARCHITECTURE.md](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) |
@@ -137,6 +141,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -177,6 +182,7 @@ The diagrams that show how the parts work together are in [ARCHITECTURE.md](ARCH
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -209,6 +215,7 @@ The diagrams that show how the parts work together are in [ARCHITECTURE.md](ARCH
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -252,6 +259,7 @@ The template only ships an empty starting changelog, and git-cliff writes the re
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -284,6 +292,7 @@ The template only ships an empty starting changelog, and git-cliff writes the re
 | `copilot_commit_messages` | `true`              | Instructions for Copilot's commit messages. See [Commit messages](#commit-messages) |
 | `markdown_toc`          | `false`               | `true` adds the table of contents script, its hook and workflow, and a `[TOC]` in the README. See [Table of contents](#table-of-contents) |
 | `use_devcontainer`      | `false`               | `true` adds `.devcontainer/`, so VS Code and Codespaces open the project in Docker. See [Dev container](#dev-container) |
+| `use_settings`          | `false`               | `true` adds `settings.py`: settings and secrets read from outside the project folder. See [Secrets](#secrets) |
 
 A pre-generation hook checks the answers before any file is written:
 
@@ -303,6 +312,7 @@ default_context:
   spell_languages: "en,sv"
   markdown_toc: "true"
   use_devcontainer: "true"
+  use_settings: "true"
 ```
 
 The template keeps neutral defaults for everyone else. You still see every question, with your answers filled in. `--no-input` takes them as they are.
@@ -324,6 +334,7 @@ The template keeps neutral defaults for everyone else. You still see every quest
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -389,6 +400,7 @@ Find the folder with `git config --show-origin --get-all core.hooksPath`.
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -421,15 +433,18 @@ mypackage/
 │       ├── __init__.py     the public API and __version__
 │       ├── core.py         the main code
 │       ├── helpers.py      scratch space while the structure takes shape
+│       ├── settings.py     optional: settings and secrets from outside the project
 │       └── py.typed
 ├── tests/
 │   ├── test_core.py        one test file per module
 │   ├── test_init.py
+│   ├── test_settings.py    optional, with settings.py
 │   └── integration/        optional
 ├── docs/                   optional, with mkdocs
 ├── private/                your own files, kept out of git
 ├── scripts/                check, ship, release and template-update, with a README.md
 ├── .devcontainer/          optional: Dockerfile, devcontainer.json, post-create.sh
+├── .env.example            optional: setting names for .env, never secrets
 └── .github/, .vscode/ and the other tool settings
 ```
 
@@ -473,6 +488,7 @@ Its advice on code still holds: avoid circular imports, hidden coupling and glob
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -546,6 +562,7 @@ Run all of them by hand with `uv run pre-commit run --all-files`, or with `scrip
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -606,6 +623,7 @@ A project that really needs a banned package removes its line there, or adds `# 
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -655,6 +673,7 @@ A function that raises needs `Raises:`.
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -703,6 +722,7 @@ If a module needs an optional dependency that isn't installed, add its path to `
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -753,6 +773,7 @@ Doctests count too, so a high number doesn't prove the important code is tested.
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -803,6 +824,7 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -857,6 +879,7 @@ The template follows its advice:
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -915,6 +938,7 @@ A CI step fails the Dependabot PR until the two versions match, and says what to
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -967,6 +991,7 @@ Fix by adding or removing the dependency, with `uv add` or `uv remove`. For a fa
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1019,6 +1044,7 @@ For every repo on your Mac, including ones not made from initi8, also list them 
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1070,6 +1096,7 @@ GitHub offers it for public repos only. In a private repo, the people who can se
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1144,6 +1171,7 @@ To fix a bad message:
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1199,6 +1227,7 @@ A broken package then fails on the push that broke it, not at the release.
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1251,6 +1280,7 @@ When a new Python version comes out, change it there. The next template update a
   - [Editor settings](#editor-settings)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1300,6 +1330,7 @@ hatchling puts it in the wheel by itself.
   - **Editor settings**
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1333,6 +1364,7 @@ Markdown keeps trailing spaces, since two spaces at the end of a line are a line
 - [Checks in a generated project](#checks-in-a-generated-project)
 - **Dev container**
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1388,6 +1420,7 @@ uvx cruft update --variables-to-update '{"use_devcontainer": "true"}'
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - **Coding assistants**
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1433,6 +1466,86 @@ The template's part of the file updates with the template. Add what's specific t
 
 initi8 has its own `AGENTS.md` at the root, for work on the template. Its checklist is longer: options, the CI matrix, the shared script copies, every diagram, and the release notes. Things that fall behind quietly, because no check fails when they're missing.
 
+## Secrets
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- **Secrets**
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+Keys, tokens, passwords and certificates live **outside the project folder**. A coding assistant can read anything inside it, whatever the ignore files and instructions say. Outside is the only place it can't reach by accident. In the dev container, it can't reach it at all.
+
+`.env` in the project holds only names, URLs and paths. It's kept out of git anyway. `.env.example` is the shared starting point.
+
+With `use_settings=true`, a project gets `src/<package_name>/settings.py`: a `Settings` class built on [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/). Each setting comes from the first place that has it:
+
+```mermaid
+flowchart LR
+  init("1. Settings(...)<br>in tests"):::tool
+  env("2. environment variables<br>MY_PACKAGE_API_TOKEN"):::tool
+  dotenv[".env<br>3. names, URLs, paths"]:::file
+  files["~/.config/my-package/secrets/<br>4. one file per setting"]:::file
+  chain{{"5. the system's keychain<br>through keyring"}}:::service
+  settings("Settings"):::tool
+
+  init --> settings
+  env --> settings
+  dotenv --> settings
+  files --> settings
+  chain --> settings
+
+  classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
+  classDef file fill:#fef9c3,stroke:#a16207,color:#0b1220
+  classDef service fill:#dcfce7,stroke:#15803d,color:#0b1220
+```
+
+A secret is typed `SecretStr`, so it shows as `**********` in logs and error messages. Call `.get_secret_value()` where it's used.
+
+To store a secret in the keychain, which keyring reads on macOS, Windows and Linux:
+
+```bash
+uvx keyring set my-package api_token
+```
+
+**Other password managers and secret stores.** There are three ways in, from no code to a little:
+
+| The store | How it connects | Code to change |
+|-----------|-----------------|----------------|
+| Can start a program with secrets as environment variables: 1Password (`op run`), Bitwarden (`bws run`), Doppler, Infisical, sops | `op run --env-file .env -- uv run <your command>`. In `.env`, a value can then be a reference, like `op://vault/item/field`, which `op run` swaps for the secret | None |
+| Has a keyring backend | Install the backend package. keyring finds it by itself | None |
+| Neither, or a cloud store | A source class next to `KeyringSource` in `settings.py`, added in `settings_customise_sources`. pydantic-settings already has sources for AWS Secrets Manager, Azure Key Vault and Google Secret Manager | A few lines |
+
+The tests never touch your real keychain or secret files. They replace both, and check the order of the sources.
+
+To add it to an existing project:
+
+```bash
+uvx cruft update --variables-to-update '{"use_settings": "true"}'
+```
+
 ## Private folder
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1447,6 +1560,7 @@ initi8 has its own `AGENTS.md` at the root, for work on the template. Its checkl
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - **Private folder**
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1491,6 +1605,7 @@ It only exists on your machine, so put conclusions that matter to others in the 
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - **Integration tests**
 - [Spell checking](#spell-checking)
@@ -1540,6 +1655,7 @@ RUN_INTEGRATION_TESTS=1 uv run pytest tests/integration --no-cov
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - **Spell checking**
@@ -1579,6 +1695,7 @@ Use it for projects with Swedish APIs, field names or documentation.
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1623,6 +1740,7 @@ This table is a summary, not legal advice. For work code, check your organizatio
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1691,6 +1809,7 @@ Good to know about the boxes:
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1733,6 +1852,7 @@ It needs a GitHub Copilot subscription and the Copilot Chat extension, which VS 
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1786,6 +1906,7 @@ The release commit is a `chore`, so it passes the commit message check and doesn
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1824,6 +1945,7 @@ No API tokens needed.
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1859,6 +1981,7 @@ cruft compares that commit with the newest one in initi8, and turns the differen
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -1939,6 +2062,7 @@ Good to know:
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2010,6 +2134,7 @@ Good to know:
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2019,6 +2144,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
   - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
@@ -2032,6 +2158,50 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
+  - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
+  - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Secrets outside the project folder
+
+- New option `use_settings`, off by default. `true` adds `src/<package>/settings.py`: a `Settings` class that reads each setting from the first place that has it. Environment variables, `.env`, a file in `~/.config/<project>/secrets/`, or the system's keychain through keyring. See [Secrets](#secrets).
+- Secrets are `SecretStr`, so they never show in logs. Tests replace the keychain and the secret files, and check the order.
+- Other password managers connect without code if they can start a program with environment variables, like `op run` or `bws run`, or if they have a keyring backend. Otherwise a small source class in `settings.py`.
+- Every project's `.gitignore` now keeps `.env` and `.env.*` out of git, except `.env.example`.
+- `AGENTS.md`: never put secrets in `.env`. They live outside the project folder.
+
+Existing projects: the update adds the `.env` lines to `.gitignore`. Check that a `.env` you meant to commit isn't one. To get the settings: `uvx cruft update --variables-to-update '{"use_settings": "true"}'`.
+
 ### v0.31.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2046,6 +2216,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2055,6 +2226,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.31.0 — 2026-12-02**
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
   - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
@@ -2086,6 +2258,7 @@ Existing projects: nothing changes.
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2095,6 +2268,7 @@ Existing projects: nothing changes.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - **v0.30.0 — 2026-12-02**
   - [v0.29.0 — 2026-12-02](#v0290--2026-12-02)
@@ -2129,6 +2303,7 @@ Existing projects: the update changes `AGENTS.md`, `ARCHITECTURE.md` and `wait_f
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2138,6 +2313,7 @@ Existing projects: the update changes `AGENTS.md`, `ARCHITECTURE.md` and `wait_f
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.31.0 — 2026-12-02](#v0310--2026-12-02)
   - [v0.30.0 — 2026-12-02](#v0300--2026-12-02)
   - **v0.29.0 — 2026-12-02**
@@ -2177,6 +2353,7 @@ Changes from before the first release are in [before-v0.19.0.md](docs/releases/b
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2208,6 +2385,7 @@ The ideas for later, with priority and effort, are in [ROADMAP.md](ROADMAP.md). 
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2262,6 +2440,7 @@ When you change the template, `AGENTS.md` at the root has the checklist. Coding 
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2305,6 +2484,7 @@ Generated projects get `check.sh`, `ship.sh`, their own `release.sh`, and `templ
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)
@@ -2404,6 +2584,7 @@ Release when a set of changes is done and CI is green, not after every commit.
 - [Checks in a generated project](#checks-in-a-generated-project)
 - [Dev container](#dev-container)
 - [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
 - [Spell checking](#spell-checking)

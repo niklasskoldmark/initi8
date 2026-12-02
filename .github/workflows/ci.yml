@@ -254,7 +254,7 @@ jobs:
           - name: defaults
             context: '{"project_slug": "updated"}'
           - name: everything on
-            context: '{"project_slug": "updated", "license": "Apache-2.0", "use_mkdocs": "true", "use_integration_tests": "true", "spell_languages": "en,sv", "copilot_commit_messages": "false", "markdown_toc": "true", "use_devcontainer": "true"}'
+            context: '{"project_slug": "updated", "license": "Apache-2.0", "use_mkdocs": "true", "use_integration_tests": "true", "spell_languages": "en,sv", "copilot_commit_messages": "false", "markdown_toc": "true", "use_devcontainer": "true", "use_settings": "true"}'
 
     env:
       CONTEXT: ${{ matrix.context }}
@@ -329,7 +329,7 @@ jobs:
             options: ""
           - name: everything on
             python: "3.15"
-            options: "license=Apache-2.0 use_mkdocs=true use_integration_tests=true spell_languages=en,sv copilot_commit_messages=false markdown_toc=true use_devcontainer=true"
+            options: "license=Apache-2.0 use_mkdocs=true use_integration_tests=true spell_languages=en,sv copilot_commit_messages=false markdown_toc=true use_devcontainer=true use_settings=true"
           - name: internal
             python: "3.12"
             options: "license=Proprietary use_integration_tests=true spell_languages=en,sv"
@@ -339,7 +339,7 @@ jobs:
           - name: EUPL, hyphenated name, Python 3.13 and up
             python: "3.14"
             slug: my-generated
-            options: "license=EUPL-1.2 copilot_commit_messages=false python_requires=>=3.13"
+            options: "license=EUPL-1.2 copilot_commit_messages=false python_requires=>=3.13 use_settings=true"
 
     env:
       SLUG: ${{ matrix.slug || 'generated' }}

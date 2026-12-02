@@ -104,6 +104,15 @@ else:
   dependabot_path.write_text(dependabot[: dependabot.index('\n  - package-ecosystem: "docker"')], encoding="utf-8")
 
 # ------------------------------------------------------------------------------
+# Settings and secrets — the Settings class, its tests and .env.example only when chosen.
+# The dependencies are in pyproject.toml's template, since it already has Jinja.
+# ------------------------------------------------------------------------------
+if "{{cookiecutter.use_settings}}" != "true":  # noqa: PLR0133  rendered by cookiecutter
+  (ROOT / "src" / "{{cookiecutter.package_name}}" / "settings.py").unlink()
+  (ROOT / "tests" / "test_settings.py").unlink()
+  (ROOT / ".env.example").unlink()
+
+# ------------------------------------------------------------------------------
 # License — keep the chosen text as LICENSE, drop the others.
 # ------------------------------------------------------------------------------
 LICENSES = ROOT / "licenses"

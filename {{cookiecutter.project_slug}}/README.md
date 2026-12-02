@@ -50,6 +50,17 @@ The choices this project makes once, so they don't need deciding again. ruff enf
 - **Data at the edges:** Pydantic for API payloads and files you read. pydantic-settings for configuration from the environment and `.env`.
 - **Small internal values:** dataclasses, when nothing is stored or validated.
 
+{% if cookiecutter.use_settings == "true" -%}
+## Configuration
+
+Settings and secrets come from outside the project folder. Each one is taken from the first place that has it: an environment variable, `.env`, a file in `~/.config/{{cookiecutter.project_slug}}/secrets/`, or the system's keychain. `.env` holds only names, URLs and paths. See `src/{{cookiecutter.package_name}}/settings.py`.
+
+```bash
+cp .env.example .env
+uvx keyring set {{cookiecutter.project_slug}} api_token
+```
+
+{% endif -%}
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).

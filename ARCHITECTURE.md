@@ -124,6 +124,7 @@ flowchart LR
   cj[".cruft.json"]:::file --> cruft("cruft"):::tool
   wfs[".github/workflows/"]:::file --> actions{{"GitHub Actions"}}:::service
   dpb[".github/dependabot.yml"]:::file --> dep{{"Dependabot"}}:::service
+  envf[".env and ~/.config/<br>names here, secrets outside"]:::file --> sets("settings.py<br>optional"):::tool
   dcj[".devcontainer/"]:::file --> devc{{"Docker, VS Code<br>and Codespaces"}}:::service
   agm["AGENTS.md<br>ARCHITECTURE.md"]:::file --> agents("coding assistants:<br>Claude Code, Codex, Copilot, Cursor"):::tool
   scr["scripts/"]:::file --> steps("check, ship, release,<br>template update"):::tool
@@ -302,6 +303,7 @@ flowchart LR
 - **Release notes as files in the repo.** GitHub Releases aren't part of git. A clone or a move to another host keeps the files and the tags.
 - **A GitHub App or a token for template updates.** GitHub's built-in token can't change workflow files, and most template updates do.
 - **No Jinja in YAML that Dependabot reads.** Dependabot can't parse it. The post-generation hook cuts optional parts out instead.
+- **Secrets outside the project folder.** Coding assistants can read the whole project, ignore files or not. Settings come from environment variables, `~/.config/` and the keychain, through pydantic-settings and keyring, instead of code of our own.
 - **One script, two copies.** Scripts a project also needs are copied into the template. CI checks that the copies match.
 
 ## Lessons learned

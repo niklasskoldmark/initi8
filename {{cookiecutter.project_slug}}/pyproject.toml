@@ -34,7 +34,15 @@ classifiers = [
   "Private :: Do Not Upload",
 {%- endif %}
 ]
+{%- if cookiecutter.use_settings == "true" %}
+dependencies = [
+  "keyring>=25",
+  "pydantic>=2.11",
+  "pydantic-settings>=2.10",
+]
+{%- else %}
 dependencies = []
+{%- endif %}
 
 [project.urls]
 Homepage = "https://github.com/{{cookiecutter.github_username}}/{{cookiecutter.project_slug}}"

@@ -13,6 +13,11 @@ build/
 .venv/
 .uv/
 
+# Local settings. Only names, URLs and paths belong in .env, but it stays local. .env.example is the shared starting point.
+.env
+.env.*
+!.env.example
+
 # ruff
 .ruff_cache/
 
