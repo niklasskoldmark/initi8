@@ -3,7 +3,7 @@ name: CI
 # Checks initi8 itself, with the same tools it gives its projects.
 # changes:   sorts the changed files into documentation, workflows and code. The slow jobs only run for code.
 # lint:      ruff, ty and pytest on the hooks, scripts and tests. The shared scripts match the template's copies. shellcheck.
-# diagrams:  renders every Mermaid diagram in the README.
+# diagrams:  renders every Mermaid diagram in the README, ARCHITECTURE.md and ROADMAP.md.
 # security:  gitleaks on all of git history.
 # commits:   every new commit message, and the pull request title, are Conventional Commits.
 # zizmor:    initi8's own workflows, when a workflow changed.
@@ -127,7 +127,9 @@ jobs:
           MERMAID_CLI_VERSION: "11.16.0"
         run: |
           echo '{"args": ["--no-sandbox"]}' > "$RUNNER_TEMP/puppeteer.json"
-          npx --yes "@mermaid-js/mermaid-cli@$MERMAID_CLI_VERSION" --quiet --input README.md --output "$RUNNER_TEMP/README.md" --puppeteerConfigFile "$RUNNER_TEMP/puppeteer.json"
+          for file in README.md ARCHITECTURE.md ROADMAP.md; do
+            npx --yes "@mermaid-js/mermaid-cli@$MERMAID_CLI_VERSION" --quiet --input "$file" --output "$RUNNER_TEMP/$file" --puppeteerConfigFile "$RUNNER_TEMP/puppeteer.json"
+          done
 
   security:
     runs-on: ubuntu-latest

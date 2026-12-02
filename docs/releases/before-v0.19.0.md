@@ -55,7 +55,7 @@ What changed in initi8 before the first tagged release, v0.19.0. Newest first.
 - CI tests Python 3.14 and 3.15 too. See [Python versions](../../README.md#python-versions).
 - The package ships `py.typed`. Other projects' type checkers now use its type hints. See [Typed package](../../README.md#typed-package).
 - `.editorconfig` gives every editor 2-space indent and the other basics. See [Editor settings](../../README.md#editor-settings).
-- From a review of the stack: action pinning and docstring rules were already covered. A task runner and optional test tools went to [TODO](../../README.md#todo).
+- From a review of the stack: action pinning and docstring rules were already covered. A task runner and optional test tools went to [TODO](../../ROADMAP.md#ideas).
 
 ## 2026-12-02 — CI for initi8 itself
 
@@ -67,12 +67,12 @@ What changed in initi8 before the first tagged release, v0.19.0. Newest first.
 
 ## 2026-12-02 — mirror checklist
 
-- TODO note: how to mark the old host as a read-only mirror when the template moves. Git has no setting for a repo's home, so the platform settings and the README say it. See [Moving between hosts](../../README.md#moving-between-hosts).
+- TODO note: how to mark the old host as a read-only mirror when the template moves. Git has no setting for a repo's home, so the platform settings and the README say it. See [Moving between hosts](../../ROADMAP.md#moving-between-hosts).
 
 ## 2026-12-02 — publishing ideas
 
-- TODO: a publishing skeleton where every target ships switched off, project types, registries, marketplaces and app stores. See [Publishing targets](../../README.md#publishing-targets) and [Project types](../../README.md#project-types).
-- TODO: moving the template and its projects between Git hosts. See [Moving between hosts](../../README.md#moving-between-hosts).
+- TODO: a publishing skeleton where every target ships switched off, project types, registries, marketplaces and app stores. See [Publishing targets](../../ROADMAP.md#publishing-targets) and [Project types](../../ROADMAP.md#project-types).
+- TODO: moving the template and its projects between Git hosts. See [Moving between hosts](../../ROADMAP.md#moving-between-hosts).
 
 ## 2026-12-02 — one Contents box open at a time
 
@@ -117,7 +117,7 @@ What changed in initi8 before the first tagged release, v0.19.0. Newest first.
 - CI can also be started by hand or by another workflow (`workflow_dispatch`).
 - README: [How it fits together](../../README.md#how-it-fits-together), with diagrams of the layers, the configuration files, a project's lifetime, commit and push, and template updates.
 - README: the stack table explains each tool in plain words and links to its home page, docs, GitHub and Wikipedia. cookiecutter is now listed.
-- README: a note for global `core.hooksPath`, and a [TODO](../../README.md#todo) list.
+- README: a note for global `core.hooksPath`, and a [TODO](../../ROADMAP.md#ideas) list.
 - Removed an extra blank line in `ci.yml` and `publish.yml`.
 
 ## 2026-12-02 — private folder

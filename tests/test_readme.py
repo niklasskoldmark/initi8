@@ -36,6 +36,21 @@ def test_links_in_release_files():
         assert (path.parent / target).exists(), f"{path.name}: {link}"
 
 
+@pytest.mark.parametrize("name", ["README.md", "ARCHITECTURE.md", "ROADMAP.md", "AGENTS.md"])
+def test_links_between_the_docs(toc, name):
+  """Every link to a heading, in the same file or another one, has that heading."""
+  text = (ROOT / name).read_text(encoding="utf-8")
+  for link in LINK.findall(text):
+    if link.startswith(("http://", "https://", "mailto:")):
+      continue
+    target, _, anchor = link.partition("#")
+    path = ROOT / (target or name)
+    assert path.exists(), f"{name}: {link}"
+    if anchor and path.suffix == ".md":
+      slugs = {slug for _number, _level, _text, slug in toc.headings(path.read_text(encoding="utf-8").split("\n"))}
+      assert anchor in slugs, f"{name}: {link}"
+
+
 def test_links_to_files():
   local = {link.split("#")[0] for link in LINK.findall(README) if not link.startswith(("#", "http://", "https://", "mailto:"))}
   missing = {link for link in local if not (ROOT / link).exists()}

@@ -161,6 +161,7 @@ def test_architecture_md(generate):
   assert "What my-tool is made of" in architecture
   assert "Looks things up" in architecture
   assert "`src/my_tool/core.py`" in architecture
+  assert 'ext{{"external services"}}:::service' in architecture
   assert "Read `ARCHITECTURE.md` before you start." in (project / "AGENTS.md").read_text(encoding="utf-8")
 
 

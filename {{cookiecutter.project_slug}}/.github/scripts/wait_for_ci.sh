@@ -11,7 +11,7 @@ echo "Waiting for the $workflow run of ${commit:0:7}: $(git log -1 --format=%s)"
 run=""
 # GitHub usually starts a run within seconds. When Actions is busy, it can take minutes.
 for attempt in $(seq 1 150); do
-  if ! found=$(gh run list --workflow "$workflow" --limit 20 --json databaseId,headSha --jq "[.[] | select(.headSha == \"$commit\")][0].databaseId // empty" 2>&1); then
+  if ! found=$(gh run list --workflow "$workflow" --limit 20 --json databaseId,headSha,url --jq "[.[] | select(.headSha == \"$commit\")][0] | select(.) | \"\\(.databaseId) \\(.url)\"" 2>&1); then
     echo "gh run list failed: $found" >&2
     exit 1
   fi
@@ -29,5 +29,8 @@ if [ -z "$run" ]; then
   echo "If it never started, start it by hand. For release.yml: gh workflow run release.yml -f tag=<the tag>" >&2
   exit 1
 fi
-echo "Found run $run: $(gh run view "$run" --json url --jq .url)"
+# The URL comes from the same list. Asking for it separately can fail for a run GitHub has only just created.
+url="${run#* }"
+run="${run%% *}"
+echo "Found run $run: $url"
 gh run watch "$run" --exit-status --compact

@@ -46,7 +46,7 @@ The README's Conventions section lists the choices already made: httpx for HTTP,
 
 These rules come from mistakes coding assistants often make. Follow them even when another way looks smarter.
 
-**Know the project first.** Read `ARCHITECTURE.md` before you start. It says what the project does, its parts, and the decisions behind them. The task tells you what to change. That file tells you what the change has to fit into.
+**Know the project first.** Read `ARCHITECTURE.md` before you start. It says what the project does, its parts, the decisions behind them, and the lessons learned so far. The task tells you what to change. That file tells you what the change has to fit into.
 
 **Fit in.** Before you write, read the code next to where the change goes. Use its names, its structure and its patterns. A new function looks like its neighbours. A new file is named like the files beside it.
 
@@ -55,6 +55,8 @@ These rules come from mistakes coding assistants often make. Follow them even wh
 **One way to do each thing.** Before you write a function, search for one that already does it, and extend that one. When new code replaces old code, delete the old code and move every caller over, in the same change. Never leave a `_v2`, a `new_` or a near copy next to the original.
 
 **Tests record what was asked.** Every behavior a task asks for gets a test. Name the test after the behavior, like `test_rejects_a_hyphen_in_the_package_name`. When you change a function, read its tests first. They hold what earlier tasks required of it. Never delete or weaken a test to make a change pass. If a requirement really changed, ask first, then update the test in the same change.
+
+**Turn a mistake into a guard.** When something passed the checks but broke later, add a test or a check that would have caught it. If no test can, add a line under Lessons learned in `ARCHITECTURE.md`: what went wrong, and what to do instead.
 
 **Readable over clever.** This code runs scripts and integrations, not a search engine. Spend some CPU to make it easy to read:
 
