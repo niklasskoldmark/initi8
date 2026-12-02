@@ -6,6 +6,20 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.20.0] - 2026-12-02
+
+### Added
+
+- Deptry, system file guard, SECURITY.md, optional markdown_toc
+
+### Fixed
+
+- Keep the template README's [TOC], and ignore ~/.cookiecutterrc in tests
+
+### Documentation
+
+- Update table of contents
+
 ## [0.19.0] - 2026-12-02
 
 ### Added
