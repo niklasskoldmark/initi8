@@ -166,6 +166,9 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
+".github/scripts/*" = [
+  "INP001",   # standalone scripts, not a package
+]
 "conftest.py" = [
   "INP001",   # pytest's root conftest, not part of a package
 ]

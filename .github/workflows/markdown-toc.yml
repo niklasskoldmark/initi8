@@ -1,0 +1,38 @@
+name: Markdown TOC
+
+# Expands [TOC] and [[_TOC_]] in Markdown files into a table of contents, and keeps it up to date.
+# Runs on every push to main that changes a .md file, so edits on GitHub's website are covered too.
+# If main only accepts pull requests, this push fails. Then rely on the pre-commit hook instead.
+on:
+  push:
+    branches: [main]
+    paths: ["**.md"]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  toc:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # commit the updated table of contents
+
+    steps:
+      # The job pushes a commit, so checkout keeps its token.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1  # zizmor: ignore[artipacked]
+        with:
+          persist-credentials: true
+
+      # Plain python3: the script only uses the standard library.
+      # A commit pushed with this token doesn't start workflows again, so there is no loop.
+      - name: Update tables of contents
+        run: |
+          git ls-files -z "*.md" | xargs -0 python3 .github/scripts/markdown_toc.py --details
+          if git diff --quiet; then
+            echo "Every table of contents is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "docs: update table of contents"
+          git push

@@ -27,6 +27,12 @@ repos:
         pass_filenames: false
         files: ^\.github/
 
+      - id: markdown-toc
+        name: markdown table of contents
+        entry: uv run python .github/scripts/markdown_toc.py --if-github --details
+        language: system
+        files: \.md$
+
       - id: pytest
         name: pytest
         entry: uv run pytest --tb=short -q
