@@ -2,6 +2,7 @@
 
 GitLab, Bitbucket and others render these tags themselves. GitHub doesn't.
 This script replaces a tag on its own line with a list of links to the headings.
+A tag at the end of a heading, like "## Usage [TOC]", works too: the list goes right under that heading.
 The list sits between two comments. Later runs rewrite only what is between them, so the list never grows.
 The start comment remembers the tag, so --restore can turn the list back into it, for example before moving to GitLab.
 
@@ -164,6 +165,33 @@ def wrap(items: list[str], *, details: bool) -> list[str]:
   return ["<details>", "<summary>Contents</summary>", "", *items, "", "</details>"] if details else items
 
 
+def split_heading_tags(lines: list[str]) -> list[str]:
+  """Move a tag at the end of a heading to a line of its own under the heading.
+
+  Args:
+    lines: The file's lines.
+
+  Returns:
+    The lines, with "## Usage [TOC]" turned into "## Usage", a blank line and "[TOC]".
+
+  Examples:
+    >>> split_heading_tags(["## Usage [TOC]", "text", "### Deep [[_TOC_]]", "## Plain"])
+    ['## Usage', '', '[TOC]', '', 'text', '### Deep', '', '[[_TOC_]]', '', '## Plain']
+  """
+  out: list[str] = []
+  fence = ""
+  for line in lines:
+    match = FENCE_RE.match(line)
+    if match and (not fence or match.group(1).startswith(fence)):
+      fence = "" if fence else match.group(1)[:3]
+    tag = next((marker for marker in MARKERS if line.rstrip().endswith(" " + marker)), None)
+    if not fence and tag and HEADING_RE.match(line):
+      out += [line.rstrip()[: -len(tag)].rstrip(), "", tag, ""]
+    else:
+      out.append(line)
+  return out
+
+
 def update(text: str, levels: range, *, restore: bool = False, details: bool = False) -> str:
   r"""Expand the tags, refresh the generated lists, or turn the lists back into tags.
 
@@ -192,7 +220,7 @@ def update(text: str, levels: range, *, restore: bool = False, details: bool = F
     >>> update(once, range(2, 4), restore=True)
     '# T\n\n[TOC]\n\n## A\n'
   """
-  lines = text.split("\n")
+  lines = split_heading_tags(text.split("\n"))
   out: list[str] = []
   fence = ""
   index = 0
