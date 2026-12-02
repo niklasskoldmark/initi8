@@ -70,3 +70,10 @@ if "{{cookiecutter.copilot_commit_messages}}" == "true":  # noqa: PLR0133  rende
   extensions = json.loads(extensions_path.read_text(encoding="utf-8"))
   extensions["recommendations"].append("github.copilot-chat")
   extensions_path.write_text(json.dumps(extensions, indent=2) + "\n", encoding="utf-8")
+
+# ------------------------------------------------------------------------------
+# License — keep the chosen text as LICENSE, drop the others.
+# ------------------------------------------------------------------------------
+LICENSES = ROOT / ".licenses"
+shutil.copyfile(LICENSES / "{{cookiecutter.license}}.txt", ROOT / "LICENSE")
+shutil.rmtree(LICENSES)

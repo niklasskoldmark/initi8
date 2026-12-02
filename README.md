@@ -124,6 +124,7 @@ flowchart LR
   pyp["pyproject.toml"]:::file
   pyp --> uv("uv"):::tool
   pyp --> hatch("hatchling"):::tool
+  lic["LICENSE"]:::file --> hatch
   pyp --> ruff("ruff"):::tool
   pyp --> ty("ty"):::tool
   pyp --> pytest("pytest and coverage"):::tool
@@ -266,7 +267,7 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
 | `github_username`       | `niklasskoldmark`     | GitHub username for URLs                                         |
 | `python_requires`       | `>=3.11`              | Minimum Python version                                           |
 | `initial_version`       | `0.1.0`               | Starting version                                                 |
-| `license`               | `MIT`                 | License                                                          |
+| `license`               | `MIT`                 | Which license the project gets. See [License](#license) |
 | `use_mkdocs`            | `false`               | Docs site with mkdocs-material, deployed to GitHub Pages         |
 | `use_integration_tests` | `false`               | `tests/integration` and a workflow that runs it with secrets     |
 | `spell_languages`       | `en`                  | `en,sv` adds the Swedish dictionary. See [Spell checking](#spell-checking) |
@@ -416,6 +417,31 @@ With `spell_languages=en,sv`, the project also gets:
 
 Use it for projects with Swedish APIs, field names or documentation.
 
+## License
+
+The `license` choice decides three things:
+
+- `LICENSE`: the full license text, from [choosealicense.com](https://choosealicense.com).
+- `license` in pyproject.toml: the license's SPDX id, which PyPI shows on the project page.
+- For Proprietary only: the classifier `Private :: Do Not Upload`, so PyPI rejects an upload made by mistake.
+
+From most to least permissive:
+
+| License | In short | Good for | Watch out for |
+|---------|----------|----------|---------------|
+| **MIT** | Do anything, keep the notice | Small libraries you want widely used | No explicit patent grant |
+| **Apache-2.0** | Like MIT, plus an explicit patent grant | Libraries companies will adopt | Longer. Changed files must be marked. Can't be combined with GPLv2-only code |
+| **BSD-3-Clause** | Like MIT, plus "don't use my name to promote yours" | Same as MIT | Little practical difference from MIT |
+| **MPL-2.0** | Changes to your files must stay open. Can be combined with closed code | Keeping your own code open without forcing it on users | Copyleft applies file by file |
+| **GPL-3.0-or-later** | Anything built on it and distributed must also be GPL | Making sure all derived work stays open | Many companies avoid GPL dependencies |
+| **EUPL-1.2** | The EU's copyleft license, legally valid in all EU languages | Public sector code in Sweden and the EU | Less known outside Europe |
+| **Proprietary** | All rights reserved | Internal tools that are not to be shared | A public repo is still readable, but can't be legally reused |
+
+Permissive licenses (MIT, Apache, BSD) let others close their changes.
+Copyleft licenses (MPL, GPL, EUPL) make others share their changes on the same terms.
+Not sure? [choosealicense.com](https://choosealicense.com) walks you through it.
+This table is a summary, not legal advice. For work code, check your organization's policy first.
+
 ## Commit messages
 
 git-cliff builds `CHANGELOG.md` from the commit messages, so they follow [Conventional Commits](https://www.conventionalcommits.org): `feat: ...`, `fix: ...`, `docs: ...` and so on.
@@ -515,6 +541,15 @@ Good to know:
 
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
+
+### 2026-12-02 — license choice
+
+- **`license`** is now a choice of seven licenses, each with a one-line explanation in the prompt. See [License](#license).
+- Fixed: the project always got the MIT text, whatever the answer was. Now `LICENSE` holds the chosen license.
+- pyproject.toml uses the SPDX license id (`license = "MIT"`) instead of a classifier. hatchling 1.27 or newer.
+- Proprietary projects can't be uploaded to PyPI by mistake.
+- MIT projects see no change in `LICENSE`.
+- README: `LICENSE` in the diagram of which file configures which tool, and a clearer checklist in [Maintaining this template](#maintaining-this-template).
 
 ### 2026-12-02 — Copilot commit messages
 
@@ -637,5 +672,10 @@ This is the biggest of the four. Start with the platform that is actually needed
 When you change the template:
 
 1. Generate a test project with each option on and off, and run `uv run pre-commit run --all-files` in it.
-2. Update this README. Describe new tools in [Stack](#stack), with links. Add them to the diagrams in [How it fits together](#how-it-fits-together). Describe new checks in [Checks](#checks-in-a-generated-project), and new options in [Variables](#variables).
+2. Update this README in the same change, not later:
+   - A new tool: a row in [Stack](#stack), with links to its home page, docs, GitHub and Wikipedia. If Wikipedia has no article on the tool, link the concept.
+   - A new tool, file or service: add it to the diagrams in [How it fits together](#how-it-fits-together), with the right shape.
+   - A new option: a row in [Variables](#variables), and a section that explains the choices.
+   - A new check: a row and a section in [Checks](#checks-in-a-generated-project).
 3. Add an entry at the top of [What's new](#whats-new). Say what changed and why.
+4. Render the diagrams to check them, for example at [mermaid.live](https://mermaid.live).

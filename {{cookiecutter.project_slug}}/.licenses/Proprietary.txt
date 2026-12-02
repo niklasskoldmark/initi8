@@ -1,0 +1,4 @@
+Copyright (c) {% now 'utc', '%Y' %} {{cookiecutter.author_name}}. All rights reserved.
+
+This software is proprietary and confidential.
+It may not be copied, modified, distributed or used without the written permission of the copyright holder.

@@ -6,7 +6,15 @@
   "github_username": "niklasskoldmark",
   "python_requires": ">=3.11",
   "initial_version": "0.1.0",
-  "license": "MIT",
+  "license": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "MPL-2.0",
+    "GPL-3.0-or-later",
+    "EUPL-1.2",
+    "Proprietary"
+  ],
   "use_mkdocs": "false",
   "use_integration_tests": "false",
   "spell_languages": [
@@ -28,6 +36,16 @@
       "__prompt__": "Copilot commit message instructions in VS Code",
       "true": "Yes: the sparkle button writes Conventional Commits with short bullets",
       "false": "No"
+    },
+    "license": {
+      "__prompt__": "License (see the License section in the initi8 README)",
+      "MIT": "MIT: do anything, keep the notice. Short and permissive",
+      "Apache-2.0": "Apache-2.0: like MIT, plus an explicit patent grant",
+      "BSD-3-Clause": "BSD-3-Clause: like MIT, plus no use of your name to promote theirs",
+      "MPL-2.0": "MPL-2.0: changes to your files stay open, can be combined with closed code",
+      "GPL-3.0-or-later": "GPL-3.0-or-later: anything built on it and distributed must also be GPL",
+      "EUPL-1.2": "EUPL-1.2: the EU's copyleft license, valid in all EU languages",
+      "Proprietary": "Proprietary: all rights reserved, for internal code. Blocks upload to PyPI"
     }
   }
 }
