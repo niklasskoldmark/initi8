@@ -1,0 +1,30 @@
+"""Tests for initi8's own README: tables of contents, links to headings and links to files."""
+
+import re
+
+from conftest import ROOT
+import pytest
+
+README = (ROOT / "README.md").read_text(encoding="utf-8")
+LEVELS = range(2, 4)
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+
+
+@pytest.fixture(scope="module")
+def anchors(toc):
+  return {slug for _number, _level, _text, slug in toc.headings(README.split("\n"))}
+
+
+def test_tables_of_contents_up_to_date(toc):
+  assert toc.update(README, LEVELS, details=True, sections=True) == README, "Run markdown_toc.py --details --sections README.md"
+
+
+def test_links_to_headings(anchors):
+  broken = {link for link in LINK.findall(README) if link.startswith("#") and link[1:] not in anchors}
+  assert not broken
+
+
+def test_links_to_files():
+  local = {link.split("#")[0] for link in LINK.findall(README) if not link.startswith(("#", "http://", "https://", "mailto:"))}
+  missing = {link for link in local if not (ROOT / link).exists()}
+  assert not missing

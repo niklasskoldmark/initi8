@@ -227,6 +227,7 @@ quote-style = "double"
 [dependency-groups]
 dev = [
   "bump-my-version>=0.32",
+  "deptry>=0.25",
   "git-cliff>=2.8",
   "pip-audit>=2.10",
   "pre-commit>=4.6",

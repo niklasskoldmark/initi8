@@ -73,6 +73,21 @@ if "{{cookiecutter.copilot_commit_messages}}" == "true":  # noqa: PLR0133  rende
   extensions_path.write_text(json.dumps(extensions, indent=2) + "\n", encoding="utf-8")
 
 # ------------------------------------------------------------------------------
+# Markdown TOC — the script, its workflow and its pre-commit hook only when chosen.
+# The hook is cut out here, so the template's .pre-commit-config.yaml stays valid YAML for Dependabot.
+# ------------------------------------------------------------------------------
+if "{{cookiecutter.markdown_toc}}" != "true":  # noqa: PLR0133  rendered by cookiecutter
+  config_path = ROOT / ".pre-commit-config.yaml"
+  config = config_path.read_text(encoding="utf-8")
+  hook = config[config.index("      - id: markdown-toc\n") :]
+  config_path.write_text(config.replace(hook[: hook.index("\n\n") + 2], ""), encoding="utf-8")
+  (ROOT / ".github" / "scripts" / "markdown_toc.py").unlink()
+  (ROOT / ".github" / "workflows" / "markdown-toc.yml").unlink()
+  scripts = ROOT / ".github" / "scripts"
+  if not any(scripts.iterdir()):
+    scripts.rmdir()
+
+# ------------------------------------------------------------------------------
 # License — keep the chosen text as LICENSE, drop the others.
 # ------------------------------------------------------------------------------
 LICENSES = ROOT / ".licenses"

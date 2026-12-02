@@ -27,6 +27,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - [Package check](#package-check)
   - [Python versions](#python-versions)
@@ -44,6 +47,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -119,13 +123,14 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 | Test | **pytest** | Runs the tests in `tests/` and the examples in docstrings (doctests). | [Home](https://pytest.org) · [Docs](https://docs.pytest.org) · [GitHub](https://github.com/pytest-dev/pytest) · [Wikipedia](https://en.wikipedia.org/wiki/Pytest) |
 |  | **pytest-cov** | Measures how much of the code the tests run (coverage). Fails under 80%. | [Docs](https://pytest-cov.readthedocs.io) · [GitHub](https://github.com/pytest-dev/pytest-cov) · [Wikipedia: code coverage](https://en.wikipedia.org/wiki/Code_coverage) |
 | Security | **pip-audit** | Checks the installed packages against a list of known vulnerabilities. | [GitHub](https://github.com/pypa/pip-audit) |
+|  | **deptry** | Checks that every package `src/` imports is declared in `pyproject.toml`, and that every declared package is used. See [Dependency check](#dependency-check). | [Docs](https://deptry.com) · [GitHub](https://github.com/fpgmaas/deptry) · [Wikipedia: dependency hell](https://en.wikipedia.org/wiki/Dependency_hell) |
 |  | **gitleaks** | Finds tokens, keys and passwords before they are committed, and in all of git history. | [Home](https://gitleaks.io) · [GitHub](https://github.com/gitleaks/gitleaks) |
 |  | **zizmor** | Finds unsafe patterns in the GitHub Actions workflows. In CI through the official zizmor-action, which shows findings in the Security tab. | [Docs](https://docs.zizmor.sh) · [GitHub](https://github.com/zizmorcore/zizmor) · [Action](https://github.com/zizmorcore/zizmor-action) |
 | Automation | **pre-commit** | Runs the checks on your machine every time you commit. Stops the commit if one fails. Also checks the commit message. | [Home](https://pre-commit.com) · [GitHub](https://github.com/pre-commit/pre-commit) |
 |  | **conventional-pre-commit** | Checks that a commit message follows Conventional Commits, like `feat: add a parser`. git-cliff needs that format. Runs as a pre-commit hook after you write the message, and in CI. See [Commit message check](#commit-message-check). | [GitHub](https://github.com/compilerla/conventional-pre-commit) · [Conventional Commits](https://www.conventionalcommits.org) |
 |  | **GitHub Actions** | Runs the workflows in `.github/workflows/` on GitHub: CI, security, template updates, publishing and optional integration tests. | [Docs](https://docs.github.com/actions) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub#GitHub_Actions) |
 |  | **Dependabot** | Opens a pull request every week when a package or a GitHub Action is outdated. | [Docs](https://docs.github.com/code-security/dependabot) · [GitHub](https://github.com/dependabot/dependabot-core) · [Wikipedia: software bot](https://en.wikipedia.org/wiki/Software_bot) |
-|  | **Markdown TOC** | Turns `[TOC]` or `[[_TOC_]]` in a Markdown file into a table of contents, on GitHub only, with a small Contents box under every heading. A pre-commit hook and a workflow keep it up to date. See [Table of contents](#table-of-contents). | [Wikipedia: table of contents](https://en.wikipedia.org/wiki/Table_of_contents) |
+|  | **Markdown TOC** (optional) | Turns `[TOC]` or `[[_TOC_]]` in a Markdown file into a table of contents, on GitHub only, with a small Contents box under every heading. A pre-commit hook and a workflow keep it up to date. With `markdown_toc=true`. See [Table of contents](#table-of-contents). | [Wikipedia: table of contents](https://en.wikipedia.org/wiki/Table_of_contents) |
 | Release | **bump-my-version** | Raises the version number in pyproject.toml and `__init__.py`, commits and tags it. | [Docs](https://callowayproject.github.io/bump-my-version/) · [GitHub](https://github.com/callowayproject/bump-my-version) · [Wikipedia: software versioning](https://en.wikipedia.org/wiki/Software_versioning) |
 |  | **twine** | Checks the built package's metadata the way PyPI does, like whether the README renders. CI runs it on every push with `uvx`, so it isn't a dev dependency. | [Docs](https://twine.readthedocs.io) · [GitHub](https://github.com/pypa/twine) |
 |  | **git-cliff** | Writes `CHANGELOG.md` from the commit messages. bump-my-version runs it, so the changelog is part of the release commit. | [Home](https://git-cliff.org) · [GitHub](https://github.com/orhun/git-cliff) · [Wikipedia: changelog](https://en.wikipedia.org/wiki/Changelog) |
@@ -325,6 +330,7 @@ flowchart LR
   pyp --> pytest("pytest and coverage"):::tool
   pyp --> bump("bump-my-version"):::tool
   pyp --> cliff("git-cliff"):::tool
+  pyp --> deptry("deptry"):::tool
 
   csp["cspell.config.yaml"]:::file --> cspell("cSpell"):::tool
   pcc[".pre-commit-config.yaml"]:::file --> pc("pre-commit"):::tool
@@ -454,6 +460,7 @@ sequenceDiagram
   PC->>PC: zizmor, if a workflow changed
   PC->>PC: pytest, with doctests and coverage
   PC->>PC: gitleaks on the staged files
+  PC->>PC: deptry, and no macOS or Windows system files
   PC->>PC: table of contents in .md files, on GitHub
   You->>PC: write the commit message
   PC->>PC: conventional-pre-commit on the message
@@ -657,6 +664,7 @@ The template only ships an empty starting changelog, and git-cliff writes the re
 | `use_integration_tests` | `false`               | `tests/integration` and a workflow that runs it with secrets     |
 | `spell_languages`       | `en`                  | `en,sv` adds the Swedish dictionary. See [Spell checking](#spell-checking) |
 | `copilot_commit_messages` | `true`              | Instructions for Copilot's commit messages. See [Commit messages](#commit-messages) |
+| `markdown_toc`          | `false`               | `true` adds the table of contents script, its hook and workflow, and a `[TOC]` in the README. See [Table of contents](#table-of-contents) |
 
 A pre-generation hook checks the answers before any file is written:
 
@@ -666,6 +674,18 @@ A pre-generation hook checks the answers before any file is written:
 - `python_requires` has the form `>=3.N`, from 3.11 to the newest version initi8 knows.
 
 A bad answer stops with a message that says what to change.
+
+**Your own defaults.** cookiecutter and cruft read `~/.cookiecutterrc` on your machine. Answers there replace the template's defaults, for every project you create:
+
+```yaml
+default_context:
+  author_name: "Your Name"
+  github_username: "yourname"
+  spell_languages: "en,sv"
+  markdown_toc: "true"
+```
+
+The template keeps neutral defaults for everyone else. You still see every question, with your answers filled in. `--no-input` takes them as they are.
 
 ### First-time setup after generation
 
@@ -707,6 +727,8 @@ git commit -m "chore: initial project from initi8 template"
 ```
 
 Install the recommended VS Code extensions when VS Code asks. They are listed in `.vscode/extensions.json`.
+
+For a public repo, turn on private vulnerability reporting, so the link in `SECURITY.md` works: Settings → Advanced Security → **Private vulnerability reporting**. See [Security policy](#security-policy).
 
 If `pre-commit install` says "Cowardly refusing to install hooks with `core.hooksPath` set", your git sends all repos to one global hooks folder.
 Instead of installing, let the global `pre-commit` hook hand over to the project's checks. Put this at the top of it:
@@ -766,6 +788,7 @@ mypackage/
 ├── uv.lock                 exact versions, written by uv
 ├── README.md
 ├── LICENSE
+├── SECURITY.md             how to report a vulnerability privately
 ├── CHANGELOG.md            written by git-cliff
 ├── src/
 │   └── mypackage/          package_name: my-package becomes my_package here
@@ -811,6 +834,9 @@ Its advice on code still holds: avoid circular imports, hidden coupling and glob
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - [Package check](#package-check)
   - [Python versions](#python-versions)
@@ -845,6 +871,8 @@ A new push to the same branch cancels the CI run that is still going.
 | Vulnerabilities  | `uv run pip-audit`                      | A dependency has a known vulnerability. CI only                   |
 | Secrets          | gitleaks                                | A token, key or password is in the commit                         |
 | Workflows        | `uv run zizmor --offline .github`       | A workflow has an unsafe pattern                                  |
+| Dependencies     | `uv run deptry src`                     | An import isn't declared in `pyproject.toml`, or a declared package isn't used |
+| System files     | pre-commit hook `forbid-os-files`       | A `.DS_Store`, `._*`, `Thumbs.db` or similar file is in the commit |
 | Commit messages  | conventional-pre-commit                 | A commit message or PR title isn't a Conventional Commit          |
 | Package          | `uv build`, then `uvx twine check --strict dist/*` | The built package is broken, or misses `py.typed`. CI only |
 
@@ -868,6 +896,9 @@ Run all of them by hand with `uv run pre-commit run --all-files`.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - [Package check](#package-check)
   - [Python versions](#python-versions)
@@ -911,6 +942,9 @@ A function that raises needs `Raises:`.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - [Package check](#package-check)
   - [Python versions](#python-versions)
@@ -953,6 +987,9 @@ If a module needs an optional dependency that isn't installed, add its path to `
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - [Package check](#package-check)
   - [Python versions](#python-versions)
@@ -997,6 +1034,9 @@ Doctests count too, so a high number doesn't prove the important code is tested.
   - **Secret scanning**
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - [Package check](#package-check)
   - [Python versions](#python-versions)
@@ -1041,6 +1081,9 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
   - [Secret scanning](#secret-scanning)
   - **Workflow security**
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - [Package check](#package-check)
   - [Python versions](#python-versions)
@@ -1089,6 +1132,9 @@ The template follows its advice:
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - **Dependabot**
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - [Package check](#package-check)
   - [Python versions](#python-versions)
@@ -1109,15 +1155,165 @@ The template follows its advice:
 </details>
 <!-- TOC end -->
 
-Dependabot opens weekly PRs for outdated GitHub Actions and packages in `uv.lock`.
+Dependabot opens weekly PRs for outdated GitHub Actions, packages in `uv.lock` and pre-commit hooks.
 It waits 7 days after a release before suggesting it.
 A hijacked release is usually found and pulled within that time.
 CI runs on each PR. Merge it when CI is green.
 
-Dependabot doesn't update the gitleaks version.
-Update it with `uv run pre-commit autoupdate`.
-Then update `GITLEAKS_VERSION` and `GITLEAKS_SHA256` in `ci.yml` to match.
-The checksum is in `gitleaks_<version>_checksums.txt` on the gitleaks release page.
+gitleaks needs one step by hand.
+Dependabot raises its `rev` in `.pre-commit-config.yaml`. CI downloads its own gitleaks binary, pinned by version and checksum in `ci.yml`.
+Only a person should vouch for a new checksum, so Dependabot doesn't touch it.
+A CI step fails the Dependabot PR until the two versions match, and says what to do:
+
+1. Find `gitleaks_<version>_checksums.txt` on the [gitleaks release page](https://github.com/gitleaks/gitleaks/releases).
+2. Copy the line for `linux_x64.tar.gz`.
+3. Set `GITLEAKS_VERSION` and `GITLEAKS_SHA256` in `ci.yml`, in both places, and push to the Dependabot branch.
+
+### Dependency check
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+  - **Dependency check**
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
+  - [Commit message check](#commit-message-check)
+  - [Package check](#package-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+deptry compares the imports in `src/` with the dependencies in `pyproject.toml`. It finds three kinds of problem:
+
+- **Missing**: `src/` imports a package that `pyproject.toml` doesn't declare. It works on your machine because something else installed it, and breaks for a user.
+- **Unused**: `pyproject.toml` declares a package that nothing imports. Users install it for nothing.
+- **Transitive**: `src/` imports a package that only comes in through another one. Like importing `sqlalchemy` when only `sqlmodel` is declared. If `sqlmodel` ever drops it, your package breaks.
+
+Fix by adding or removing the dependency, with `uv add` or `uv remove`. For a false alarm, see deptry's [configuration](https://deptry.com/usage/#configuration) under `[tool.deptry]`.
+
+### macOS and Windows files
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - **macOS and Windows files**
+  - [Security policy](#security-policy)
+  - [Commit message check](#commit-message-check)
+  - [Package check](#package-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+Finder creates `.DS_Store` in every folder it opens. Copies to USB sticks and network drives create `._` files. Windows creates `Thumbs.db` and `desktop.ini`.
+They must never reach git:
+
+- `.gitignore` lists them, so `git add` skips them.
+- The `forbid-os-files` pre-commit hook stops the commit if one is staged anyway, with `git add -f`, or because it was tracked before.
+
+For every repo on your Mac, including ones not made from initi8, also list them in git's global ignore file, `~/.config/git/ignore`.
+
+### Security policy
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - **Security policy**
+  - [Commit message check](#commit-message-check)
+  - [Package check](#package-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+`SECURITY.md` tells people how to report a vulnerability: privately, through GitHub, not in a public issue.
+GitHub links to it from the repo's Security tab and from the new-issue page.
+
+The link only works once private vulnerability reporting is on: Settings → Advanced Security, in the sidebar's "Security and quality" section → **Private vulnerability reporting**.
+Reports then arrive as draft security advisories, visible only to you.
+GitHub offers it for public repos only. In a private repo, the people who can see it are the ones who would report, so the file matters less there.
 
 ### Commit message check
 
@@ -1137,6 +1333,9 @@ The checksum is in `gitleaks_<version>_checksums.txt` on the gitleaks release pa
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - **Commit message check**
   - [Package check](#package-check)
   - [Python versions](#python-versions)
@@ -1205,6 +1404,9 @@ To fix a bad message:
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - **Package check**
   - [Python versions](#python-versions)
@@ -1254,6 +1456,9 @@ A broken package then fails on the push that broke it, not at the release.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - [Package check](#package-check)
   - **Python versions**
@@ -1300,6 +1505,9 @@ When a new Python version comes out, change it there. The next template update a
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - [Package check](#package-check)
   - [Python versions](#python-versions)
@@ -1343,6 +1551,9 @@ hatchling puts it in the wheel by itself.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
   - [Commit message check](#commit-message-check)
   - [Package check](#package-check)
   - [Python versions](#python-versions)
@@ -1572,6 +1783,9 @@ This table is a summary, not legal advice. For work code, check your organizatio
 
 </details>
 <!-- TOC end -->
+
+Optional: `markdown_toc=true` adds it to a project. The default is `false`. To get it in all your own projects, set it in `~/.cookiecutterrc`. See [Variables](#variables).
+For an existing project, add `"markdown_toc": "true"` to the `context` in its `.cruft.json` before the next template update. Otherwise the update removes it.
 
 GitHub doesn't render `[TOC]` or `[[_TOC_]]`. GitLab, Bitbucket and others do.
 So on GitHub, `.github/scripts/markdown_toc.py` turns the tag into a list of links to the headings:
@@ -1891,6 +2105,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -1927,6 +2142,71 @@ A generated project gets these changes with the Template update workflow, when t
 This section explains what a change means for your project, and what to do about it.
 [CHANGELOG.md](CHANGELOG.md) lists every change, sorted by release. git-cliff writes it from the commit messages.
 
+### 2026-12-02 — dependency check, system files, security policy, optional TOC
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — dependency check, system files, security policy, optional TOC**
+  - [2026-12-02 — releases](#2026-12-02--releases)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
+  - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
+  - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- **deptry** checks that `src/` imports only declared packages, and that every declared package is used. In pre-commit and CI. See [Dependency check](#dependency-check).
+- **macOS and Windows files** like `.DS_Store` are in `.gitignore`, and a pre-commit hook stops them even if they get past it. See [macOS and Windows files](#macos-and-windows-files).
+- **`SECURITY.md`** tells people how to report a vulnerability privately. In a public repo, turn on private vulnerability reporting once. See [Security policy](#security-policy).
+- **Dependabot updates pre-commit hooks** too. For gitleaks, a CI step says when the pinned binary needs the same version. See [Dependabot](#dependabot).
+- **`markdown_toc` is an option now**, `false` by default. Set it in `~/.cookiecutterrc` to get it in all your projects. See [Variables](#variables).
+- initi8's CI checks its own README: tables of contents, links, and every Mermaid diagram renders.
+- TODO: the dev container is split in two. A small optional dev container first, the shared CI and deployment environment after it.
+
+Existing projects:
+
+- **To keep the tables of contents**, add `"markdown_toc": "true"` to the `context` in `.cruft.json` before you update. Otherwise the update removes the script, the hook and the workflow.
+- **deptry may find real problems** on the first run. Fix them in the same pull request. For example, a package `src/` imports directly, but only gets through another one.
+
 ### 2026-12-02 — releases
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1948,6 +2228,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - **2026-12-02 — releases**
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2003,6 +2284,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - **2026-12-02 — tests for initi8 itself**
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2057,6 +2339,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - **2026-12-02 — changelog sections, TOC workflow race**
@@ -2113,6 +2396,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2168,6 +2452,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2228,6 +2513,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2285,6 +2571,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2342,6 +2629,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2401,6 +2689,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2458,6 +2747,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2511,6 +2801,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2565,6 +2856,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2618,6 +2910,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2672,6 +2965,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2726,6 +3020,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2779,6 +3074,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2833,6 +3129,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2891,6 +3188,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -2945,6 +3243,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -3003,6 +3302,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -3057,6 +3357,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -3117,6 +3418,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -3170,6 +3472,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -3231,6 +3534,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
@@ -3299,19 +3603,18 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 
 | Priority | Idea | Why |
 |----------|------|-----|
-| 3 | README check in CI: tables of contents, links to headings, Mermaid diagrams | Done by hand before every change today. |
 | 3 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. |
-| 3 | `SECURITY.md` and `CONTRIBUTING.md` in generated projects | Tells others how to report a vulnerability and how to contribute, before the project goes public. |
+| 3 | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |
 | 3 | A task runner, like poethepoet in `pyproject.toml`: `uv run poe release` | One named command for the release steps. `uv run pre-commit run --all-files` already covers "check everything". poethepoet installs with the dev tools. just would need a separate install. |
 | 3 | Turn on GitHub's own security features in the README checklist: secret scanning push protection, private vulnerability reporting, CodeQL | Free for public repos, and they cover more than gitleaks and pip-audit. |
 | 3 | cspell in CI and pre-commit | Spelling is only checked in VS Code today. |
-| 3 | Let Dependabot update the gitleaks version | The pre-commit hook and the CI checksum are updated by hand today. |
 | 3 | Template update workflow: copy answers for new variables from a settings file | New variables get defaults in automatic updates today. |
 | 3 | Project sizes: a `project_size` choice of simple, medium or complex | A small package shouldn't carry the structure of a big application, and a big one needs more than a small package. See [Project sizes](#project-sizes). |
 | 3 | Migration paths from a smaller size to a bigger one | A project that starts small can grow without starting over. See [Growing a project](#growing-a-project). Depends on project sizes. |
 | 3 | Deployment options: Docker, and Kubernetes or other targets | Services, like a FastAPI app, need an image and a way to run it. See [Deployment](#deployment). |
 | 3 | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
-| 3 | One shared environment for development, CI and deployment, as a dev container | The same container locally, in CI on any platform, and as the base of the deployed image. See [Shared environment](#shared-environment). |
+| 3 | An optional dev container: `use_devcontainer`, one `.devcontainer/devcontainer.json` with Python and uv | Codespaces and VS Code's "Reopen in Container", with every tool in place. Changes nothing when off, and leaves CI as it is. Do it before the Docker deployment option, so both share one base image. See [Shared environment](#shared-environment). |
+| 3 | One shared environment for development, CI and deployment, built on the dev container | The same container in CI on any platform, and as the base of the deployed image. Depends on the dev container. See [Shared environment](#shared-environment). |
 | 3 | Publishing skeleton: every publish target ships switched off, with an instruction page. Turn one on with a secret and a repository variable | Adding a target becomes: follow the page, add the secret, flip the variable. No code changes. See [Publishing targets](#publishing-targets). |
 | 3 | Project bootstrap with OpenTofu: GitHub repo settings, registry repository and cloud OIDC trust, created once | Automates the manual setup steps this README lists. See [Publishing targets](#publishing-targets). |
 | 3 | `container_registry` choice: ghcr (default), dockerhub with README sync, acr, ecr or gar | One place to pick where images go. See [Publishing targets](#publishing-targets). |
@@ -3323,7 +3626,6 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 | 4 | VM appliances: Packer builds, Vagrant boxes in a box registry | For full virtual machines, not packages. Dev containers cover development environments. |
 | 4 | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
 | 4 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
-| 3 | deptry in pre-commit and CI | Finds dependencies that are used but not declared in `pyproject.toml`, declared but never used, or only installed through another package. Nothing checks that today. pip-audit only looks for vulnerabilities. |
 | 3 | import-linter, with a contract against circular imports. Layer contracts for bigger projects: interface, domain, persistence | Both layout guides warn about modules that import each other. ruff can't see the import graph. Fits with project sizes: a medium or complex project gets layer contracts. |
 | 4 | Optional test tools: hypothesis for property-based tests, pytest-xdist for parallel tests | Only for projects with complex data or slow tests. Add them in the project that needs them first. |
 
@@ -3664,10 +3966,12 @@ They run in two places.
 - The tables of contents in this README.
 - A check that the two copies of `markdown_toc.py` are the same. One is for this README, the other ships in the template.
 - gitleaks on the staged files.
+- No macOS or Windows system files.
 
 **On every push and pull request**, through `.github/workflows/ci.yml` at the root:
 
 - The same lint, type, test and copy checks.
+- The diagrams job. It renders every Mermaid diagram in this README with mermaid-cli. A diagram GitHub can't draw fails here.
 - gitleaks on all of git history.
 - zizmor through zizmor-action. Findings show up in the Security tab.
 - The update job. It creates a project from the previous commit with `cruft create`, updates it to this commit with `cruft update`, and runs its checks. It runs twice: with the defaults, and with every option on. Any `.rej` file fails the job. So a change that existing projects can't take fails here, not in their Monday pull requests.
@@ -3700,6 +4004,7 @@ The tests in `tests/` check the parts with logic of their own:
   - each option keeps or removes the right files, and changes the VS Code settings it should;
   - each of the seven licenses gives the right `LICENSE` file and metadata;
   - the Python versions in CI and the classifiers follow `python_requires`.
+- `test_readme.py` checks this README: the tables of contents are up to date, every link to a heading has a heading, and every link to a file has a file.
 - `test_markdown_toc.py` tests the table of contents script: anchors, code blocks, the boxes, `--restore`, `--check` and `--if-github`. Its doctests run too.
 
 Coverage must stay at 90% or more. It only measures `markdown_toc.py`. The hooks run inside cookiecutter, where coverage can't follow them, so the generated files are what the tests check.

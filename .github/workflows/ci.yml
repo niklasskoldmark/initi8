@@ -56,6 +56,25 @@ jobs:
       - name: Shared script in step
         run: diff .github/scripts/markdown_toc.py "{{cookiecutter.project_slug}}/.github/scripts/markdown_toc.py"
 
+  # Every Mermaid diagram in the README renders. GitHub shows a broken diagram as an error box.
+  # Node is on the runner already. The mermaid-cli version is pinned here, and updated by hand.
+  diagrams:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Mermaid diagrams render
+        env:
+          MERMAID_CLI_VERSION: "11.16.0"
+        run: |
+          echo '{"args": ["--no-sandbox"]}' > "$RUNNER_TEMP/puppeteer.json"
+          npx --yes "@mermaid-js/mermaid-cli@$MERMAID_CLI_VERSION" --quiet --input README.md --output "$RUNNER_TEMP/README.md" --puppeteerConfigFile "$RUNNER_TEMP/puppeteer.json"
+
   security:
     runs-on: ubuntu-latest
     permissions:
@@ -66,6 +85,16 @@ jobs:
         with:
           fetch-depth: 0  # full history, so the secret scan sees every commit
           persist-credentials: false
+
+      - name: gitleaks version in step with pre-commit
+        env:
+          GITLEAKS_VERSION: "8.30.1"
+        run: |
+          hook=$(grep -A1 "github.com/gitleaks/gitleaks" .pre-commit-config.yaml | grep -oP 'rev: v\K[0-9.]+')
+          if [ "$hook" != "$GITLEAKS_VERSION" ]; then
+            echo "pre-commit uses gitleaks $hook, CI uses $GITLEAKS_VERSION. Update GITLEAKS_VERSION and GITLEAKS_SHA256 here and in the template's ci.yml."
+            exit 1
+          fi
 
       # Same pinned binary and checksum as the template's ci.yml. Update both together.
       - name: Secret scan
@@ -165,7 +194,7 @@ jobs:
           - name: defaults
             context: '{"project_slug": "updated"}'
           - name: everything on
-            context: '{"project_slug": "updated", "license": "Apache-2.0", "use_mkdocs": "true", "use_integration_tests": "true", "spell_languages": "en,sv", "copilot_commit_messages": "false"}'
+            context: '{"project_slug": "updated", "license": "Apache-2.0", "use_mkdocs": "true", "use_integration_tests": "true", "spell_languages": "en,sv", "copilot_commit_messages": "false", "markdown_toc": "true"}'
 
     env:
       CONTEXT: ${{ matrix.context }}
@@ -221,6 +250,7 @@ jobs:
           uv run ruff check
           uv run ruff format --check
           uv run ty check
+          uv run deptry src
           uv run pytest --tb=short -q
 
   template:
@@ -237,7 +267,7 @@ jobs:
             options: ""
           - name: everything on
             python: "3.15"
-            options: "license=Apache-2.0 use_mkdocs=true use_integration_tests=true spell_languages=en,sv copilot_commit_messages=false"
+            options: "license=Apache-2.0 use_mkdocs=true use_integration_tests=true spell_languages=en,sv copilot_commit_messages=false markdown_toc=true"
           - name: internal
             python: "3.12"
             options: "license=Proprietary use_integration_tests=true spell_languages=en,sv"
@@ -291,6 +321,10 @@ jobs:
         working-directory: ${{ env.PROJECT }}
         run: uv run ruff check
 
+      - name: Dependencies
+        working-directory: ${{ env.PROJECT }}
+        run: uv run deptry src
+
       - name: Format check
         working-directory: ${{ env.PROJECT }}
         run: uv run ruff format --check
@@ -329,9 +363,13 @@ jobs:
           echo "python_requires 3.$oldest, first classifier 3.$classifier, first CI version 3.$matrix"
           [ "$oldest" = "$classifier" ] && [ "$oldest" = "$matrix" ]
 
-      - name: Tables of contents up to date
+      # Expands any [TOC], as the hook would on the first commit, then checks that a second run changes nothing.
+      # initi8's copy of the script: a project with markdown_toc=false doesn't have one.
+      - name: Tables of contents
         working-directory: ${{ env.PROJECT }}
-        run: find . -name "*.md" -not -path "./.venv/*" -print0 | xargs -0 uv run python .github/scripts/markdown_toc.py --check --details --sections
+        run: |
+          find . -name "*.md" -not -path "./.venv/*" -print0 | xargs -0 python3 "$GITHUB_WORKSPACE/.github/scripts/markdown_toc.py" --details --sections
+          find . -name "*.md" -not -path "./.venv/*" -print0 | xargs -0 python3 "$GITHUB_WORKSPACE/.github/scripts/markdown_toc.py" --check --details --sections
 
       # Only when use_mkdocs is on. hashFiles can't see outside the checkout, so the shell checks instead.
       - name: Docs build

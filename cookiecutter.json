@@ -26,6 +26,10 @@
     "true",
     "false"
   ],
+  "markdown_toc": [
+    "false",
+    "true"
+  ],
   "_python_newest": "3.15",
   "_copy_without_render": [],
   "__prompts__": {
@@ -41,6 +45,11 @@
       "__prompt__": "Copilot commit message instructions in VS Code",
       "true": "Yes: the sparkle button writes Conventional Commits with short bullets",
       "false": "No"
+    },
+    "markdown_toc": {
+      "__prompt__": "Tables of contents from [TOC] in Markdown files, with a box under every heading",
+      "false": "No",
+      "true": "Yes: the README starts with one, and the script, hook and workflow are added"
     },
     "license": {
       "__prompt__": "License (see the License section in the initi8 README)",

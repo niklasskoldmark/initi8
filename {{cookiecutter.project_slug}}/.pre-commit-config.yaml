@@ -25,6 +25,20 @@ repos:
         language: system
         pass_filenames: false
 
+      # macOS and Windows files that must never be committed, even with git add -f.
+      - id: forbid-os-files
+        name: no macOS or Windows system files
+        entry: "Remove these system files from the commit with git rm --cached, and keep them ignored:"
+        language: fail
+        files: (^|/)(\.DS_Store|\._.*|\.AppleDouble|\.LSOverride|Icon\r|Thumbs\.db|desktop\.ini)$
+
+      - id: deptry
+        name: deptry
+        entry: uv run deptry src
+        language: system
+        pass_filenames: false
+        files: (\.py|pyproject\.toml)$
+
       - id: zizmor
         name: zizmor
         entry: uv run zizmor --offline .github

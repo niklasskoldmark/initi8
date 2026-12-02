@@ -23,6 +23,7 @@ LICENSES = {
 
 # Files that are only in a project with the option on. .ruff.toml and .licenses never reach a project.
 OPTIONAL = ["mkdocs.yml", "docs", ".github/workflows/docs.yml", "tests/integration", ".github/workflows/integration.yml"]
+OPTIONAL += [".github/scripts", ".github/workflows/markdown-toc.yml"]
 OPTIONAL += [".ruff.toml", ".licenses"]
 PYTHON_CLASSIFIER = "Programming Language :: Python :: 3."
 
@@ -76,7 +77,7 @@ def test_names(generate, slug, package, class_name):
 
 
 def test_nothing_left_unrendered(generate):
-  project = generate(use_mkdocs="true", use_integration_tests="true")
+  project = generate(use_mkdocs="true", use_integration_tests="true", markdown_toc="true")
   for path in project.rglob("*"):
     if path.is_file() and path.name != ".cruft.json":
       assert "cookiecutter." not in path.read_text(encoding="utf-8"), path
@@ -116,6 +117,22 @@ def test_copilot_commit_messages(generate, enabled):
   project = generate(copilot_commit_messages=str(enabled).lower())
   assert ("github.copilot.chat.commitMessageGeneration.instructions" in vscode(project, "settings")) is enabled
   assert ("github.copilot-chat" in vscode(project, "extensions")["recommendations"]) is enabled
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_markdown_toc(generate, enabled):
+  project = generate(markdown_toc=str(enabled).lower())
+  assert (project / ".github" / "scripts" / "markdown_toc.py").is_file() is enabled
+  assert (project / ".github" / "workflows" / "markdown-toc.yml").is_file() is enabled
+  config = (project / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+  assert ("id: markdown-toc" in config) is enabled
+  assert "id: pytest" in config
+  assert ("[TOC]" in (project / "README.md").read_text(encoding="utf-8")) is enabled
+
+
+def test_security_policy(generate):
+  project = generate(project_slug="my-package")
+  assert "github.com/niklasskoldmark/my-package/security/advisories/new" in (project / "SECURITY.md").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize(("spdx", "title"), LICENSES.items())

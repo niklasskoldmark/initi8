@@ -34,9 +34,23 @@ coverage.xml
 *.swp
 *.swo
 
-# OS
+# macOS. Finder and copies to other drives create these. They must never be committed.
+# The forbid-os-files pre-commit hook stops them even if this list is bypassed.
 .DS_Store
+._*
+.AppleDouble
+.LSOverride
+Icon?
+.Spotlight-V100
+.Trashes
+.fseventsd
+.DocumentRevisions-V100
+.TemporaryItems
+.apdisk
+
+# Windows
 Thumbs.db
+desktop.ini
 
 # Personal notes and scripts. Only private/README.md is committed. See that file.
 private/*

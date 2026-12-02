@@ -1,6 +1,10 @@
 # {{cookiecutter.project_slug}}
 
 {{cookiecutter.project_description}}
+{%- if cookiecutter.markdown_toc == "true" %}
+
+[TOC]
+{%- endif %}
 
 ## Install
 

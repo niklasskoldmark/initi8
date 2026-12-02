@@ -1,4 +1,22 @@
+# macOS. Finder and copies to other drives create these. They must never be committed.
+# The forbid-os-files pre-commit hook stops them even if this list is bypassed.
 .DS_Store
+._*
+.AppleDouble
+.LSOverride
+Icon?
+.Spotlight-V100
+.Trashes
+.fseventsd
+.DocumentRevisions-V100
+.TemporaryItems
+.apdisk
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Python and tools
 __pycache__/
 .ruff_cache/
 .venv/
