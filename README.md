@@ -2485,7 +2485,7 @@ Renew it before it expires. After that, the workflow falls back to opening issue
 
 Good to know:
 
-- If cruft can't merge a part, the pull request lists the files. A `.rej` file holds the part that didn't fit. A file with conflict markers has both versions in it. Check out the branch, fix them, delete the `.rej` files and push.
+- If cruft can't merge a part, the pull request lists the files. A `.rej` file holds the part that didn't fit, and CI and pre-commit fail until it's gone. A file with conflict markers has both versions in it. Check out the branch, fix them, delete the `.rej` files and push.
 - If the branch `template-update` already exists, the workflow does nothing. Merge or close the open pull request first, and delete the branch.
 - A manual run and the Monday run never run at the same time. The second one waits for the first.
 - initi8's Release workflow can start it right after a release, for every project the App is installed on. See [Releasing initi8](#releasing-initi8).
@@ -2745,7 +2745,11 @@ A project gets a release through the Template update workflow, or by hand with `
 
 - import-linter no longer counts imports under `if TYPE_CHECKING:`. They never run, so they can't cause a circular import. Models that point at each other, like SQLModel tables with relationships, need them. See [Import rules](#import-rules).
 
-Existing projects: the update adds `exclude_type_checking_imports = true` to `[tool.importlinter]` in `pyproject.toml`. If you added that line yourself, at the same place, it merges without a conflict.
+#### No leftover .rej files
+
+- When cruft can't merge part of a template update, it writes a `.rej` file. The pull request lists them, but a merge could still bring one into main. Now pre-commit and CI fail while one is tracked.
+
+Existing projects: the update adds `exclude_type_checking_imports = true` to `[tool.importlinter]` in `pyproject.toml`. If you added that line yourself, at the same place, it merges without a conflict. The update also changes `ci.yml` and `.pre-commit-config.yaml`.
 
 ### v0.37.0 — 2026-12-02
 

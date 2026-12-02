@@ -52,6 +52,13 @@ repos:
         language: system
         files: \.md$
 
+      # cruft writes a .rej file for a part of a template update that didn't fit. Apply it by hand, then delete it.
+      - id: no-rej-files
+        name: no .rej files from a template update
+        entry: A template update left this .rej file. Apply its part by hand, or drop it, then delete the file.
+        language: fail
+        files: \.rej$
+
       # Git submodules only get updates when .github/dependabot.yml has a gitsubmodule entry. Stops the commit that adds one without it.
       - id: dependabot-submodules
         name: submodules in Dependabot

@@ -329,3 +329,15 @@ def test_initi8_release_starts_the_template_updates():
   assert [line.strip() for line in projects.splitlines() if "permission-" in line] == [
     "permission-contents: write  # what a repository_dispatch needs, and all this token can do"
   ]
+
+
+def test_rej_files_fail_ci_and_pre_commit(generate):
+  project = generate()
+  config = (project / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+  hook = config.split("id: no-rej-files")[1].split("\n\n")[0]
+  assert "language: fail" in hook
+  assert "files: \\.rej$" in hook
+  # In the security job, which runs on every change, documentation-only ones too.
+  ci = (project / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+  security = ci.split("\n  security:\n")[1].split("\n  package:\n")[0]
+  assert 'git ls-files "*.rej"' in security
