@@ -2211,6 +2211,10 @@ A project gets a release through the Template update workflow, or by hand with `
 - What the template keeps up to date moved from a project's README to a new `CONTRIBUTING.md`: setup, the scripts, commit messages, the conventions, configuration and coding assistants. GitHub links it from the repo page, and from new issues and pull requests. See [Project layout](#project-layout).
 - A new project's README is short: install, usage, and a link to `CONTRIBUTING.md`.
 
+#### Architecture
+
+- A decision and a lesson learned in `ARCHITECTURE.md`: the template owns whole files, never text a project rewrote. sweidentipy's first update in a while hit a README conflict, which led to the two changes above.
+
 Existing projects: the update adds `CONTRIBUTING.md`, and changes `AGENTS.md`. Add `"README.md"` to `"skip"` in `.cruft.json`, next to `"CHANGELOG.md"`. Then a template update never conflicts with your README again. The scripts table and Conventions in your README can then go, since `CONTRIBUTING.md` has them.
 
 ### v0.32.0 — 2026-12-02

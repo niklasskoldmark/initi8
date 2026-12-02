@@ -304,6 +304,7 @@ flowchart LR
 - **A GitHub App or a token for template updates.** GitHub's built-in token can't change workflow files, and most template updates do.
 - **No Jinja in YAML that Dependabot reads.** Dependabot can't parse it. The post-generation hook cuts optional parts out instead.
 - **Secrets outside the project folder.** Coding assistants can read the whole project, ignore files or not. Settings come from environment variables, `~/.config/` and the keychain, through pydantic-settings and keyring, instead of code of our own.
+- **The template owns whole files, never text a project rewrote.** It writes the README once, then the project owns it. What the template keeps current goes in files it owns, like `CONTRIBUTING.md`, or in a marked part, like the end of `AGENTS.md` above Project notes.
 - **One script, two copies.** Scripts a project also needs are copied into the template. CI checks that the copies match.
 
 ## Lessons learned
@@ -322,6 +323,7 @@ Mistakes that got past the checks once. Each one is now guarded by a test or a c
 | `gh run list --commit` found no run, so a wait never ended | Compare each run's commit yourself | `wait_for_ci.sh` |
 | A release refused for missing notes left a changed `pyproject.toml` behind | Check before anything changes, in bump-my-version's `setup_hooks` | `release_notes.py check` |
 | GitHub started a workflow run several minutes after the push, and the wait gave up | Wait up to 5 minutes, and say what to check | `wait_for_ci.sh` |
+| The template kept editing a project's README, so every project that had written its own got a conflict on update | The template writes the README once. What it keeps current lives in files it owns, like `CONTRIBUTING.md`. Projects skip `README.md` on update | `--skip README.md` in `new-project.sh`, `test_contributing_holds_what_the_template_keeps_current` |
 | A Mermaid hexagon, `{{"..."}}`, in a template file is Jinja syntax, so cookiecutter replaced it and broke the diagram | Wrap it in `{% raw %}` and `{% endraw %}` | `test_architecture_md` |
 
 ## Cleanup candidates
