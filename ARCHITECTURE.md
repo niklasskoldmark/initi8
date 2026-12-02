@@ -74,6 +74,7 @@ flowchart TB
     pub{{"Publish workflow"}}:::service
     relw{{"Release workflow"}}:::service
     toc{{"Markdown TOC<br>workflow"}}:::service
+    am{{"Auto-merge<br>workflow"}}:::service
   end
 
   pypi{{"PyPI"}}:::service
@@ -83,6 +84,7 @@ flowchart TB
   proj -- "git push" --> gh
   dep -- "pull request" --> proj
   tu -- "pull request" --> proj
+  am -- "merges those two<br>once CI passed" --> proj
   pub -- "on a version tag" --> pypi
 
   classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
@@ -97,6 +99,7 @@ Read it from the top:
 - The programs on your machine read the configuration files and check the code.
 - `git push` sends the code to GitHub. The workflows there run on every push.
 - Dependabot and the Template update workflow send changes back as pull requests.
+- The Auto-merge workflow merges those pull requests once CI passed. It needs the auto-merge step in `SETUP.md`.
 - The Publish workflow uploads a release to PyPI.
 
 ### Which file configures which tool
@@ -126,6 +129,7 @@ flowchart LR
   cj[".cruft.json"]:::file --> cruft("cruft"):::tool
   wfs[".github/workflows/"]:::file --> actions{{"GitHub Actions"}}:::service
   dpb[".github/dependabot.yml"]:::file --> dep{{"Dependabot"}}:::service
+  rsf[".github/rulesets/"]:::file -- "scripts/setup.sh" --> rules{{"GitHub rulesets"}}:::service
   envf[".env and ~/.config/<br>names here, secrets outside"]:::file --> sets("settings.py<br>optional"):::tool
   dcj[".devcontainer/"]:::file --> devc{{"Docker, VS Code<br>and Codespaces"}}:::service
   agm["AGENTS.md<br>ARCHITECTURE.md"]:::file --> agents("coding assistants:<br>Claude Code, Codex, Copilot, Cursor"):::tool
@@ -159,8 +163,10 @@ flowchart TB
 
   dep{{"Dependabot<br>every week"}}:::service
   tu{{"Template update workflow<br>every week"}}:::service
-  dep -. "pull request" .-> push
-  tu -. "pull request" .-> push
+  am{{"Auto-merge workflow<br>once CI passed"}}:::service
+  dep -. "pull request" .-> am
+  tu -. "pull request" .-> am
+  am -. "merge" .-> push
 
   classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
   classDef file fill:#fef9c3,stroke:#a16207,color:#0b1220
@@ -172,6 +178,7 @@ flowchart TB
 - Steps 3 to 5 are the daily loop. Most problems are caught in step 3 or 4, before they reach GitHub.
 - Step 6 happens when you want to publish a new version.
 - A template update pull request can also come from `scripts/template-update.sh`, when you want the new release now instead of on Monday.
+- The Auto-merge workflow merges the dotted pull requests once CI passed. A red one waits for you.
 
 ### What happens on a commit and a push
 
@@ -217,6 +224,7 @@ sequenceDiagram
   and zizmor job
     GH->>GH: zizmor, findings as annotations. The Security tab gets them later, from the Code scanning workflow
   end
+  GH->>GH: CI passed job: one result for all the jobs. The ruleset requires it on pull requests
   GH-->>You: green or red mark on the commit
 
   You->>GH: scripts/release.sh: bump, push the tag
@@ -249,7 +257,11 @@ sequenceDiagram
     W->>P: template_blocks.py: update the marked blocks in skipped files, like AGENTS.md
     W->>P: commit, push, open a pull request. CI starts by itself
     P-->>You: pull request, listing any file that didn't merge
-    You->>P: review, fix those files, merge
+    alt CI passed, and auto-merge is set up
+      W->>P: the Auto-merge workflow merges it
+    else CI failed, or no auto-merge
+      You->>P: review, fix those files, merge
+    end
   else no credentials
     W->>P: open an issue with the commands for the release
     You->>P: scripts/template-update.sh: update, pull request, CI, merge
@@ -310,6 +322,7 @@ flowchart LR
 - **cruft on top of cookiecutter.** cookiecutter only creates. cruft also brings later template changes into existing projects.
 - **Release notes as files in the repo.** GitHub Releases aren't part of git. A clone or a move to another host keeps the files and the tags.
 - **A GitHub App or a token for template updates.** GitHub's built-in token can't change workflow files, and most template updates do.
+- **One required check, "CI passed".** The ruleset requires a single job that needs all the others. A new CI job then needs no change on GitHub. Auto-merge waits for that check.
 - **No Jinja in YAML that Dependabot reads.** Dependabot can't parse it. The post-generation hook cuts optional parts out instead.
 - **Secrets outside the project folder.** Coding assistants can read the whole project, ignore files or not. Settings come from environment variables, `~/.config/` and the keychain, through pydantic-settings and keyring, instead of code of our own.
 - **The template owns whole files or marked blocks, never text a project rewrote.** It writes the README and `ARCHITECTURE.md` once, then the project owns them. What the template keeps current goes in files it owns, like `CONTRIBUTING.md`, or in marked blocks, like the sections of `AGENTS.md`. cruft merges whole files, so the blocks have their own small script.

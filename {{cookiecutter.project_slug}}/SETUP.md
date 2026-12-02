@@ -18,6 +18,10 @@ This file is the project's own: template updates skip it.
 ## Template updates
 
 - [ ] **A GitHub App or a token for template updates** (setup:template-updates): without one, the weekly Template update workflow can only open an issue. GitHub's own token can't change workflow files. Run `scripts/github-app.sh`: it creates the App the first time, stores it in this repo, and opens the page to install it. `scripts/setup.sh` checks for the variable `TEMPLATE_UPDATE_APP_CLIENT_ID` or the secret `TEMPLATE_UPDATE_TOKEN`.
+
+## Pull requests
+
+- [ ] **Auto-merge** (setup:auto-merge): Dependabot's pull requests and the template update merge by themselves once the check "CI passed" is green. Needs auto-merge allowed, and the ruleset in `.github/rulesets` that requires the check. Admins bypass it, so `scripts/ship.sh` still pushes to main. Free for public repos. Settings → General → Allow auto-merge, and Settings → Rules → Rulesets. `scripts/setup.sh` does both where GitHub allows it.
 {%- if cookiecutter.license != "Proprietary" %}
 
 ## Publishing

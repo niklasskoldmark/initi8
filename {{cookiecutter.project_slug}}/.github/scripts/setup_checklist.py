@@ -19,7 +19,8 @@ import sys
 
 SETUP = Path("SETUP.md")
 # Steps GitHub only offers for free on public repos. On a private repo, they need a paid add-on.
-PAID_ON_PRIVATE = {"push-protection", "codeql"}
+PAID_ON_PRIVATE = {"push-protection", "codeql", "auto-merge"}
+RULESETS = Path(".github/rulesets")
 STEP = re.compile(r"^- \[(?P<done>[ x])\] \*\*(?P<title>.+?)\*\* \(setup:(?P<id>[\w-]+)\): (?P<text>.*)$", re.MULTILINE)
 LABEL = "setup"
 
@@ -153,6 +154,59 @@ def has_update_credentials(gh: Gh, _repo: str) -> bool:
   return "TEMPLATE_UPDATE_APP_CLIENT_ID" in names(gh, "variable") or "TEMPLATE_UPDATE_TOKEN" in names(gh, "secret")
 
 
+def ruleset_name(path: Path) -> str:
+  """Reads a ruleset's name from its file.
+
+  Args:
+    path: A JSON file in .github/rulesets.
+
+  Returns:
+    Its name.
+  """
+  return json.loads(path.read_text(encoding="utf-8"))["name"]
+
+
+def missing_rulesets(gh: Gh, repo: str) -> list[Path]:
+  """Finds the rulesets in .github/rulesets that GitHub doesn't have, by name.
+
+  Args:
+    gh: Runs gh.
+    repo: owner/name.
+
+  Returns:
+    Their files. GitHub only needs a ruleset with the same name: its rules are yours to change there.
+  """
+  ok, output = gh(["api", f"repos/{repo}/rulesets", "--jq", ".[].name"])
+  on_github = set(output.splitlines()) if ok else set()
+  return [path for path in sorted(RULESETS.glob("*.json")) if ruleset_name(path) not in on_github]
+
+
+def has_auto_merge(gh: Gh, repo: str) -> bool:
+  """Says whether auto-merge is allowed, and every ruleset in .github/rulesets is on GitHub.
+
+  Args:
+    gh: Runs gh.
+    repo: owner/name.
+
+  Returns:
+    True if both are there.
+  """
+  allowed = gh(["api", f"repos/{repo}", "--jq", ".allow_auto_merge"])[1].strip() == "true"
+  return allowed and not missing_rulesets(gh, repo)
+
+
+def enable_auto_merge(gh: Gh, repo: str) -> None:
+  """Allows auto-merge, and creates the rulesets GitHub doesn't have yet.
+
+  Args:
+    gh: Runs gh.
+    repo: owner/name.
+  """
+  gh(["api", "-X", "PATCH", f"repos/{repo}", "-F", "allow_auto_merge=true"])
+  for path in missing_rulesets(gh, repo):
+    gh(["api", "-X", "POST", f"repos/{repo}/rulesets", "--input", str(path)])
+
+
 def enable_push_protection(gh: Gh, repo: str) -> None:
   """Turns on secret scanning, and its push protection.
 
@@ -195,6 +249,7 @@ CHECKS: dict[str, Callable[[Gh, str], bool]] = {
   "vulnerability-reporting": lambda gh, repo: not is_public(gh, repo) or enabled(gh, f"repos/{repo}/private-vulnerability-reporting"),
   "push-protection": lambda gh, repo: push_protection_status(gh, repo) == "enabled",
   "template-updates": has_update_credentials,
+  "auto-merge": has_auto_merge,
   "pages": lambda gh, repo: gh(["api", f"repos/{repo}/pages"])[0],
   "codeql": lambda gh, repo: gh(["api", f"repos/{repo}/code-scanning/default-setup", "--jq", ".state"])[1].strip() == "configured",
 }
@@ -205,6 +260,7 @@ ACTIONS: dict[str, Callable[[Gh, str], object]] = {
   "dependabot-security-updates": lambda gh, repo: gh(["api", "-X", "PUT", f"repos/{repo}/automated-security-fixes"]),
   "vulnerability-reporting": enable_vulnerability_reporting,
   "push-protection": enable_push_protection,
+  "auto-merge": enable_auto_merge,
   "pypi": lambda gh, repo: gh(["api", "-X", "PUT", f"repos/{repo}/environments/pypi"]),
   "pages": enable_pages,
   "codeql": lambda gh, repo: gh(["api", "-X", "PATCH", f"repos/{repo}/code-scanning/default-setup", "-f", "state=configured"]),

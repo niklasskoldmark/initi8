@@ -24,6 +24,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -461,6 +462,7 @@ Every new project needs a few one-time settings on GitHub, and a missing one bre
 | Secret scanning push protection | GitHub refuses a push with a token or key in it | Turns it on, where the plan allows it |
 | CodeQL code scanning | GitHub's own analysis of the code for security bugs, beyond what ruff and pip-audit find | Turns on the default setup, where the plan allows it |
 | A GitHub App or a token for template updates | The weekly update can open pull requests, not only issues | Checks for it. You create it, see [Automatically, every week](#automatically-every-week) |
+| Auto-merge | Dependabot's and the template update's pull requests merge once CI passed. See [Auto-merge](#auto-merge) | Allows auto-merge and creates the ruleset, where the plan allows it |
 | PyPI trusted publishing, unless Proprietary | Releases upload without a password | Creates the `pypi` environment. You add the publisher on pypi.org |
 | GitHub Pages, with `use_mkdocs` | The docs site goes live | Turns it on once the Docs workflow made the `gh-pages` branch |
 | Secrets for the integration tests, with `use_integration_tests` | The Integration workflow can reach the services | Nothing. Add them with `gh secret set` |
@@ -534,6 +536,7 @@ mypackage/
 ├── scripts/                check, ship, release and template-update, with a README.md
 ├── .devcontainer/          optional: Dockerfile, devcontainer.json, post-create.sh
 ├── .env.example            optional: setting names for .env, never secrets
+├── .github/rulesets/       branch rules that scripts/setup.sh creates on GitHub
 └── .github/, .vscode/ and the other tool settings
 ```
 
@@ -567,6 +570,7 @@ Its advice on code still holds: avoid circular imports, hidden coupling and glob
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -645,6 +649,7 @@ Run all of them by hand with `uv run pre-commit run --all-files`, or with `scrip
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -708,6 +713,7 @@ A project that really needs a banned package removes its line there, or adds `# 
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -760,6 +766,7 @@ A function that raises needs `Raises:`.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -811,6 +818,7 @@ If a module needs an optional dependency that isn't installed, add its path to `
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -864,6 +872,7 @@ Doctests count too, so a high number doesn't prove the important code is tested.
   - **Secret scanning**
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -917,6 +926,7 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
   - [Secret scanning](#secret-scanning)
   - **Workflow security**
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -973,6 +983,7 @@ The template follows its advice:
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - **Dependabot**
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -1015,6 +1026,65 @@ A CI step fails the Dependabot PR until the two versions match, and says what to
 2. Copy the line for `linux_x64.tar.gz`.
 3. Set `GITLEAKS_VERSION` and `GITLEAKS_SHA256` in `ci.yml`, in both places, and push to the Dependabot branch.
 
+### Auto-merge
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+  - **Auto-merge**
+  - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
+  - [Commit message check](#commit-message-check)
+  - [Package check](#package-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+Dependabot and the Template update workflow open pull requests every week. The Auto-merge workflow (`.github/workflows/auto-merge.yml`) merges them once CI is green, so you only look at the red ones.
+
+- **What it merges:** pull requests by `dependabot[bot]`, and the `template-update` branch from the repo itself. Nothing from a fork, and nothing you opened.
+- **When:** it turns on GitHub's auto-merge, with squash. GitHub merges once the required check **CI passed** is green. That's the last job in `ci.yml`. It needs every other job, so one check covers them all.
+- **What it needs:** the auto-merge step in `SETUP.md`. `scripts/setup.sh` allows auto-merge in the repo, and creates the ruleset in `.github/rulesets/ci-passed.json`: the default branch requires CI passed. Admins bypass it, so `scripts/ship.sh` and `scripts/release.sh` still push to main.
+- **Without it:** the workflow notes that auto-merge is off, and does nothing. Rulesets and auto-merge on a private repo need a paid plan.
+- **Which token:** the template update merges as the GitHub App, if there is one. Dependabot's runs can't read the App's key, so they use the built-in token. A merge by the built-in token doesn't start the workflows on main, like Docs. The next push does.
+- **Majors:** Dependabot's major updates merge too, if CI passes. To review them first, add `ignore` rules with `update-types: ["version-update:semver-major"]` in `.github/dependabot.yml`, or close the pull requests you want to look at.
+
+It's `pull_request`, never `pull_request_target`, so a fork's pull request can't get write access through it.
+
 ### Import rules
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1034,6 +1104,7 @@ A CI step fails the Dependabot PR until the two versions match, and says what to
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - **Import rules**
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -1095,6 +1166,7 @@ layers = ["mypackage.interface", "mypackage.domain", "mypackage.persistence"]
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - **Git submodules**
   - [Dependency check](#dependency-check)
@@ -1146,6 +1218,7 @@ The pre-commit hook "submodules in Dependabot" stops a commit that has a `.gitmo
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - **Dependency check**
@@ -1201,6 +1274,7 @@ Fix by adding or removing the dependency, with `uv add` or `uv remove`. For a fa
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -1256,6 +1330,7 @@ For every repo on your Mac, including ones not made from initi8, also list them 
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -1310,6 +1385,7 @@ GitHub offers it for public repos only. In a private repo, the people who can se
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -1387,6 +1463,7 @@ To fix a bad message:
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -1445,6 +1522,7 @@ A broken package then fails on the push that broke it, not at the release.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -1500,6 +1578,7 @@ When a new Python version comes out, change it there. The next template update a
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -1552,6 +1631,7 @@ hatchling puts it in the wheel by itself.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Auto-merge](#auto-merge)
   - [Import rules](#import-rules)
   - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
@@ -2257,7 +2337,7 @@ If the project isn't on the newest release yet, what happens next depends on the
 | Set up | What the workflow does |
 |--------|------------------------|
 | Nothing | Opens an issue, "Template update to initi8 v0.21.0", with the commands to run the update by hand. The issue closes by itself once the project is on that release |
-| A token: the secret `TEMPLATE_UPDATE_TOKEN` | Runs `cruft update` on the branch `template-update`, pushes it and opens a pull request. CI starts by itself |
+| A token: the secret `TEMPLATE_UPDATE_TOKEN` | Runs `cruft update` on the branch `template-update`, pushes it and opens a pull request. CI starts by itself. With [auto-merge](#auto-merge) set up, it merges once CI passed |
 | A GitHub App: the variable `TEMPLATE_UPDATE_APP_CLIENT_ID` and the secret `TEMPLATE_UPDATE_APP_KEY` | The same as with a token, as the App. Each run gets a token that lasts one hour |
 
 Why not the workflow's own token? GitHub's built-in token may never change files in `.github/workflows/`. No setting changes that: it stops a workflow from rewriting workflows, itself included. Most template releases touch a workflow, so an update pushed with it would be refused.
@@ -2579,7 +2659,15 @@ A project gets a release through the Template update workflow, or by hand with `
 - Development is now called Contributing. It still links to `CONTRIBUTING.md`.
 - Existing projects keep their README: template updates skip it. Copy the badges or sections you want from a new project.
 
-Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it.
+#### Auto-merge (R11)
+
+- Dependabot's pull requests and the template update merge by themselves once CI is green. See [Auto-merge](#auto-merge).
+- CI has a last job, **CI passed**, that needs every other job. A ruleset in `.github/rulesets/` makes it required on the default branch. Admins bypass it.
+- A new step in `SETUP.md`, "Auto-merge". `scripts/setup.sh` allows auto-merge and creates the ruleset. Rulesets on a private repo need a paid plan, so there it shows NOT AVAILABLE.
+- Existing projects: `SETUP.md` is your own, so add this line yourself, then run `scripts/setup.sh`:
+  `- [ ] **Auto-merge** (setup:auto-merge): Dependabot's and the template update's pull requests merge once "CI passed" is green.`
+
+Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it. It also adds the CI passed job to `ci.yml`, the Auto-merge workflow, and `.github/rulesets/`.
 
 ### v0.36.0 — 2026-12-02
 

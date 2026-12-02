@@ -8,6 +8,7 @@ name: CI
 # spelling:  every text file, with the words in cspell.config.yaml.
 # commits:   every new commit message, and the pull request title, are Conventional Commits.
 # zizmor:    the workflows, when a workflow changed. Findings as annotations. The Code scanning workflow sends them to the Security tab.
+# ci-passed: one result for all the jobs above. The ruleset from SETUP.md requires it before a pull request can merge.
 on:
   push:
     branches: [main]
@@ -286,3 +287,22 @@ jobs:
         run: |
           uv sync
           uv run zizmor --offline --format github .github
+
+  # The one check the ruleset requires, so a new job here needs no change on GitHub. Add every new job to needs.
+  # It runs even when a job failed. A skipped job is fine: a documentation-only change skips the tests.
+  ci-passed:
+    name: CI passed
+    needs: [changes, test, security, package, spelling, commits, zizmor]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+
+    steps:
+      - name: Every job passed or was skipped
+        env:
+          RESULTS: ${{ "{{" }} join(needs.*.result, ' ') {{ "}}" }}
+        run: |
+          echo "Results: $RESULTS"
+          case " $RESULTS " in
+            *" failure "* | *" cancelled "*) exit 1 ;;
+          esac

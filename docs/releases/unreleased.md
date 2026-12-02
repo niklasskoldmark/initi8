@@ -25,4 +25,12 @@
 - Development is now called Contributing. It still links to `CONTRIBUTING.md`.
 - Existing projects keep their README: template updates skip it. Copy the badges or sections you want from a new project.
 
-Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it.
+## Auto-merge (R11)
+
+- Dependabot's pull requests and the template update merge by themselves once CI is green. See [Auto-merge](../../README.md#auto-merge).
+- CI has a last job, **CI passed**, that needs every other job. A ruleset in `.github/rulesets/` makes it required on the default branch. Admins bypass it.
+- A new step in `SETUP.md`, "Auto-merge". `scripts/setup.sh` allows auto-merge and creates the ruleset. Rulesets on a private repo need a paid plan, so there it shows NOT AVAILABLE.
+- Existing projects: `SETUP.md` is your own, so add this line yourself, then run `scripts/setup.sh`:
+  `- [ ] **Auto-merge** (setup:auto-merge): Dependabot's and the template update's pull requests merge once "CI passed" is green.`
+
+Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it. It also adds the CI passed job to `ci.yml`, the Auto-merge workflow, and `.github/rulesets/`.

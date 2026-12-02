@@ -149,6 +149,56 @@ def test_setup_counts_vulnerability_reporting_as_done_in_a_private_repo():
   assert not any("-X" in call for call in calls)
 
 
+def test_setup_turns_on_auto_merge_with_the_ruleset(tmp_path, monkeypatch):
+  monkeypatch.chdir(tmp_path)
+  rulesets = tmp_path / ".github" / "rulesets"
+  rulesets.mkdir(parents=True)
+  (rulesets / "ci-passed.json").write_text('{"name": "CI passed"}', encoding="utf-8")
+  (rulesets / "other.json").write_text('{"name": "Other"}', encoding="utf-8")
+  gh, calls = fake_gh(
+    {("api", "repos/me/tool/rulesets"): (True, "Other\n"), ("api", "repos/me/tool", "--jq", ".visibility"): (True, "public\n")}
+  )
+  done, report = setup.check(gh, "me/tool", setup.steps(step("auto-merge")), apply=True)
+  assert ["api", "-X", "PATCH", "repos/me/tool", "-F", "allow_auto_merge=true"] in calls
+  # Only the missing ruleset is created. One GitHub has is left as it is there.
+  assert [call for call in calls if "POST" in call] == [
+    ["api", "-X", "POST", "repos/me/tool/rulesets", "--input", ".github/rulesets/ci-passed.json"]
+  ]
+  assert done == set()
+  assert report == ["FALSE   Title of auto-merge"]
+
+
+def test_setup_counts_auto_merge_as_done_with_the_ruleset(tmp_path, monkeypatch):
+  monkeypatch.chdir(tmp_path)
+  (tmp_path / ".github" / "rulesets").mkdir(parents=True)
+  (tmp_path / ".github" / "rulesets" / "ci-passed.json").write_text('{"name": "CI passed"}', encoding="utf-8")
+  gh, _calls = fake_gh(
+    {("api", "repos/me/tool/rulesets"): (True, "CI passed\n"), ("api", "repos/me/tool", "--jq", ".allow_auto_merge"): (True, "true\n")}
+  )
+  done, _report = setup.check(gh, "me/tool", setup.steps(step("auto-merge")), apply=False)
+  assert done == {"auto-merge"}
+
+
+def test_new_project_ruleset_requires_the_ci_job(generate):
+  project = generate()
+  ruleset = json.loads((project / ".github" / "rulesets" / "ci-passed.json").read_text(encoding="utf-8"))
+  check = ruleset["rules"][0]["parameters"]["required_status_checks"][0]["context"]
+  ci = (project / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+  assert f"    name: {check}\n" in ci
+  # The final job needs every other job, or a failed one could slip past the ruleset.
+  jobs = re.findall(r"^  ([\w-]+):$", ci.split("\njobs:\n")[1], re.MULTILINE)
+  needs = ci.split("  ci-passed:")[1].split("needs: [")[1].split("]")[0].split(", ")
+  assert sorted(needs) == sorted(job for job in jobs if job != "ci-passed")
+
+
+def test_auto_merge_only_for_dependabot_and_template_updates(generate):
+  workflow = (generate() / ".github" / "workflows" / "auto-merge.yml").read_text(encoding="utf-8")
+  assert "pull_request_target" not in workflow.split("\non:")[1]
+  assert "github.event.pull_request.user.login == 'dependabot[bot]'" in workflow
+  assert "head.repo.full_name == github.repository" in workflow
+  assert "gh pr merge --auto --squash" in workflow
+
+
 def test_setup_check_changes_nothing_on_github():
   gh, calls = fake_gh({})
   setup.check(gh, "me/tool", setup.steps(step("dependabot-alerts")), apply=False)
