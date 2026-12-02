@@ -456,6 +456,7 @@ Every new project needs a few one-time settings on GitHub, and a missing one bre
 | Dependabot security updates | Pull requests that fix them | Turns it on |
 | Private vulnerability reporting | The reporting link in `SECURITY.md` works. Public repos only | Turns it on |
 | Secret scanning push protection | GitHub refuses a push with a token or key in it | Turns it on, where the plan allows it |
+| CodeQL code scanning | GitHub's own analysis of the code for security bugs, beyond what ruff and pip-audit find | Turns on the default setup, where the plan allows it |
 | A GitHub App or a token for template updates | The weekly update can open pull requests, not only issues | Checks for it. You create it, see [Automatically, every week](#automatically-every-week) |
 | PyPI trusted publishing, unless Proprietary | Releases upload without a password | Creates the `pypi` environment. You add the publisher on pypi.org |
 | GitHub Pages, with `use_mkdocs` | The docs site goes live | Turns it on once the Docs workflow made the `gh-pages` branch |
@@ -463,7 +464,8 @@ Every new project needs a few one-time settings on GitHub, and a missing one bre
 
 Each step is a line with a checkbox and an id, like `- [ ] **Dependabot alerts** (setup:dependabot-alerts): ...`.
 
-- **`scripts/setup.sh`** runs `.github/scripts/setup_checklist.py apply`. It does the steps `gh` can do, checks every step it can, prints TRUE, FALSE or MANUAL for each, ticks the boxes of the ones that are done, and commits `SETUP.md`. Run it again any time.
+- **`scripts/setup.sh`** runs `.github/scripts/setup_checklist.py apply`. It does the steps `gh` can do, checks every step it can, prints TRUE, FALSE, MANUAL or NOT AVAILABLE for each, ticks the boxes of the ones that are done, and commits `SETUP.md`. Run it again any time.
+- **NOT AVAILABLE** means GitHub only offers the step for free on public repos: push protection and CodeQL. On a private repo they need a paid add-on. Close their issues as not planned, unless you buy it.
 - **The Setup workflow** runs on every push that changes `SETUP.md`. It opens an issue labeled `setup` for each open step, and closes the issue when its box is ticked. Close an issue as not planned to skip a step. It isn't opened again.
 
 `SETUP.md` works on any Git host: it's a Markdown checklist. The issues are GitHub's view of it, like the GitHub Release is a view of `docs/releases/`. Template updates skip `SETUP.md`, since your ticks are in it.
@@ -2403,7 +2405,13 @@ A project gets a release through the Template update workflow, or by hand with `
 - cspell now checks spelling in pre-commit and in a CI `spelling` job too, not only in VS Code. Same words list: `cspell.config.yaml`. See [Spell checking](#spell-checking).
 - `.github/cspell-cli.yaml` adds the Swedish dictionary for the command line, in projects with `en,sv`.
 
-Existing projects: the update changes `ci.yml` and `.pre-commit-config.yaml`, and adds `code-scanning.yml` and `.github/cspell-cli.yaml`. Words your project uses but its `cspell.config.yaml` lacks now fail pre-commit and CI. `scripts/template-update.sh` stops at pre-commit and lists them. Add the real ones to `words:`, then run `scripts/template-update.sh --continue`.
+#### CodeQL, and steps that cost money (R6)
+
+- `SETUP.md` gets a step for CodeQL code scanning. `scripts/setup.sh` turns on GitHub's default setup where the plan allows it. See [Setup checklist](#setup-checklist).
+- On a private repo, push protection and CodeQL show NOT AVAILABLE instead of FALSE: GitHub only offers them for free on public repos.
+
+Existing projects: the update changes `ci.yml` and `.pre-commit-config.yaml`, and adds `code-scanning.yml` and `.github/cspell-cli.yaml`. Words your project uses but its `cspell.config.yaml` lacks now fail pre-commit and CI. `scripts/template-update.sh` stops at pre-commit and lists them. Add the real ones to `words:`, then run `scripts/template-update.sh --continue`. `SETUP.md` is the project's own, so a project that has one gets the CodeQL step only if you add this line under Security:
+`- [ ] **CodeQL code scanning** (setup:codeql): GitHub analyzes the code for security bugs on every push and pull request. Free for public repos.`
 
 ### v0.35.1 — 2026-12-02
 

@@ -18,6 +18,8 @@ import subprocess
 import sys
 
 SETUP = Path("SETUP.md")
+# Steps GitHub only offers for free on public repos. On a private repo, they need a paid add-on.
+PAID_ON_PRIVATE = {"push-protection", "codeql"}
 STEP = re.compile(r"^- \[(?P<done>[ x])\] \*\*(?P<title>.+?)\*\* \(setup:(?P<id>[\w-]+)\): (?P<text>.*)$", re.MULTILINE)
 LABEL = "setup"
 
@@ -194,6 +196,7 @@ CHECKS: dict[str, Callable[[Gh, str], bool]] = {
   "push-protection": lambda gh, repo: push_protection_status(gh, repo) == "enabled",
   "template-updates": has_update_credentials,
   "pages": lambda gh, repo: gh(["api", f"repos/{repo}/pages"])[0],
+  "codeql": lambda gh, repo: gh(["api", f"repos/{repo}/code-scanning/default-setup", "--jq", ".state"])[1].strip() == "configured",
 }
 
 # How to do a step with gh, by id. A step may fail, for example on a plan without the feature. Then it stays open.
@@ -204,6 +207,7 @@ ACTIONS: dict[str, Callable[[Gh, str], object]] = {
   "push-protection": enable_push_protection,
   "pypi": lambda gh, repo: gh(["api", "-X", "PUT", f"repos/{repo}/environments/pypi"]),
   "pages": enable_pages,
+  "codeql": lambda gh, repo: gh(["api", "-X", "PATCH", f"repos/{repo}/code-scanning/default-setup", "-f", "state=configured"]),
 }
 
 
@@ -231,6 +235,8 @@ def check(gh: Gh, repo: str, todo: list[Step], *, apply: bool) -> tuple[set[str]
     elif CHECKS[step.id](gh, repo):
       done.add(step.id)
       report.append(f"TRUE    {step.title}")
+    elif step.id in PAID_ON_PRIVATE and not is_public(gh, repo):
+      report.append(f"NOT AVAILABLE  {step.title}: paid on a private repo. Close its issue as not planned, unless you buy it")
     else:
       report.append(f"FALSE   {step.title}")
   return done, report

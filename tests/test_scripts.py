@@ -172,3 +172,23 @@ def test_setup_checklist_follows_the_options(generate):
   assert set(setup.CHECKS) | set(setup.ACTIONS) <= set(ids)
   internal = (generate(project_slug="internal", license="Proprietary") / "SETUP.md").read_text(encoding="utf-8")
   assert {"pypi", "pages", "integration-secrets"}.isdisjoint(found.id for found in setup.steps(internal))
+
+
+def test_setup_turns_on_codeql():
+  gh, calls = fake_gh({("api", "repos/me/tool/code-scanning/default-setup", "--jq", ".state"): (True, "configured\n")})
+  done, _report = setup.check(gh, "me/tool", setup.steps(step("codeql")), apply=True)
+  assert ["api", "-X", "PATCH", "repos/me/tool/code-scanning/default-setup", "-f", "state=configured"] in calls
+  assert done == {"codeql"}
+
+
+def test_setup_says_not_available_for_a_paid_step_on_a_private_repo():
+  gh, _calls = fake_gh({("api", "repos/me/tool", "--jq", ".visibility"): (True, "private\n")})
+  done, report = setup.check(gh, "me/tool", setup.steps(step("push-protection")), apply=True)
+  assert done == set()
+  assert report[0].startswith("NOT AVAILABLE")
+
+
+def test_setup_says_false_for_a_paid_step_on_a_public_repo():
+  gh, _calls = fake_gh({("api", "repos/me/tool", "--jq", ".visibility"): (True, "public\n")})
+  _done, report = setup.check(gh, "me/tool", setup.steps(step("codeql")), apply=False)
+  assert report[0].startswith("FALSE")

@@ -13,6 +13,7 @@ This file is the project's own: template updates skip it.
 - [ ] **Dependabot security updates** (setup:dependabot-security-updates): Dependabot opens a pull request that fixes a vulnerable dependency. Settings → Advanced Security → Dependabot security updates. `scripts/setup.sh` turns it on.
 - [ ] **Private vulnerability reporting** (setup:vulnerability-reporting): lets people report a vulnerability privately, as `SECURITY.md` says. Public repos only. Settings → Advanced Security → Private vulnerability reporting. `scripts/setup.sh` turns it on.
 - [ ] **Secret scanning push protection** (setup:push-protection): GitHub refuses a push with a token or key in it. Free for public repos. Settings → Advanced Security → Push protection. `scripts/setup.sh` turns it on where GitHub allows it.
+- [ ] **CodeQL code scanning** (setup:codeql): GitHub analyzes the code for security bugs on every push and pull request, and shows them in the Security tab. Free for public repos. Settings → Advanced Security → CodeQL analysis → Default. `scripts/setup.sh` turns it on where GitHub allows it.
 
 ## Template updates
 
