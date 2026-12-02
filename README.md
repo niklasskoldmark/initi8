@@ -625,6 +625,7 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 | 3 | Migration paths from a smaller size to a bigger one | A project that starts small can grow without starting over. See [Growing a project](#growing-a-project). Depends on project sizes. |
 | 3 | Deployment options: Docker, and Kubernetes or other targets | Services, like a FastAPI app, need an image and a way to run it. See [Deployment](#deployment). |
 | 3 | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
+| 3 | One shared environment for development, CI and deployment, as a dev container | The same container locally, in CI on any platform, and as the base of the deployed image. See [Shared environment](#shared-environment). |
 | 4 | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
 | 4 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
 
@@ -649,6 +650,44 @@ What cruft can't do is move your own code into the new structure, because it onl
 That part needs a migration script per step, for example `simple → medium`, that moves modules and fixes imports.
 Each script would be tested in initi8's own CI, on a generated project of the smaller size.
 
+#### Shared environment
+
+Development, CI and deployment all need an environment: an OS, Python, uv and system libraries.
+The [dev container](https://containers.dev) standard describes it once, in `.devcontainer/devcontainer.json`.
+VS Code opens it locally.
+CI runs inside it: the [devcontainers/ci](https://github.com/devcontainers/ci) action on GitHub, a task on Azure DevOps, and the [devcontainer CLI](https://github.com/devcontainers/cli) on any other platform that runs Docker.
+Dependabot keeps its features and base images up to date.
+
+One Dockerfile with three stages, all from the same base:
+
+```mermaid
+flowchart LR
+  base["base<br>OS, uv, Python"]:::stage
+  dev["dev<br>adds the dev tools"]:::stage
+  runtime["runtime<br>only the installed app"]:::stage
+  base --> dev
+  base --> runtime
+  dev --> vscode("VS Code<br>local work"):::tool
+  dev --> ci{{"CI<br>any platform"}}:::service
+  runtime --> deploy{{"Deployment<br>compose, Kubernetes"}}:::service
+
+  classDef stage fill:#fef9c3,stroke:#a16207,color:#0b1220
+  classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
+  classDef service fill:#dcfce7,stroke:#15803d,color:#0b1220
+```
+
+Per project size:
+
+- **simple:** no container. `uv.lock` already pins Python and every package, so CI on a plain runner gives the same result.
+- **medium:** a dev container that local work and CI share. Worth it once the project needs something outside Python, like a specific OpenSSL.
+- **complex:** the three-stage Dockerfile for dev, CI and deployment, plus Score for compose and Kubernetes.
+
+Watch out for:
+
+- Building the image in every CI run is slow. Pre-build it, push it to a registry like GHCR, and let CI pull it.
+- Macs with Apple Silicon are ARM, most CI runners are x86. Build the image for both.
+- Several Python versions need one image per version, or uv installing them inside one image.
+
 #### Deployment
 
 Deployment files solve different layers. Most projects need only the first one or two.
@@ -670,6 +709,7 @@ A `deployment` choice could follow the project sizes:
 - OpenTofu as a separate, later option, for projects that also create their own infrastructure.
 
 This fits best together with the FastAPI service option, since a service is what usually gets deployed.
+The `runtime` stage in [Shared environment](#shared-environment) is the image that gets deployed.
 
 #### Other platforms
 
@@ -691,7 +731,7 @@ zizmor only checks GitHub workflows, so other platforms need another way to lint
 
 Suggested order:
 
-1. Make the CI files thin wrappers around one portable command.
+1. Make the CI files thin wrappers around one portable command. With a [shared environment](#shared-environment), the command runs inside the same container everywhere.
 2. A Renovate option.
 3. A `git_platform` choice that generates each platform's wrappers, templates and label sync. Start with the platform that is actually needed.
 
