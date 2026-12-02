@@ -1,0 +1,11 @@
+# Files this project copies from other repos. The File sync workflow keeps the copies up to date,
+# and opens a pull request when one changed. Empty by default. Add one [[file]] entry per file or folder:
+#
+# [[file]]
+# repo = "owner/name"             # the repo to copy from
+# path = "tests/data/cases.json"  # a file or a folder in that repo
+# to = "tests/data/cases.json"    # where it goes here. Default: the same path
+# ref = "main"                    # a branch, tag or commit. Default: the repo's default branch
+#
+# A private repo needs the GitHub App for template updates installed on it.
+# See "File sync" in the initi8 README.

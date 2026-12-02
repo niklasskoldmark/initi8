@@ -40,6 +40,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -82,6 +83,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -151,6 +153,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -193,6 +196,7 @@ The diagrams that show how the parts work together are in [ARCHITECTURE.md](ARCH
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -227,6 +231,7 @@ The diagrams that show how the parts work together are in [ARCHITECTURE.md](ARCH
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -285,6 +290,7 @@ Add `AGENTS.md` only once the project has a version with the markers, from v0.34
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -361,6 +367,7 @@ The template keeps neutral defaults for everyone else. You still see every quest
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -439,6 +446,7 @@ Find the folder with `git config --show-origin --get-all core.hooksPath`.
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -492,6 +500,7 @@ Each step is a line with a checkbox and an id, like `- [ ] **Dependabot alerts**
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -537,6 +546,7 @@ mypackage/
 ├── .devcontainer/          optional: Dockerfile, devcontainer.json, post-create.sh
 ├── .env.example            optional: setting names for .env, never secrets
 ├── .github/rulesets/       branch rules that scripts/setup.sh creates on GitHub
+├── .github/sync-files.toml files copied from other repos, empty by default
 └── .github/, .vscode/ and the other tool settings
 ```
 
@@ -586,6 +596,7 @@ Its advice on code still holds: avoid circular imports, hidden coupling and glob
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -665,6 +676,7 @@ Run all of them by hand with `uv run pre-commit run --all-files`, or with `scrip
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -729,6 +741,7 @@ A project that really needs a banned package removes its line there, or adds `# 
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -782,6 +795,7 @@ A function that raises needs `Raises:`.
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -834,6 +848,7 @@ If a module needs an optional dependency that isn't installed, add its path to `
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -888,6 +903,7 @@ Doctests count too, so a high number doesn't prove the important code is tested.
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -942,6 +958,7 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -999,6 +1016,7 @@ The template follows its advice:
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1061,6 +1079,7 @@ A CI step fails the Dependabot PR until the two versions match, and says what to
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1120,6 +1139,7 @@ It's `pull_request`, never `pull_request_target`, so a fork's pull request can't
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1182,6 +1202,7 @@ layers = ["mypackage.interface", "mypackage.domain", "mypackage.persistence"]
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1234,6 +1255,7 @@ The pre-commit hook "submodules in Dependabot" stops a commit that has a `.gitmo
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1290,6 +1312,7 @@ Fix by adding or removing the dependency, with `uv add` or `uv remove`. For a fa
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1346,6 +1369,7 @@ For every repo on your Mac, including ones not made from initi8, also list them 
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1401,6 +1425,7 @@ GitHub offers it for public repos only. In a private repo, the people who can se
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1479,6 +1504,7 @@ To fix a bad message:
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1538,6 +1564,7 @@ A broken package then fails on the push that broke it, not at the release.
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1594,6 +1621,7 @@ When a new Python version comes out, change it there. The next template update a
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1647,6 +1675,7 @@ hatchling puts it in the wheel by itself.
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1681,6 +1710,7 @@ Markdown keeps trailing spaces, since two spaces at the end of a line are a line
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1739,6 +1769,7 @@ See [Turning on an option](#turning-on-an-option).
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1800,6 +1831,7 @@ initi8 has its own `AGENTS.md` at the root, for work on the template. Its checkl
 - **Secrets**
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1882,6 +1914,7 @@ See [Turning on an option](#turning-on-an-option).
 - [Secrets](#secrets)
 - **Private folder**
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1927,6 +1960,7 @@ It only exists on your machine, so put conclusions that matter to others in the 
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - **Integration tests**
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -1960,6 +1994,56 @@ Run the integration tests locally:
 RUN_INTEGRATION_TESTS=1 uv run pytest tests/integration --no-cov
 ```
 
+## File sync
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- **File sync**
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+Some files are copies from another repo, like test data from an upstream mirror. The **File sync** workflow (`.github/workflows/file-sync.yml`) keeps them up to date. It runs every Monday, or by hand from the Actions tab.
+
+List the copies in `.github/sync-files.toml`. It's empty in a new project, so the workflow does nothing until you add one:
+
+```toml
+[[file]]
+repo = "me/spar-upstream"         # the repo to copy from
+path = "testdata"                 # a file or a folder in that repo
+to = "tests/data"                 # where it goes here. Default: the same path
+ref = "main"                      # a branch, tag or commit. Default: the repo's default branch
+```
+
+- **When a copy changed,** it opens a pull request on the branch `file-sync`, or updates the open one. CI runs on it. It's not auto-merged: a change from another repo is worth a look.
+- **It only adds and changes files.** A file removed from a source folder stays here until you delete it.
+- **A target must be inside the project.** `..`, an absolute path or `.git/` stops the run with a message.
+- **Public repos** work with the built-in token.
+- **A private repo** needs the GitHub App for template updates, installed on that repo too. The workflow reads the sources with an App token that can only read. It pushes the branch with a second token, for this repo only.
+- `.github/scripts/sync_files.py` does the copying, with `gh api`. Run it locally with `python3 .github/scripts/sync_files.py`, to try a new entry.
+
 ## Spell checking
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1977,6 +2061,7 @@ RUN_INTEGRATION_TESTS=1 uv run pytest tests/integration --no-cov
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - **Spell checking**
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2024,6 +2109,7 @@ Use it for projects with Swedish APIs, field names or documentation.
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - **License**
 - [Table of contents](#table-of-contents)
@@ -2069,6 +2155,7 @@ This table is a summary, not legal advice. For work code, check your organizatio
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - **Table of contents**
@@ -2138,6 +2225,7 @@ Good to know about the boxes:
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2181,6 +2269,7 @@ It needs a GitHub Copilot subscription and the Copilot Chat extension, which VS 
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2235,6 +2324,7 @@ The release commit is a `chore`, so it passes the commit message check and doesn
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2274,6 +2364,7 @@ No API tokens needed.
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2312,6 +2403,7 @@ cruft compares that commit with the newest one in initi8, and turns the differen
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2408,6 +2500,7 @@ Good to know:
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2484,6 +2577,7 @@ Good to know:
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2536,6 +2630,7 @@ The file is on the project's skip list, so cruft never merges it. Instead, after
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2580,6 +2675,7 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2618,6 +2714,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2674,7 +2771,13 @@ A project gets a release through the Template update workflow, or by hand with `
 - The Template update workflow also starts on the event `initi8-release`.
 - Needs the App's credentials in initi8 too. See [Releasing initi8](#releasing-initi8). Without them, nothing changes.
 
-Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it. It also adds the CI passed job to `ci.yml`, the Auto-merge workflow, and `.github/rulesets/`. `template-update.yml` gets the `initi8-release` event.
+#### File sync (R4)
+
+- A new File sync workflow copies files from other repos, every Monday. It opens a pull request when a copy changed. See [File sync](#file-sync).
+- The list is `.github/sync-files.toml`, empty by default, so nothing happens until you add an entry.
+- A private source needs the GitHub App installed on it. The workflow reads sources with a token that can only read.
+
+Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it. It also adds the CI passed job to `ci.yml`, the Auto-merge workflow, and `.github/rulesets/`. `template-update.yml` gets the `initi8-release` event. The File sync workflow, its script and an empty `.github/sync-files.toml` are new.
 
 ### v0.36.0 — 2026-12-02
 
@@ -2693,6 +2796,7 @@ Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2752,6 +2856,7 @@ Then run `scripts/github-app.sh` once per project, to replace the "template upda
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2792,6 +2897,7 @@ Existing projects: nothing to do.
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2857,6 +2963,7 @@ Changes from before the first release are in [before-v0.19.0.md](docs/releases/b
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2889,6 +2996,7 @@ The ideas for later, with an ID like R7, priority and effort, are in [ROADMAP.md
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2944,6 +3052,7 @@ When you change the template, `AGENTS.md` at the root has the checklist. Coding 
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -2988,6 +3097,7 @@ Generated projects get `check.sh`, `ship.sh`, their own `release.sh`, and `templ
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)
@@ -3097,6 +3207,7 @@ Release when a set of changes is done and CI is green, not after every commit.
 - [Secrets](#secrets)
 - [Private folder](#private-folder)
 - [Integration tests](#integration-tests)
+- [File sync](#file-sync)
 - [Spell checking](#spell-checking)
 - [License](#license)
 - [Table of contents](#table-of-contents)

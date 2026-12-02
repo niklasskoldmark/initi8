@@ -12,6 +12,7 @@ from conftest import ROOT, load
 import pytest
 
 blocks = load("{{cookiecutter.project_slug}}/.github/scripts/template_blocks.py", "template_blocks")
+sync_files = load("{{cookiecutter.project_slug}}/.github/scripts/sync_files.py", "sync_files")
 
 TEMPLATE_UPDATE = ROOT / "{{cookiecutter.project_slug}}" / "scripts" / "template-update.sh"
 
@@ -316,3 +317,60 @@ def test_github_app_reuses_the_app_made_before(tmp_path, monkeypatch):
 
   assert app.main([], gh) == 0
   assert opened == ["https://github.com/apps/me-updates/installations/new"]
+
+
+def fake_contents(files):
+  # A fake gh for the contents API, from a dict of repo paths to bytes. A folder is any prefix of a path.
+  calls = []
+
+  def gh(arguments) -> tuple[bool, bytes]:
+    calls.append(arguments)
+    raw = "Accept: application/vnd.github.raw" in arguments
+    path = arguments[-1].split("/contents/")[1].split("?")[0]
+    if path in files:
+      return True, files[path] if raw else json.dumps({"type": "file", "path": path}).encode()
+    inside = sorted({name[len(path) + 1 :].split("/")[0] for name in files if name.startswith(path + "/")})
+    if not inside:
+      return False, b""
+    listing = [{"path": f"{path}/{name}", "type": "file" if f"{path}/{name}" in files else "dir"} for name in inside]
+    return True, json.dumps(listing).encode()
+
+  return gh, calls
+
+
+def test_sync_list_is_empty_in_a_new_project(generate):
+  text = (generate() / ".github" / "sync-files.toml").read_text(encoding="utf-8")
+  assert sync_files.entries(text) == []
+
+
+@pytest.mark.parametrize("target", ["../outside.json", "/etc/passwd", ".git/hooks/pre-commit"])
+def test_sync_refuses_targets_outside_the_project(target):
+  with pytest.raises(ValueError, match="inside the project"):
+    sync_files.entries(f'[[file]]\nrepo = "me/data"\npath = "a.json"\nto = "{target}"')
+
+
+def test_sync_copies_a_folder_and_writes_only_what_changed(tmp_path):
+  gh, calls = fake_contents({"cases/a.json": b"new", "cases/deep/b.json": b"same", "other.txt": b"x"})
+  (tmp_path / "tests" / "data" / "deep").mkdir(parents=True)
+  (tmp_path / "tests" / "data" / "deep" / "b.json").write_bytes(b"same")
+  todo = sync_files.entries('[[file]]\nrepo = "me/data"\npath = "cases"\nto = "tests/data"\nref = "v2"')
+  assert sync_files.sync(gh, todo, tmp_path) == ["tests/data/a.json"]
+  assert (tmp_path / "tests" / "data" / "a.json").read_bytes() == b"new"
+  assert all(call[-1].endswith("?ref=v2") for call in calls)
+
+
+def test_sync_stops_on_a_source_it_cannot_read(tmp_path, monkeypatch, capsys):
+  monkeypatch.chdir(tmp_path)
+  (tmp_path / ".github").mkdir()
+  (tmp_path / ".github" / "sync-files.toml").write_text('[[file]]\nrepo = "me/private"\npath = "x.json"', encoding="utf-8")
+  gh, _calls = fake_contents({})
+  assert sync_files.main(gh) == 1
+  assert "Can't read x.json in me/private" in capsys.readouterr().err
+
+
+def test_file_sync_workflow_reads_sources_with_a_read_only_token(generate):
+  workflow = (generate() / ".github" / "workflows" / "file-sync.yml").read_text(encoding="utf-8")
+  sources = workflow.split("name: App token for the sources")[1].split("\n\n")[0]
+  assert "permission-contents: read" in sources
+  assert "write" not in sources
+  assert "pull_request" not in workflow

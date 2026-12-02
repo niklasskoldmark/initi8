@@ -39,4 +39,10 @@
 - The Template update workflow also starts on the event `initi8-release`.
 - Needs the App's credentials in initi8 too. See [Releasing initi8](../../README.md#releasing-initi8). Without them, nothing changes.
 
-Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it. It also adds the CI passed job to `ci.yml`, the Auto-merge workflow, and `.github/rulesets/`. `template-update.yml` gets the `initi8-release` event.
+## File sync (R4)
+
+- A new File sync workflow copies files from other repos, every Monday. It opens a pull request when a copy changed. See [File sync](../../README.md#file-sync).
+- The list is `.github/sync-files.toml`, empty by default, so nothing happens until you add an entry.
+- A private source needs the GitHub App installed on it. The workflow reads sources with a token that can only read.
+
+Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it. It also adds the CI passed job to `ci.yml`, the Auto-merge workflow, and `.github/rulesets/`. `template-update.yml` gets the `initi8-release` event. The File sync workflow, its script and an empty `.github/sync-files.toml` are new.

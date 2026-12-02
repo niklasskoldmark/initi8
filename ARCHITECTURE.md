@@ -75,7 +75,10 @@ flowchart TB
     relw{{"Release workflow"}}:::service
     toc{{"Markdown TOC<br>workflow"}}:::service
     am{{"Auto-merge<br>workflow"}}:::service
+    fs{{"File sync<br>workflow"}}:::service
   end
+
+  other{{"Other repos<br>optional"}}:::service
 
   pypi{{"PyPI"}}:::service
 
@@ -85,6 +88,7 @@ flowchart TB
   dep -- "pull request" --> proj
   tu -- "pull request" --> proj
   am -- "merges those two<br>once CI passed" --> proj
+  other -- "files" --> fs -- "pull request" --> proj
   pub -- "on a version tag" --> pypi
 
   classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
@@ -100,6 +104,7 @@ Read it from the top:
 - `git push` sends the code to GitHub. The workflows there run on every push.
 - Dependabot and the Template update workflow send changes back as pull requests.
 - The Auto-merge workflow merges those pull requests once CI passed. It needs the auto-merge step in `SETUP.md`.
+- The File sync workflow copies files from other repos, when `.github/sync-files.toml` lists any, and opens a pull request when one changed.
 - The Publish workflow uploads a release to PyPI.
 
 ### Which file configures which tool
@@ -130,6 +135,7 @@ flowchart LR
   wfs[".github/workflows/"]:::file --> actions{{"GitHub Actions"}}:::service
   dpb[".github/dependabot.yml"]:::file --> dep{{"Dependabot"}}:::service
   rsf[".github/rulesets/"]:::file -- "scripts/setup.sh" --> rules{{"GitHub rulesets"}}:::service
+  sft[".github/sync-files.toml"]:::file --> fsw{{"File sync workflow"}}:::service
   envf[".env and ~/.config/<br>names here, secrets outside"]:::file --> sets("settings.py<br>optional"):::tool
   dcj[".devcontainer/"]:::file --> devc{{"Docker, VS Code<br>and Codespaces"}}:::service
   agm["AGENTS.md<br>ARCHITECTURE.md"]:::file --> agents("coding assistants:<br>Claude Code, Codex, Copilot, Cursor"):::tool
@@ -167,6 +173,8 @@ flowchart TB
   dep -. "pull request" .-> am
   tu -. "pull request" .-> am
   am -. "merge" .-> push
+  fs{{"File sync workflow<br>every week"}}:::service
+  fs -. "pull request" .-> push
 
   classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
   classDef file fill:#fef9c3,stroke:#a16207,color:#0b1220
@@ -353,6 +361,7 @@ Mistakes that got past the checks once. Each one is now guarded by a test or a c
 ## Cleanup candidates
 
 - `newest_release()` in the template's `scripts/template-update.sh` and the tag lookup in `scripts/new-project.sh` do the same thing. One shared script could serve both.
+- The App token step, and the bot's git name and email, are in three of the template's workflows: Template update, Auto-merge and File sync. A local composite action in `.github/actions/` could hold them once.
 
 ## References
 
