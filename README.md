@@ -47,10 +47,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
-  - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
@@ -2118,10 +2117,9 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
-  - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2132,7 +2130,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.22.2 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2153,10 +2151,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.22.2 — 2026-12-02**
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
-  - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2188,10 +2185,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - **v0.22.1 — 2026-12-02**
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
-  - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2224,10 +2220,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
   - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
   - **v0.22.0 — 2026-12-02**
-  - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2256,47 +2251,6 @@ A project gets a release through the Template update workflow, or by hand with `
 
 - Effort uses 1 to 5, like priority. 1 is about an hour, 5 a month or more.
 - New TODO rows: `gh` commands for releases and pull requests, a project description for people and coding assistants, ignore rules and an agent workflow for the assistants, and mirroring of external documents.
-
-### v0.21.0 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.22.1 — 2026-12-02](#v0221--2026-12-02)
-  - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
-  - **v0.21.0 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Template updates that can push
-
-- The Template update workflow failed on its first real run. GitHub's built-in token may never change workflow files, and the update changed `ci.yml`. No setting fixes that.
-- It now works at three levels. With nothing set up, it opens an issue with the commands to run the update by hand. With a token or a GitHub App, it opens the pull request itself, and CI starts by itself. See [Automatically, every week](#automatically-every-week).
-- The pull request lists files with conflict markers too, not only `.rej` files.
-- The repo setting "Allow GitHub Actions to create and approve pull requests" isn't needed any more.
-- The TODO list has an Effort column, and new rows: the setup checklist, an App created from a manifest, releases pushed to every project at once, and file sync from other repos.
-
-Existing projects: nothing to do for the issue level. For pull requests, set up the App or the token.
 
 <!-- releases end -->
 
