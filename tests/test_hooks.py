@@ -187,6 +187,19 @@ def test_env_files_stay_out_of_git(generate):
   assert "!.env.example" in ignored
 
 
+@pytest.mark.parametrize("settings", [True, False])
+def test_contributing_holds_what_the_template_keeps_current(generate, settings):
+  project = generate(use_settings=str(settings).lower())
+  contributing = (project / "CONTRIBUTING.md").read_text(encoding="utf-8")
+  readme = (project / "README.md").read_text(encoding="utf-8")
+  assert "| `scripts/template-update.sh` |" in contributing
+  assert "## Conventions" in contributing
+  assert ("## Configuration" in contributing) is settings
+  assert "[CONTRIBUTING.md](CONTRIBUTING.md)" in readme
+  assert "## Conventions" not in readme
+  assert "scripts/release.sh" not in readme
+
+
 def test_template_readme_keeps_the_tag():
   # initi8's own TOC hook and workflow must skip the template folder. A generated list there would end up in every project.
   readme = (Path(__file__).resolve().parent.parent / "{{cookiecutter.project_slug}}" / "README.md").read_text(encoding="utf-8")

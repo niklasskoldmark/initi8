@@ -40,7 +40,7 @@ Code you write is code someone has to maintain.
 - Then widely used packages with active maintenance.
 - Write your own only when nothing fits. Say why in a comment.
 
-The README's Conventions section lists the choices already made: httpx for HTTP, SQLModel for stored data, Pydantic at the edges, dataclasses for small internal values.
+`CONTRIBUTING.md`'s Conventions section lists the choices already made: httpx for HTTP, SQLModel for stored data, Pydantic at the edges, dataclasses for small internal values.
 
 ## Working style
 
@@ -83,7 +83,7 @@ These rules come from mistakes coding assistants often make. Follow them even wh
 
 1. `scripts/check.sh` passes. Every behavior the task asked for has a test. Coverage stays at 80% or more.
 2. `ARCHITECTURE.md` still matches: a new part is in the code map, a changed flow is described, and a decision with a reason is under Decisions.
-3. Docstrings describe what changed, with an example where it helps.
+3. Docstrings describe what changed, with an example where it helps. `CONTRIBUTING.md` still matches how to set up, check and release.
 4. `README.md` still matches: usage examples, and any diagram or table that the change touches.
 5. Comments at the top of each workflow and script still say what it does.
 6. New packages are in `pyproject.toml`, through `uv add`, so deptry finds them.
