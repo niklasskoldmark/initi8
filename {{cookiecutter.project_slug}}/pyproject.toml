@@ -109,16 +109,23 @@ trim = true
 conventional_commits = true
 filter_unconventional = true
 split_commits = false
+# The number in each group sorts the sections. The template strips it from the heading.
 commit_parsers = [
-  { message = "^feat", group = "Added" },
-  { message = "^fix", group = "Fixed" },
-  { message = "^perf", group = "Performance" },
-  { message = "^refactor", group = "Changed" },
-  { message = "^docs", group = "Documentation" },
+  { field = "breaking", pattern = "true", group = "<!-- 0 -->Breaking changes" },
+  { message = "^feat", group = "<!-- 1 -->Added" },
+  { message = "^fix", group = "<!-- 2 -->Fixed" },
+  { message = "^perf", group = "<!-- 4 -->Performance" },
+  { message = "^refactor", group = "<!-- 3 -->Changed" },
+  { message = "^docs", group = "<!-- 6 -->Documentation" },
+  { message = "^revert", group = "<!-- 5 -->Reverted" },
+  { message = "^build", group = "<!-- 7 -->Build" },
   { message = "^chore", skip = true },
   { message = "^ci", skip = true },
+  { message = "^test", skip = true },
+  { message = "^style", skip = true },
 ]
-protect_breaking_commits = false
+# A breaking change is always listed, even as chore! or ci!, like dropping a Python version.
+protect_breaking_commits = true
 filter_commits = false
 tag_pattern = "v[0-9]*"
 skip_tags = ""

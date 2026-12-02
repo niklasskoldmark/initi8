@@ -44,6 +44,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -656,7 +657,7 @@ The template only ships an empty starting changelog, and git-cliff writes the re
 A pre-generation hook checks the answers before any file is written:
 
 - `project_slug` is a valid PyPI name.
-- `package_name` is a valid Python name, not a keyword like `import`, and not a standard library module like `json`. Such a name would shadow the standard library, or be shadowed by it.
+- `package_name` is a valid Python name, not a keyword like `import`, and not a standard library module like `json`. Such a name would shadow the standard library, or be shadowed by it. `test` and `tests` are blocked too, since they clash with the `tests/` folder.
 - `class_name` is a valid Python name.
 - `python_requires` has the form `>=3.N`, from 3.11 to the newest version initi8 knows.
 
@@ -1160,6 +1161,20 @@ So every message is checked:
 - **In CI**, by the `commits` job. It checks every new commit in a push or pull request, and the pull request title. With "Squash and merge", the title becomes the commit message on `main`. Merge commits are skipped.
 
 Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore` and `revert`. A scope is optional, like `fix(parser): ...`. A `!` marks a breaking change, like `feat!: ...`.
+
+Where each type ends up in `CHANGELOG.md`:
+
+| Type | Changelog section |
+|------|-------------------|
+| any type with `!`, like `chore!: drop Python 3.11` | Breaking changes, always first |
+| `feat` | Added |
+| `fix` | Fixed |
+| `refactor` | Changed |
+| `perf` | Performance |
+| `revert` | Reverted |
+| `docs` | Documentation |
+| `build` | Build |
+| `chore`, `ci`, `test`, `style` | left out |
 
 Dependabot's messages pass too. It writes `ci(deps): bump ...` for actions and `chore(deps): bump ...` for packages.
 
@@ -1867,6 +1882,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -1897,6 +1913,60 @@ Good to know:
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
 
+### 2026-12-02 — changelog sections, TOC workflow race
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — changelog sections, TOC workflow race**
+  - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
+  - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- A breaking change is always in the changelog, under Breaking changes, first. Before, `chore!: drop Python 3.11` was skipped like any chore. See [Commit message check](#commit-message-check).
+- `revert` and `build` get their own sections. `test` and `style` are left out, like `chore` and `ci`.
+- The Markdown TOC workflow: two pushes close together no longer race. The second run waits, and pulls the first one's commit before it pushes.
+- `package_name` can't be `test` or `tests`.
+
 ### 2026-12-02 — class name from the import name
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1918,6 +1988,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - **2026-12-02 — class name from the import name**
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -1970,6 +2041,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - **2026-12-02 — package names, Python versions, update test**
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2027,6 +2099,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - **2026-12-02 — package check and release order**
@@ -2081,6 +2154,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2135,6 +2209,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2191,6 +2266,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2245,6 +2321,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2295,6 +2372,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2346,6 +2424,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2396,6 +2475,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2447,6 +2527,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2498,6 +2579,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2548,6 +2630,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2599,6 +2682,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2654,6 +2738,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2705,6 +2790,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2760,6 +2846,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2811,6 +2898,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2868,6 +2956,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2918,6 +3007,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
@@ -2976,6 +3066,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
   - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)

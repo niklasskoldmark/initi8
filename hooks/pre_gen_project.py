@@ -21,8 +21,9 @@ if not re.fullmatch(r"[a-z_][a-z0-9_]*", PACKAGE_NAME):
   errors.append(f"package_name {PACKAGE_NAME!r}: use lowercase letters, digits and underscores, like my_package.")
 
 # A keyword can't be imported. A standard library name would be shadowed, or would shadow your package.
-if keyword.iskeyword(PACKAGE_NAME) or PACKAGE_NAME in sys.stdlib_module_names:
-  errors.append(f"package_name {PACKAGE_NAME!r}: that name is taken by Python itself. Pick another.")
+# test and tests clash with the tests/ folder when pytest imports the test files.
+if keyword.iskeyword(PACKAGE_NAME) or PACKAGE_NAME in sys.stdlib_module_names or PACKAGE_NAME in {"test", "tests"}:
+  errors.append(f"package_name {PACKAGE_NAME!r}: that name is taken by Python or by the tests folder. Pick another.")
 
 # The main class in core.py. CapWords by convention, like MyPackage.
 if not CLASS_NAME.isidentifier() or keyword.iskeyword(CLASS_NAME):
