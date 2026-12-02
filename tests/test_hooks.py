@@ -138,6 +138,16 @@ def test_template_readme_keeps_the_tag():
   assert "TOC section" not in readme
 
 
+def test_template_update_workflow(generate):
+  workflow = (generate() / ".github" / "workflows" / "template-update.yml").read_text(encoding="utf-8")
+  # The built-in token only reads. Pushes go through the App or the token, which may change workflow files.
+  assert "      contents: read" in workflow
+  assert "      contents: write" not in workflow
+  assert "permission-workflows: write" in workflow
+  assert "secrets.TEMPLATE_UPDATE_TOKEN" in workflow
+  assert "gh issue create" in workflow
+
+
 def test_security_policy(generate):
   project = generate(project_slug="my-package")
   assert "github.com/niklasskoldmark/my-package/security/advisories/new" in (project / "SECURITY.md").read_text(encoding="utf-8")

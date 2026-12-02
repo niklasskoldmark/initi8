@@ -47,6 +47,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -130,6 +131,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 | Automation | **pre-commit** | Runs the checks on your machine every time you commit. Stops the commit if one fails. Also checks the commit message. | [Home](https://pre-commit.com) · [GitHub](https://github.com/pre-commit/pre-commit) |
 |  | **conventional-pre-commit** | Checks that a commit message follows Conventional Commits, like `feat: add a parser`. git-cliff needs that format. Runs as a pre-commit hook after you write the message, and in CI. See [Commit message check](#commit-message-check). | [GitHub](https://github.com/compilerla/conventional-pre-commit) · [Conventional Commits](https://www.conventionalcommits.org) |
 |  | **GitHub Actions** | Runs the workflows in `.github/workflows/` on GitHub: CI, security, template updates, publishing and optional integration tests. | [Docs](https://docs.github.com/actions) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub#GitHub_Actions) |
+|  | **GitHub App** (optional) | Your own small App that lets the Template update workflow push template changes and open pull requests. Each run gets a token that lasts one hour. See [Automatically, every week](#automatically-every-week). | [Docs](https://docs.github.com/apps) · [Action](https://github.com/actions/create-github-app-token) |
 |  | **Dependabot** | Opens a pull request every week when a package or a GitHub Action is outdated. | [Docs](https://docs.github.com/code-security/dependabot) · [GitHub](https://github.com/dependabot/dependabot-core) · [Wikipedia: software bot](https://en.wikipedia.org/wiki/Software_bot) |
 |  | **Markdown TOC** (optional) | Turns `[TOC]` or `[[_TOC_]]` in a Markdown file into a table of contents, on GitHub only, with a small Contents box under every heading. A pre-commit hook and a workflow keep it up to date. With `markdown_toc=true`. See [Table of contents](#table-of-contents). | [Wikipedia: table of contents](https://en.wikipedia.org/wiki/Table_of_contents) |
 | Release | **bump-my-version** | Raises the version number in pyproject.toml and `__init__.py`, commits and tags it. | [Docs](https://callowayproject.github.io/bump-my-version/) · [GitHub](https://github.com/callowayproject/bump-my-version) · [Wikipedia: software versioning](https://en.wikipedia.org/wiki/Software_versioning) |
@@ -534,20 +536,23 @@ sequenceDiagram
   W->>C: cruft check --checkout the release
   C->>P: read .cruft.json: template URL and commit
   C->>T: is the project on that release?
-  alt no
-    C-->>W: up to date, nothing to do
-  else yes
+  alt up to date
+    C-->>W: nothing to do
+    W->>P: close an open update issue, if there is one
+  else a GitHub App or a token is set up
     W->>C: cruft update --checkout the release
     C->>T: render the old and the new template version
     C->>P: apply the difference on the branch template-update
-    W->>P: commit, push, open a pull request
-    W->>P: start the CI workflow on the branch
-    P-->>You: pull request, with .rej files if something didn't merge
-    You->>P: review, fix any .rej files, merge
+    W->>P: commit, push, open a pull request. CI starts by itself
+    P-->>You: pull request, listing any file that didn't merge
+    You->>P: review, fix those files, merge
+  else no credentials
+    W->>P: open an issue with the commands for the release
+    You->>P: run the update by hand, push, merge
   end
 ```
 
-The section [Staying in sync with the template](#staying-in-sync-with-the-template) explains the commands and the setting this needs.
+The section [Staying in sync with the template](#staying-in-sync-with-the-template) explains the commands, and how to set up the App or the token.
 
 ## Usage
 
@@ -2008,23 +2013,53 @@ cruft compares that commit with the newest one in initi8, and turns the differen
 <!-- TOC end -->
 
 The **Template update** workflow (`.github/workflows/template-update.yml`) runs every Monday.
-It looks for the newest initi8 release, a tag like `v0.19.0`.
-If the project isn't on it yet, it runs `cruft update` to that release on the branch `template-update`, opens a pull request and starts CI on it.
+It looks for the newest initi8 release, a tag like `v0.21.0`.
 Work on initi8 between releases doesn't reach projects. A template without tags: the workflow uses its newest commit instead.
-Review the pull request like any other, and merge it when CI is green.
+If the project isn't on the newest release yet, what happens next depends on the credentials it finds:
 
-It needs one repo setting, once per project:
-Settings → Actions → General → Workflow permissions → **Allow GitHub Actions to create and approve pull requests**.
+| Set up | What the workflow does |
+|--------|------------------------|
+| Nothing | Opens an issue, "Template update to initi8 v0.21.0", with the commands to run the update by hand. The issue closes by itself once the project is on that release |
+| A token: the secret `TEMPLATE_UPDATE_TOKEN` | Runs `cruft update` on the branch `template-update`, pushes it and opens a pull request. CI starts by itself |
+| A GitHub App: the variable `TEMPLATE_UPDATE_APP_CLIENT_ID` and the secret `TEMPLATE_UPDATE_APP_KEY` | The same as with a token, as the App. Each run gets a token that lasts one hour |
+
+Why not the workflow's own token? GitHub's built-in token may never change files in `.github/workflows/`. No setting changes that: it stops a workflow from rewriting workflows, itself included. Most template releases touch a workflow, so an update pushed with it would be refused.
+
+**The GitHub App** is the better choice. Nothing expires, and nothing is tied to your personal account. Create it once, and install it on every project:
+
+1. On GitHub: your profile picture → **Settings** → **Developer settings** → **GitHub Apps** → **New GitHub App**.
+2. **GitHub App name**: something unique, like `yourname-template-updates`. **Homepage URL**: your initi8 fork, or any of your repos.
+3. **Webhook**: untick **Active**. The App only acts when a workflow asks it to.
+4. **Repository permissions**: **Contents**, **Pull requests** and **Workflows**, each set to **Read and write**. Leave the rest at **No access**.
+5. **Where can this GitHub App be installed?**: **Only on this account**. Click **Create GitHub App**.
+6. On the App's page, copy the **Client ID**. Further down, click **Generate a private key**. It downloads a `.pem` file.
+7. In the left menu, click **Install App**, and install it on the repos that should get template updates. Add more repos later the same way.
+8. In each of those repos, store the two values:
+
+   ```bash
+   gh variable set TEMPLATE_UPDATE_APP_CLIENT_ID --body "Iv23li..."
+   gh secret set TEMPLATE_UPDATE_APP_KEY < ~/Downloads/yourname-template-updates.*.private-key.pem
+   ```
+
+9. Keep the `.pem` file in a password manager, and delete it from Downloads. You can always generate a new key on the App's page.
+
+The workflow asks for a token with only Contents, Pull requests and Workflows, even if the App gets more permissions later.
+
+**A token instead** takes five minutes, but it expires and acts as you:
+
+1. Profile picture → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. **Repository access**: **Only select repositories**, and pick the projects. **Permissions**: **Contents**, **Pull requests** and **Workflows**, each **Read and write**. Pick an expiry date.
+3. Store it in each project: `gh secret set TEMPLATE_UPDATE_TOKEN`, and paste it at the prompt.
+
+Renew it before it expires. After that, the workflow falls back to opening issues.
 
 Good to know:
 
-- If cruft can't merge a part, the pull request contains `.rej` files. Each one holds the part that didn't fit. Check out the branch, apply each `.rej` file by hand or drop it, delete the `.rej` files and push.
-- A pull request opened by a workflow doesn't start CI by itself. GitHub blocks that to stop workflows from starting each other in a loop. So the workflow starts CI on the branch itself.
-- If the branch `template-update` already exists, the workflow does nothing. Merge or close the open pull request first.
+- If cruft can't merge a part, the pull request lists the files. A `.rej` file holds the part that didn't fit. A file with conflict markers has both versions in it. Check out the branch, fix them, delete the `.rej` files and push.
+- If the branch `template-update` already exists, the workflow does nothing. Merge or close the open pull request first, and delete the branch.
 - A manual run and the Monday run never run at the same time. The second one waits for the first.
 - `CHANGELOG.md` is never touched, if the project was created with `--skip CHANGELOG.md`. For an older project, add `"skip": ["CHANGELOG.md"]` to `.cruft.json` once, at the top level next to `"template"`.
 - A new template variable gets its default value. If you want another value, update by hand with `--variables-to-update`, as below.
-- The workflow is new and hasn't had its first real run yet. Watch its first pull request closely.
 
 ### By hand
 
@@ -2106,6 +2141,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2144,6 +2180,68 @@ A generated project gets these changes with the Template update workflow, when t
 This section explains what a change means for your project, and what to do about it.
 [CHANGELOG.md](CHANGELOG.md) lists every change, sorted by release. git-cliff writes it from the commit messages.
 
+### 2026-12-02 — template updates that can push
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — template updates that can push**
+  - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
+  - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
+  - [2026-12-02 — releases](#2026-12-02--releases)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
+  - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
+  - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- The Template update workflow failed on its first real run. GitHub's built-in token may never change workflow files, and the update changed `ci.yml`. No setting fixes that.
+- It now works at three levels. With nothing set up, it opens an issue with the commands to run the update by hand. With a token or a GitHub App, it opens the pull request itself, and CI starts by itself. See [Automatically, every week](#automatically-every-week).
+- The pull request lists files with conflict markers too, not only `.rej` files.
+- The repo setting "Allow GitHub Actions to create and approve pull requests" isn't needed any more.
+- The TODO list has an Effort column, and new rows: the setup checklist, an App created from a manifest, releases pushed to every project at once, and file sync from other repos.
+
+Existing projects: nothing to do for the issue level. For pull requests, set up the App or the token.
+
 ### 2026-12-02 — fixes for the optional TOC
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2165,6 +2263,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - **2026-12-02 — fixes for the optional TOC**
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2221,6 +2320,7 @@ This section explains what a change means for your project, and what to do about
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - **2026-12-02 — dependency check, system files, security policy, optional TOC**
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2287,6 +2387,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - **2026-12-02 — releases**
@@ -2344,6 +2445,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2400,6 +2502,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2458,6 +2561,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2515,6 +2619,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2577,6 +2682,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2636,6 +2742,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2695,6 +2802,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2756,6 +2864,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2815,6 +2924,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2870,6 +2980,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2926,6 +3037,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -2981,6 +3093,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3037,6 +3150,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3093,6 +3207,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3148,6 +3263,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3204,6 +3320,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3264,6 +3381,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3320,6 +3438,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3380,6 +3499,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3436,6 +3556,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3498,6 +3619,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3553,6 +3675,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3616,6 +3739,7 @@ Existing projects:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — template updates that can push](#2026-12-02--template-updates-that-can-push)
   - [2026-12-02 — fixes for the optional TOC](#2026-12-02--fixes-for-the-optional-toc)
   - [2026-12-02 — dependency check, system files, security policy, optional TOC](#2026-12-02--dependency-check-system-files-security-policy-optional-toc)
   - [2026-12-02 — releases](#2026-12-02--releases)
@@ -3683,34 +3807,44 @@ Existing projects:
 <!-- TOC end -->
 
 Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
+Effort: S about an hour, M about half a day, L a few days, XL weeks.
 
-| Priority | Idea | Why |
-|----------|------|-----|
-| 3 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. |
-| 3 | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |
-| 3 | A task runner, like poethepoet in `pyproject.toml`: `uv run poe release` | One named command for the release steps. `uv run pre-commit run --all-files` already covers "check everything". poethepoet installs with the dev tools. just would need a separate install. |
-| 3 | Turn on GitHub's own security features in the README checklist: secret scanning push protection, private vulnerability reporting, CodeQL | Free for public repos, and they cover more than gitleaks and pip-audit. |
-| 3 | cspell in CI and pre-commit | Spelling is only checked in VS Code today. |
-| 3 | Template update workflow: copy answers for new variables from a settings file | New variables get defaults in automatic updates today. |
-| 3 | Project sizes: a `project_size` choice of simple, medium or complex | A small package shouldn't carry the structure of a big application, and a big one needs more than a small package. See [Project sizes](#project-sizes). |
-| 3 | Migration paths from a smaller size to a bigger one | A project that starts small can grow without starting over. See [Growing a project](#growing-a-project). Depends on project sizes. |
-| 3 | Deployment options: Docker, and Kubernetes or other targets | Services, like a FastAPI app, need an image and a way to run it. See [Deployment](#deployment). |
-| 3 | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
-| 3 | An optional dev container: `use_devcontainer`, one `.devcontainer/devcontainer.json` with Python and uv | Codespaces and VS Code's "Reopen in Container", with every tool in place. Changes nothing when off, and leaves CI as it is. Do it before the Docker deployment option, so both share one base image. See [Shared environment](#shared-environment). |
-| 3 | One shared environment for development, CI and deployment, built on the dev container | The same container in CI on any platform, and as the base of the deployed image. Depends on the dev container. See [Shared environment](#shared-environment). |
-| 3 | Publishing skeleton: every publish target ships switched off, with an instruction page. Turn one on with a secret and a repository variable | Adding a target becomes: follow the page, add the secret, flip the variable. No code changes. See [Publishing targets](#publishing-targets). |
-| 3 | Project bootstrap with OpenTofu: GitHub repo settings, registry repository and cloud OIDC trust, created once | Automates the manual setup steps this README lists. See [Publishing targets](#publishing-targets). |
-| 3 | `container_registry` choice: ghcr (default), dockerhub with README sync, acr, ecr or gar | One place to pick where images go. See [Publishing targets](#publishing-targets). |
-| 3 | Project types as separate templates in this repo: Python package (today), container service, compose stack, OpenTofu module | A compose stack or an OpenTofu module isn't a Python package, but shares the same CI, security and README conventions. See [Project types](#project-types). |
-| 4 | Moving between Git hosts: the template and its projects can each move between GitHub, GitLab, Bitbucket and Azure Repos, and projects follow the template to its new home | A template collection that works on any host, and moves without breaking its projects. See [Moving between hosts](#moving-between-hosts). Depends on `git_platform`. |
-| 4 | Cloud deployment targets as OpenTofu modules: Azure, AWS, Google Cloud, OpenStack | One language for every cloud. See [Deployment](#deployment). |
-| 4 | Marketplace kits for Azure, AWS and Google Cloud: the artifacts and a checklist | Marketplaces need a business account and a review, so only the preparation can be automated. See [Publishing targets](#publishing-targets). |
-| 4 | App store targets for templates in other languages: Apple App Store, Google Play, Microsoft Store | Same skeleton: an API key or service account, an upload step, an instruction page. See [Publishing targets](#publishing-targets). |
-| 4 | VM appliances: Packer builds, Vagrant boxes in a box registry | For full virtual machines, not packages. Dev containers cover development environments. |
-| 4 | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
-| 4 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
-| 3 | import-linter, with a contract against circular imports. Layer contracts for bigger projects: interface, domain, persistence | Both layout guides warn about modules that import each other. ruff can't see the import graph. Fits with project sizes: a medium or complex project gets layer contracts. |
-| 4 | Optional test tools: hypothesis for property-based tests, pytest-xdist for parallel tests | Only for projects with complex data or slow tests. Add them in the project that needs them first. |
+| Priority | Effort | Idea | Why |
+|----------|--------|------|-----|
+| 2 | M | Setup checklist: `SETUP.md` built from the chosen options, a workflow that turns its steps into issues on the first push, and a `gh` setup script that does the steps with an API, closes their issues, and checks the rest | Every new project needs a few one-time settings, and missing one breaks things quietly. `SETUP.md` works on any host. Where a handler exists, its steps become issues that can be closed as done or as not planned. |
+| 2 | M | Create the GitHub App from a manifest: a small script that opens the form with the permissions filled in, and stores the App's client ID and key as repo variables and secrets with `gh` | Today the App is created by hand, see [Automatically, every week](#automatically-every-week). With a manifest it's a few clicks, for you and for anyone else who uses initi8. |
+| 2 | M | Push a template release to every project at once: after an initi8 release, a workflow lists the repos the App is installed on, and starts their Template update workflow | Projects get a release the same day, not on the next Monday. Needs the App. |
+| 2 | M | Sync files from other repos: a list in the project, empty by default, of files to copy from other repos, like sweidentipy's test files from spar-upstream. Opens a pull request when one changes | Copies stay up to date without anyone remembering them. Private sources need the App or a token. |
+| 3 | S | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. With the GitHub App, the release it creates also starts the Publish workflow. One made with the built-in token doesn't. |
+| 3 | S | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |
+| 3 | S | A task runner, like poethepoet in `pyproject.toml`: `uv run poe release` | One named command for the release steps. `uv run pre-commit run --all-files` already covers "check everything". poethepoet installs with the dev tools. just would need a separate install. |
+| 3 | S | Turn on GitHub's own security features in the README checklist: secret scanning push protection, private vulnerability reporting, CodeQL | Free for public repos, and they cover more than gitleaks and pip-audit. |
+| 3 | S | cspell in CI and pre-commit | Spelling is only checked in VS Code today. |
+| 3 | S | An optional dev container: `use_devcontainer`, one `.devcontainer/devcontainer.json` with Python and uv | Codespaces and VS Code's "Reopen in Container", with every tool in place. Changes nothing when off, and leaves CI as it is. Do it before the Docker deployment option, so both share one base image. See [Shared environment](#shared-environment). |
+| 3 | S | import-linter, with a contract against circular imports. Layer contracts for bigger projects: interface, domain, persistence | Both layout guides warn about modules that import each other. ruff can't see the import graph. Fits with project sizes: a medium or complex project gets layer contracts. |
+| 3 | S | Git submodules: a `gitsubmodule` entry for Dependabot, when the project has a `.gitmodules` | Dependabot already knows how to update submodules. It only needs the entry. |
+| 3 | S | Standard README sections in generated projects: badges for CI, Python versions and license, Features, Configuration, Contributing and Security | A new project's README then has the usual parts from the start. |
+| 3 | S | Auto-merge for template updates and Dependabot pull requests, once CI is green | Routine updates merge by themselves. Needs a ruleset that requires CI, so nothing merges on red. |
+| 3 | M | Template update workflow: copy answers for new variables from a settings file | New variables get defaults in automatic updates today. |
+| 3 | M | `container_registry` choice: ghcr (default), dockerhub with README sync, acr, ecr or gar | One place to pick where images go. See [Publishing targets](#publishing-targets). |
+| 3 | M | Apply repo settings from CI: a second GitHub App, with the Administration permission, that does the setup steps on the first push | No setup script to run. A separate App, since Administration is a big permission to keep in the update App. |
+| 3 | L | Project sizes: a `project_size` choice of simple, medium or complex | A small package shouldn't carry the structure of a big application, and a big one needs more than a small package. See [Project sizes](#project-sizes). |
+| 3 | L | Migration paths from a smaller size to a bigger one | A project that starts small can grow without starting over. See [Growing a project](#growing-a-project). Depends on project sizes. |
+| 3 | L | Deployment options: Docker, and Kubernetes or other targets | Services, like a FastAPI app, need an image and a way to run it. See [Deployment](#deployment). |
+| 3 | L | One shared environment for development, CI and deployment, built on the dev container | The same container in CI on any platform, and as the base of the deployed image. Depends on the dev container. See [Shared environment](#shared-environment). |
+| 3 | L | Publishing skeleton: every publish target ships switched off, with an instruction page. Turn one on with a secret and a repository variable | Adding a target becomes: follow the page, add the secret, flip the variable. No code changes. See [Publishing targets](#publishing-targets). |
+| 3 | L | Project bootstrap with OpenTofu: GitHub repo settings, registry repository and cloud OIDC trust, created once | Automates the manual setup steps this README lists. See [Publishing targets](#publishing-targets). |
+| 3 | XL | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
+| 3 | XL | Project types as separate templates in this repo: Python package (today), container service, compose stack, OpenTofu module | A compose stack or an OpenTofu module isn't a Python package, but shares the same CI, security and README conventions. See [Project types](#project-types). |
+| 4 | S | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
+| 4 | S | Optional test tools: hypothesis for property-based tests, pytest-xdist for parallel tests | Only for projects with complex data or slow tests. Add them in the project that needs them first. |
+| 4 | M | Fleet housekeeping with the App: the same labels in every repo, stale branches removed, one overview of open security alerts | Saves doing the same chores per repo, once there are many. |
+| 4 | L | Marketplace kits for Azure, AWS and Google Cloud: the artifacts and a checklist | Marketplaces need a business account and a review, so only the preparation can be automated. See [Publishing targets](#publishing-targets). |
+| 4 | L | VM appliances: Packer builds, Vagrant boxes in a box registry | For full virtual machines, not packages. Dev containers cover development environments. |
+| 4 | L | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
+| 4 | XL | Moving between Git hosts: the template and its projects can each move between GitHub, GitLab, Bitbucket and Azure Repos, and projects follow the template to its new home | A template collection that works on any host, and moves without breaking its projects. See [Moving between hosts](#moving-between-hosts). Depends on `git_platform`. |
+| 4 | XL | Cloud deployment targets as OpenTofu modules: Azure, AWS, Google Cloud, OpenStack | One language for every cloud. See [Deployment](#deployment). |
+| 4 | XL | App store targets for templates in other languages: Apple App Store, Google Play, Microsoft Store | Same skeleton: an API key or service account, an upload step, an instruction page. See [Publishing targets](#publishing-targets). |
 
 ### Notes on the bigger ideas
 
