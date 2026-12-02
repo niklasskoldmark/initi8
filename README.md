@@ -38,6 +38,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
   - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
   - [2026-12-02 — license choice](#2026-12-02--license-choice)
@@ -72,7 +73,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 |  | **pytest-cov** | Measures how much of the code the tests run (coverage). Fails under 80%. | [Docs](https://pytest-cov.readthedocs.io) · [GitHub](https://github.com/pytest-dev/pytest-cov) · [Wikipedia: code coverage](https://en.wikipedia.org/wiki/Code_coverage) |
 | Security | **pip-audit** | Checks the installed packages against a list of known vulnerabilities. | [GitHub](https://github.com/pypa/pip-audit) |
 |  | **gitleaks** | Finds tokens, keys and passwords before they are committed, and in all of git history. | [Home](https://gitleaks.io) · [GitHub](https://github.com/gitleaks/gitleaks) |
-|  | **zizmor** | Finds unsafe patterns in the GitHub Actions workflows. | [Docs](https://docs.zizmor.sh) · [GitHub](https://github.com/zizmorcore/zizmor) |
+|  | **zizmor** | Finds unsafe patterns in the GitHub Actions workflows. In CI through the official zizmor-action, which shows findings in the Security tab. | [Docs](https://docs.zizmor.sh) · [GitHub](https://github.com/zizmorcore/zizmor) · [Action](https://github.com/zizmorcore/zizmor-action) |
 | Automation | **pre-commit** | Runs the checks on your machine every time you commit. Stops the commit if one fails. | [Home](https://pre-commit.com) · [GitHub](https://github.com/pre-commit/pre-commit) |
 |  | **GitHub Actions** | Runs the workflows in `.github/workflows/` on GitHub: CI, security, template updates, publishing and optional integration tests. | [Docs](https://docs.github.com/actions) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub#GitHub_Actions) |
 |  | **Dependabot** | Opens a pull request every week when a package or a GitHub Action is outdated. | [Docs](https://docs.github.com/code-security/dependabot) · [GitHub](https://github.com/dependabot/dependabot-core) · [Wikipedia: software bot](https://en.wikipedia.org/wiki/Software_bot) |
@@ -263,7 +264,9 @@ sequenceDiagram
   par test job, once per Python version
     GH->>GH: ruff, ty, pytest, pip-audit
   and security job
-    GH->>GH: gitleaks on all history, zizmor
+    GH->>GH: gitleaks on all history
+  and zizmor job
+    GH->>GH: zizmor-action, findings to the Security tab
   end
   GH-->>You: green or red mark on the commit
 
@@ -404,6 +407,9 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
 ### Workflow security
 
 zizmor checks the GitHub Actions workflows for unsafe patterns.
+Locally the pre-commit hook runs it. In CI the official [zizmor-action](https://github.com/zizmorcore/zizmor-action) runs it in a job of its own.
+On public repos its findings show up in the Security tab, under Code scanning, where you can review and dismiss them.
+On private repos without GitHub Advanced Security they show up in the job's log, and fail the job.
 The template follows its advice:
 
 - Actions are pinned to commit SHAs, with the version in a comment. A tag like `@v7` can be moved by the action's owner. A SHA can't. Dependabot updates the SHA and the comment together.
@@ -628,6 +634,11 @@ Good to know:
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
 
+### 2026-12-02 — zizmor-action
+
+- CI runs zizmor through the official [zizmor-action](https://github.com/zizmorcore/zizmor-action) instead of our own step. Findings show up in the Security tab on public repos. See [Workflow security](#workflow-security).
+- The pre-commit hook still runs zizmor locally.
+
 ### 2026-12-02 — tags at the end of headings
 
 - `## Usage [TOC]` works too: the list goes right under the heading, and the tag leaves the heading. Before, the tag became part of the heading's name.
@@ -761,6 +772,7 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
   - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
   - [2026-12-02 — license choice](#2026-12-02--license-choice)
@@ -815,6 +827,7 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
   - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
   - [2026-12-02 — license choice](#2026-12-02--license-choice)
@@ -879,6 +892,7 @@ The post-gen hook already removes files for options that are off. The sizes woul
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
   - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
   - [2026-12-02 — license choice](#2026-12-02--license-choice)
@@ -940,6 +954,7 @@ Each script would be tested in initi8's own CI, on a generated project of the sm
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
   - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
   - [2026-12-02 — license choice](#2026-12-02--license-choice)
@@ -1031,6 +1046,7 @@ Watch out for:
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
   - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
   - [2026-12-02 — license choice](#2026-12-02--license-choice)
@@ -1107,6 +1123,7 @@ The `runtime` stage in [Shared environment](#shared-environment) is the image th
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
   - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
   - [2026-12-02 — license choice](#2026-12-02--license-choice)
@@ -1184,6 +1201,7 @@ Suggested order:
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
   - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
   - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
   - [2026-12-02 — license choice](#2026-12-02--license-choice)
