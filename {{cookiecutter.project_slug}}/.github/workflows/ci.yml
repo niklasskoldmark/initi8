@@ -5,6 +5,7 @@ name: CI
 # test:      ruff, ty, deptry, pytest and pip-audit, on every supported Python version.
 # security:  gitleaks on all of git history.
 # package:   builds the wheel, checks it with twine, and imports it on its own.
+# spelling:  every text file, with the words in cspell.config.yaml.
 # commits:   every new commit message, and the pull request title, are Conventional Commits.
 # zizmor:    the workflows, when a workflow changed. Findings as annotations. The Code scanning workflow sends them to the Security tab.
 on:
@@ -189,6 +190,21 @@ jobs:
 
   # Pushes and pull requests: every new commit message must follow Conventional Commits, and so must the PR title.
   # The commit-msg hook does the same locally. This also covers commits made on GitHub's website.
+  # Spelling in every text file, with the words list in cspell.config.yaml. Runs for documentation changes too.
+  spelling:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Keep the versions in step with the cspell hook in .pre-commit-config.yaml.
+      - name: Spelling
+        run: npx --yes --package cspell@10.7.0 --package @cspell/dict-sv@2.3.4 -- cspell --no-progress --gitignore --dot --config .github/cspell-cli.yaml "**"
+
   commits:
     runs-on: ubuntu-latest
     permissions:

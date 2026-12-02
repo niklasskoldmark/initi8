@@ -188,6 +188,7 @@ sequenceDiagram
   PC->>PC: ruff check and ruff format, with the conventions, like no import requests
   PC->>PC: ty
   PC->>PC: zizmor, if a workflow changed
+  PC->>PC: cspell on the changed text files
   PC->>PC: pytest, with doctests and coverage
   PC->>PC: gitleaks on the staged files
   PC->>PC: deptry, and no macOS or Windows system files
@@ -209,6 +210,8 @@ sequenceDiagram
     GH->>GH: every new commit message and the PR title
   and security job
     GH->>GH: gitleaks on all history
+  and spelling job
+    GH->>GH: cspell on every text file
   and zizmor job
     GH->>GH: zizmor, findings as annotations. The Security tab gets them later, from the Code scanning workflow
   end

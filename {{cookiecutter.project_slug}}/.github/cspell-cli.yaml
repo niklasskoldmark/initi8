@@ -1,0 +1,8 @@
+# Settings for the cspell command, in pre-commit and CI. VS Code reads cspell.config.yaml directly.
+# It adds the dictionaries the command needs installed next to it. VS Code gets them from its extensions.
+version: "0.2"
+import:
+  - ../cspell.config.yaml
+{%- if "sv" in cookiecutter.spell_languages.split(",") %}
+  - "@cspell/dict-sv/cspell-ext.json"
+{%- endif %}

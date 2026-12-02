@@ -113,6 +113,8 @@ def test_spell_languages(generate, languages, swedish):
   project = generate(spell_languages=languages)
   assert ("streetsidesoftware.code-spell-checker-swedish" in vscode(project, "extensions")["recommendations"]) is swedish
   assert ("editor.unicodeHighlight.allowedCharacters" in vscode(project, "settings")) is swedish
+  assert ("@cspell/dict-sv" in (project / ".github" / "cspell-cli.yaml").read_text(encoding="utf-8")) is swedish
+  assert "id: cspell" in (project / ".pre-commit-config.yaml").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("enabled", [True, False])

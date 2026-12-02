@@ -60,6 +60,17 @@ repos:
         pass_filenames: false
         exclude: ^(docs/.*|[^/]*\.md)$
 
+  # Spelling, with the words list VS Code's cSpell extension uses: cspell.config.yaml. Add a project word there.
+  # pre-commit installs Node.js for it the first time.
+  - repo: local
+    hooks:
+      - id: cspell
+        name: spelling
+        entry: cspell --no-progress --no-must-find-files --config .github/cspell-cli.yaml
+        language: node
+        additional_dependencies: ["cspell@10.7.0", "@cspell/dict-sv@2.3.4"]
+        types: [text]
+
   # Stops what a merge or a template update can leave behind: conflict markers, and TOML or YAML that no longer parses,
   # like a duplicate key in pyproject.toml.
   - repo: https://github.com/pre-commit/pre-commit-hooks

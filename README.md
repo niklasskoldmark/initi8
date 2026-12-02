@@ -106,7 +106,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 |  | **Pydantic** (convention) | For data at the edges: API payloads and files the project reads. pydantic-settings for configuration from the environment and `.env`. | [Docs](https://docs.pydantic.dev) · [GitHub](https://github.com/pydantic/pydantic) · [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) |
 |  | **pydantic-settings** and **keyring** (optional) | Read settings and secrets from outside the project folder: environment variables, a file in `~/.config/`, or the system's keychain. With `use_settings=true`. See [Secrets](#secrets). | [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) · [keyring](https://github.com/jaraco/keyring) · [Wikipedia: keychain](https://en.wikipedia.org/wiki/Keychain_(software)) |
 |  | **EditorConfig** | Tells any editor the basic file rules: 2-space indent, UTF-8, a newline at the end. VS Code reads it with the EditorConfig extension. JetBrains and many others read it by themselves. | [Home](https://editorconfig.org) · [GitHub](https://github.com/editorconfig/editorconfig) · [Wikipedia](https://en.wikipedia.org/wiki/EditorConfig) |
-|  | **cSpell** | Spell checks code and comments in VS Code. English, or English and Swedish. | [Home](https://cspell.org) · [GitHub](https://github.com/streetsidesoftware/cspell) |
+|  | **cSpell** | Spell checks code, comments and docs: in VS Code as you type, and with the cspell command in pre-commit and CI. English, or English and Swedish. See [Spell checking](#spell-checking). | [Home](https://cspell.org) · [GitHub](https://github.com/streetsidesoftware/cspell) |
 |  | **AGENTS.md** and **ARCHITECTURE.md** | `AGENTS.md` tells coding assistants how to work: the commands, the code style, what a finished change includes, and what never to do. Claude Code, Codex, Copilot, Cursor and most others read it by themselves. `ARCHITECTURE.md` gives them, and you, the overview: purpose, parts, flows and decisions. See [Coding assistants](#coding-assistants). | [AGENTS.md](https://agents.md) · [GitHub](https://github.com/agentsmd/agents.md) · [ARCHITECTURE.md](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) |
 |  | **GitHub Copilot** (optional) | Writes a commit message from your staged changes when you click the sparkle button in Source Control. With `copilot_commit_messages=true` it follows Conventional Commits. See [Commit messages](#commit-messages). | [Docs](https://docs.github.com/copilot) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub_Copilot) |
 | Test | **pytest** | Runs the tests in `tests/` and the examples in docstrings (doctests). | [Home](https://pytest.org) · [Docs](https://docs.pytest.org) · [GitHub](https://github.com/pytest-dev/pytest) · [Wikipedia](https://en.wikipedia.org/wiki/Pytest) |
@@ -612,6 +612,7 @@ If a test reads a Markdown file at the top level, like a README example, move th
 | Workflows        | `uv run zizmor --offline .github`       | A workflow has an unsafe pattern                                  |
 | Dependencies     | `uv run deptry src`                     | An import isn't declared in `pyproject.toml`, or a declared package isn't used |
 | System files     | pre-commit hook `forbid-os-files`       | A `.DS_Store`, `._*`, `Thumbs.db` or similar file is in the commit |
+| Spelling         | cspell                                  | A word isn't in the dictionaries or in `cspell.config.yaml`       |
 | Commit messages  | conventional-pre-commit                 | A commit message or PR title isn't a Conventional Commit          |
 | Package          | `uv build`, then `uvx twine check --strict dist/*` | The built package is broken, or misses `py.typed`. CI only |
 
@@ -1759,12 +1760,19 @@ RUN_INTEGRATION_TESTS=1 uv run pytest tests/integration --no-cov
 </details>
 <!-- TOC end -->
 
-`cspell.config.yaml` holds the languages and the project's own words.
-VS Code underlines unknown words when the Code Spell Checker extension is installed.
+`cspell.config.yaml` holds the languages and the project's own words. It's checked in three places, with the same list:
+
+- **VS Code** underlines unknown words when the Code Spell Checker extension is installed.
+- **pre-commit** checks the files in each commit. pre-commit installs Node.js for it the first time.
+- **CI** checks every text file, in a `spelling` job, also for documentation-only changes.
+
+A real word that's flagged belongs in `words:` in `cspell.config.yaml`. VS Code's quick fix "Add to config" puts it there, but it also rewrites the file, sorted and without its comments. Adding the word by hand keeps the file readable. A word that's flagged by mistake in a quoted text, like a typo in an authority's API, goes in `ignoreWords:`.
+
+The command line needs its dictionaries installed next to it, where VS Code gets them from extensions. `.github/cspell-cli.yaml` adds the Swedish one for the command, and imports `cspell.config.yaml` for everything else.
 
 With `spell_languages=en,sv`, the project also gets:
 
-- The Swedish dictionary in `cspell.config.yaml`. It needs the "Swedish - Code Spell Checker" extension, which VS Code recommends.
+- The Swedish dictionary in `cspell.config.yaml`. In VS Code it needs the "Swedish - Code Spell Checker" extension, which VS Code recommends. pre-commit and CI install it themselves.
 - VS Code settings that allow the quotes and dashes in Swedish texts: ‘ ’ “ ” –. Without them, VS Code highlights these as look-alike characters.
 
 Use it for projects with Swedish APIs, field names or documentation.
@@ -2390,7 +2398,12 @@ A project gets a release through the Template update workflow, or by hand with `
 - A new Code scanning workflow sends the findings to the Security tab on public repos: after a push to main that changes a workflow, and every Monday.
 - initi8's own CI runs zizmor the same way, without the Security tab.
 
-Existing projects: the update changes `ci.yml` and adds `code-scanning.yml`. Nothing to do.
+#### Spelling in pre-commit and CI (R7)
+
+- cspell now checks spelling in pre-commit and in a CI `spelling` job too, not only in VS Code. Same words list: `cspell.config.yaml`. See [Spell checking](#spell-checking).
+- `.github/cspell-cli.yaml` adds the Swedish dictionary for the command line, in projects with `en,sv`.
+
+Existing projects: the update changes `ci.yml` and `.pre-commit-config.yaml`, and adds `code-scanning.yml` and `.github/cspell-cli.yaml`. Words your project uses but its `cspell.config.yaml` lacks now fail pre-commit and CI. `scripts/template-update.sh` stops at pre-commit and lists them. Add the real ones to `words:`, then run `scripts/template-update.sh --continue`.
 
 ### v0.35.1 — 2026-12-02
 
