@@ -52,6 +52,13 @@ repos:
         language: system
         files: \.md$
 
+      - id: import-linter
+        name: import rules
+        entry: uv run lint-imports
+        language: system
+        pass_filenames: false
+        files: (\.py|pyproject\.toml)$
+
       # Skipped when a commit only changes documentation: docs/ and top-level Markdown files.
       - id: pytest
         name: pytest

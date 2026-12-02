@@ -190,6 +190,7 @@ sequenceDiagram
   PC->>PC: ty
   PC->>PC: zizmor, if a workflow changed
   PC->>PC: cspell on the changed text files
+  PC->>PC: import-linter, if a Python file changed
   PC->>PC: pytest, with doctests and coverage
   PC->>PC: gitleaks on the staged files
   PC->>PC: deptry, and no macOS or Windows system files
@@ -204,7 +205,7 @@ sequenceDiagram
 
   You->>GH: git push, or scripts/ship.sh, which also waits for the result
   par test job, once per Python version, 3.11 to 3.15
-    GH->>GH: ruff, ty, pytest, pip-audit
+    GH->>GH: ruff, ty, import-linter, pytest, pip-audit
   and package job
     GH->>GH: build, twine check, import the wheel alone
   and commits job

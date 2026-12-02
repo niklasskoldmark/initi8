@@ -11,4 +11,8 @@
 - `scripts/release.sh` no longer runs `gh release create`. It waits for the Release workflow, and shows the release.
 - The publish no longer depends on who created the release. A release made with GitHub's own token never started the Publish workflow.
 
-Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it.
+## Import rules (R8)
+
+- import-linter checks the imports between the package's modules, in pre-commit and CI. Every project starts with one rule: no import cycles. A bigger project can add layers. See [Import rules](../../README.md#import-rules).
+
+Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it.

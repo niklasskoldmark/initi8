@@ -109,6 +109,10 @@ jobs:
       - name: Dependencies
         run: uv run deptry src
 
+      # The rules in [tool.importlinter] in pyproject.toml, like no import cycles.
+      - name: Import rules
+        run: uv run lint-imports
+
       - name: Test
         run: uv run pytest --tb=short -q
 

@@ -236,11 +236,27 @@ quote-style = "double"
 # ==============================================================================
 # DEV DEPENDENCIES
 # ==============================================================================
+# ==============================================================================
+# IMPORTS — import-linter
+# ==============================================================================
+# Rules for which modules may import which. ruff sees one file at a time, so it can't see the import graph.
+# No cycles: if one module imports another, the other must not import it back, not even through a third.
+# A bigger project can add layers here, like interface, domain and persistence. See "Import rules" in the initi8 README.
+[tool.importlinter]
+root_package = "{{cookiecutter.package_name}}"
+
+[[tool.importlinter.contracts]]
+id = "no-cycles"
+name = "No import cycles between the package's modules"
+type = "acyclic_siblings"
+ancestors = ["{{cookiecutter.package_name}}"]
+
 [dependency-groups]
 dev = [
   "bump-my-version>=0.32",
   "deptry>=0.25",
   "git-cliff>=2.8",
+  "import-linter>=2.17",
   "pip-audit>=2.10",
   "pre-commit>=4.6",
   "pytest>=9.1",

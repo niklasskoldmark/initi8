@@ -24,6 +24,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -113,6 +114,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 |  | **pytest-cov** | Measures how much of the code the tests run (coverage). Fails under 80%. | [Docs](https://pytest-cov.readthedocs.io) · [GitHub](https://github.com/pytest-dev/pytest-cov) · [Wikipedia: code coverage](https://en.wikipedia.org/wiki/Code_coverage) |
 | Security | **pip-audit** | Checks the installed packages against a list of known vulnerabilities. | [GitHub](https://github.com/pypa/pip-audit) |
 |  | **deptry** | Checks that every package `src/` imports is declared in `pyproject.toml`, and that every declared package is used. See [Dependency check](#dependency-check). | [Docs](https://deptry.com) · [GitHub](https://github.com/fpgmaas/deptry) · [Wikipedia: dependency hell](https://en.wikipedia.org/wiki/Dependency_hell) |
+|  | **import-linter** | Checks which modules may import which. Every project starts with one rule: no import cycles between the package's modules. ruff can't see this, since it reads one file at a time. See [Import rules](#import-rules). | [Docs](https://import-linter.readthedocs.io) · [GitHub](https://github.com/seddonym/import-linter) · [Wikipedia: circular dependency](https://en.wikipedia.org/wiki/Circular_dependency) |
 |  | **gitleaks** | Finds tokens, keys and passwords before they are committed, and in all of git history. | [Home](https://gitleaks.io) · [GitHub](https://github.com/gitleaks/gitleaks) |
 |  | **zizmor** | Finds unsafe patterns in the GitHub Actions workflows. In CI as annotations on the run. On public repos, the Code scanning workflow sends the findings to the Security tab, through the official zizmor-action. | [Docs](https://docs.zizmor.sh) · [GitHub](https://github.com/zizmorcore/zizmor) · [Action](https://github.com/zizmorcore/zizmor-action) |
 | Automation | **pre-commit** | Runs the checks on your machine every time you commit. Stops the commit if one fails. Also checks the commit message. | [Home](https://pre-commit.com) · [GitHub](https://github.com/pre-commit/pre-commit) |
@@ -564,6 +566,7 @@ Its advice on code still holds: avoid circular imports, hidden coupling and glob
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -614,6 +617,7 @@ If a test reads a Markdown file at the top level, like a README example, move th
 | Workflows        | `uv run zizmor --offline .github`       | A workflow has an unsafe pattern                                  |
 | Dependencies     | `uv run deptry src`                     | An import isn't declared in `pyproject.toml`, or a declared package isn't used |
 | System files     | pre-commit hook `forbid-os-files`       | A `.DS_Store`, `._*`, `Thumbs.db` or similar file is in the commit |
+| Import rules     | `uv run lint-imports`                   | A module imports another that imports it back, or another rule in `[tool.importlinter]` breaks |
 | Spelling         | cspell                                  | A word isn't in the dictionaries or in `cspell.config.yaml`       |
 | Commit messages  | conventional-pre-commit                 | A commit message or PR title isn't a Conventional Commit          |
 | Package          | `uv build`, then `uvx twine check --strict dist/*` | The built package is broken, or misses `py.typed`. CI only |
@@ -639,6 +643,7 @@ Run all of them by hand with `uv run pre-commit run --all-files`, or with `scrip
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -700,6 +705,7 @@ A project that really needs a banned package removes its line there, or adds `# 
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -750,6 +756,7 @@ A function that raises needs `Raises:`.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -799,6 +806,7 @@ If a module needs an optional dependency that isn't installed, add its path to `
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -850,6 +858,7 @@ Doctests count too, so a high number doesn't prove the important code is tested.
   - **Secret scanning**
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -901,6 +910,7 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
   - [Secret scanning](#secret-scanning)
   - **Workflow security**
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -955,6 +965,7 @@ The template follows its advice:
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - **Dependabot**
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -995,6 +1006,66 @@ A CI step fails the Dependabot PR until the two versions match, and says what to
 2. Copy the line for `linux_x64.tar.gz`.
 3. Set `GITLEAKS_VERSION` and `GITLEAKS_SHA256` in `ci.yml`, in both places, and push to the Dependabot branch.
 
+### Import rules
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+  - **Import rules**
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
+  - [Commit message check](#commit-message-check)
+  - [Package check](#package-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+import-linter checks the imports between the package's own modules, from the rules in `[tool.importlinter]` in `pyproject.toml`. pre-commit runs it when a Python file changes, and CI on every Python version.
+
+Every project starts with one rule, an `acyclic_siblings` contract: no import cycles. If `parsing.py` imports `models.py`, then `models.py` must not import `parsing.py`, not even through a third module. Cycles make modules impossible to understand, test or move one at a time, and they're the first thing both layout guides warn about. When the rule breaks, it names the import to remove.
+
+A bigger project can add a layers contract, like interface above domain above persistence, so the lower layers never import the higher ones:
+
+```toml
+[[tool.importlinter.contracts]]
+id = "layers"
+name = "Interface, domain, persistence"
+type = "layers"
+layers = ["mypackage.interface", "mypackage.domain", "mypackage.persistence"]
+```
+
 ### Dependency check
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1014,6 +1085,7 @@ A CI step fails the Dependabot PR until the two versions match, and says what to
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - **Dependency check**
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1067,6 +1139,7 @@ Fix by adding or removing the dependency, with `uv add` or `uv remove`. For a fa
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - **macOS and Windows files**
   - [Security policy](#security-policy)
@@ -1120,6 +1193,7 @@ For every repo on your Mac, including ones not made from initi8, also list them 
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - **Security policy**
@@ -1172,6 +1246,7 @@ GitHub offers it for public repos only. In a private repo, the people who can se
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1247,6 +1322,7 @@ To fix a bad message:
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1303,6 +1379,7 @@ A broken package then fails on the push that broke it, not at the release.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1356,6 +1433,7 @@ When a new Python version comes out, change it there. The next template update a
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1406,6 +1484,7 @@ hatchling puts it in the wheel by itself.
   - [Secret scanning](#secret-scanning)
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -2417,7 +2496,11 @@ A project gets a release through the Template update workflow, or by hand with `
 - `scripts/release.sh` no longer runs `gh release create`. It waits for the Release workflow, and shows the release.
 - The publish no longer depends on who created the release. A release made with GitHub's own token never started the Publish workflow.
 
-Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it.
+#### Import rules (R8)
+
+- import-linter checks the imports between the package's modules, in pre-commit and CI. Every project starts with one rule: no import cycles. A bigger project can add layers. See [Import rules](#import-rules).
+
+Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it.
 
 ### v0.36.0 — 2026-12-02
 

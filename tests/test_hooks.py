@@ -202,6 +202,13 @@ def test_contributing_holds_what_the_template_keeps_current(generate, settings):
   assert "scripts/release.sh" not in readme
 
 
+def test_import_rules_forbid_cycles_in_the_package(generate):
+  config = pyproject(generate(project_slug="my-tool"))["tool"]["importlinter"]
+  assert config["root_package"] == "my_tool"
+  assert config["contracts"][0]["type"] == "acyclic_siblings"
+  assert config["contracts"][0]["ancestors"] == ["my_tool"]
+
+
 def test_template_readme_keeps_the_tag():
   # initi8's own TOC hook and workflow must skip the template folder. A generated list there would end up in every project.
   readme = (Path(__file__).resolve().parent.parent / "{{cookiecutter.project_slug}}" / "README.md").read_text(encoding="utf-8")
