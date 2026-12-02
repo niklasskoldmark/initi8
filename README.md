@@ -44,6 +44,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -70,6 +71,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
+  - [Releasing initi8](#releasing-initi8)
   - [Checks for initi8 itself](#checks-for-initi8-itself)
 
 </details>
@@ -520,13 +522,14 @@ sequenceDiagram
   actor You
 
   Note over W: every Monday, or Run workflow in the Actions tab
-  W->>C: cruft check
+  W->>T: newest release tag, like v0.19.0
+  W->>C: cruft check --checkout the release
   C->>P: read .cruft.json: template URL and commit
-  C->>T: is there a newer commit?
+  C->>T: is the project on that release?
   alt no
     C-->>W: up to date, nothing to do
   else yes
-    W->>C: cruft update
+    W->>C: cruft update --checkout the release
     C->>T: render the old and the new template version
     C->>P: apply the difference on the branch template-update
     W->>P: commit, push, open a pull request
@@ -1790,7 +1793,9 @@ cruft compares that commit with the newest one in initi8, and turns the differen
 <!-- TOC end -->
 
 The **Template update** workflow (`.github/workflows/template-update.yml`) runs every Monday.
-If initi8 has changed, it runs `cruft update` on the branch `template-update`, opens a pull request and starts CI on it.
+It looks for the newest initi8 release, a tag like `v0.19.0`.
+If the project isn't on it yet, it runs `cruft update` to that release on the branch `template-update`, opens a pull request and starts CI on it.
+Work on initi8 between releases doesn't reach projects. A template without tags: the workflow uses its newest commit instead.
 Review the pull request like any other, and merge it when CI is green.
 
 It needs one repo setting, once per project:
@@ -1837,9 +1842,12 @@ Good to know:
 
 ```bash
 git switch -c template-update
-uvx cruft check
-GIT_PAGER=cat uvx cruft update
+uvx cruft check --checkout v0.19.0
+GIT_PAGER=cat uvx cruft update --checkout v0.19.0
 ```
+
+Use the newest release, from initi8's [tags](https://github.com/niklasskoldmark/initi8/tags) or [CHANGELOG.md](CHANGELOG.md).
+Without `--checkout`, cruft uses the version it used last time, or initi8's newest commit if it never had one.
 
 At the prompt, `v` shows the changes, `y` applies them, `s` skips them but marks the project as up to date, and `n` cancels.
 
@@ -1883,6 +1891,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -1913,7 +1922,65 @@ Good to know:
 <!-- TOC end -->
 
 Newest first.
-A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
+A generated project gets these changes with the Template update workflow, when they are part of a release, or by hand with `uvx cruft update`.
+
+This section explains what a change means for your project, and what to do about it.
+[CHANGELOG.md](CHANGELOG.md) lists every change, sorted by release. git-cliff writes it from the commit messages.
+
+### 2026-12-02 — releases
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — releases**
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
+  - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
+  - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- initi8 has versions now. A release is a tag like `v0.19.0`, with `CHANGELOG.md` written by git-cliff. See [Releasing initi8](#releasing-initi8).
+- The Template update workflow follows releases: it updates a project to the newest tag, not the newest commit. Its pull request names the release. See [Automatically, every week](#automatically-every-week).
+- Updating by hand: add `--checkout` with the release, like `uvx cruft update --checkout v0.19.0`. See [By hand](#by-hand).
 
 ### 2026-12-02 — tests for initi8 itself
 
@@ -1936,6 +2003,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - **2026-12-02 — tests for initi8 itself**
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -1989,6 +2057,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - **2026-12-02 — changelog sections, TOC workflow race**
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2044,6 +2113,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - **2026-12-02 — class name from the import name**
@@ -2098,6 +2168,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2157,6 +2228,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2213,6 +2285,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2269,6 +2342,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2327,6 +2401,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2383,6 +2458,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2435,6 +2511,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2488,6 +2565,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2540,6 +2618,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2593,6 +2672,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2646,6 +2726,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2698,6 +2779,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2751,6 +2833,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2808,6 +2891,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2861,6 +2945,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2918,6 +3003,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -2971,6 +3057,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -3030,6 +3117,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -3082,6 +3170,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -3142,6 +3231,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — releases](#2026-12-02--releases)
   - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
@@ -3209,7 +3299,6 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 
 | Priority | Idea | Why |
 |----------|------|-----|
-| 2 | Tag initi8 releases with versions, and generate a `CHANGELOG.md` with git-cliff | cruft can then update to a named version instead of a commit. What's new stays the human summary, and links to the changelog. |
 | 3 | README check in CI: tables of contents, links to headings, Mermaid diagrams | Done by hand before every change today. |
 | 3 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. |
 | 3 | `SECURITY.md` and `CONTRIBUTING.md` in generated projects | Tells others how to report a vulnerability and how to contribute, before the project goes public. |
@@ -3459,6 +3548,7 @@ An OpenTofu module template would follow the registry's rules from the start: a 
 - [What's new](#whats-new)
 - [TODO](#todo)
 - **Maintaining this template**
+  - [Releasing initi8](#releasing-initi8)
   - [Checks for initi8 itself](#checks-for-initi8-itself)
 
 </details>
@@ -3484,6 +3574,56 @@ When you change the template:
    Commit messages follow Conventional Commits here too. The commit-msg hook and CI check them.
 4. Render the diagrams to check them, for example at [mermaid.live](https://mermaid.live).
 
+### Releasing initi8
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+  - **Releasing initi8**
+  - [Checks for initi8 itself](#checks-for-initi8-itself)
+
+</details>
+<!-- TOC end -->
+
+Projects only get released versions. A release is a tag, like `v0.19.0`, made the same way as in a generated project:
+
+```bash
+uv run bump-my-version bump minor
+git push --follow-tags
+```
+
+`bump-my-version` raises the version in initi8's `pyproject.toml`, writes `CHANGELOG.md` with git-cliff, commits it as `chore(release): v0.19.0` and tags it.
+The next Monday, every project's Template update workflow opens a pull request for it.
+
+Which number to raise, from a project's point of view:
+
+| Bump | When | Example |
+|------|------|---------|
+| `major` | A project may need work by hand after the update | A variable renamed or removed, a file moved |
+| `minor` | New options, checks or files. The update merges by itself | A new CI job, a new variable with a default |
+| `patch` | Fixes | A wrong setting, a broken link |
+
+Release when a set of changes is done and CI is green, not after every commit.
+Add the "What's new" entries before the release, so they are in it.
+
 ### Checks for initi8 itself
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -3507,6 +3647,7 @@ When you change the template:
 - [What's new](#whats-new)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
+  - [Releasing initi8](#releasing-initi8)
   - **Checks for initi8 itself**
 
 </details>

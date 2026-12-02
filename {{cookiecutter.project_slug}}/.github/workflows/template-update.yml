@@ -40,13 +40,24 @@ jobs:
       - name: Install cruft
         run: uv sync --only-group dev --frozen
 
+      # Only released template versions: the newest v* tag. A template without tags: its newest commit.
       - name: Check the template
         id: check
         run: |
           if [ ! -f .cruft.json ]; then
             echo "No .cruft.json. This project isn't linked to a template."
             echo "changed=false" >> "$GITHUB_OUTPUT"
-          elif uv run --no-sync cruft check; then
+            exit 0
+          fi
+          template=$(python3 -c 'import json; print(json.load(open(".cruft.json"))["template"])')
+          release=$(git ls-remote --tags --refs "$template" "v*" | sed "s#.*refs/tags/##" | sort -V | tail -1)
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          args=()
+          if [ -n "$release" ]; then
+            echo "Newest template release: $release"
+            args=(--checkout "$release")
+          fi
+          if uv run --no-sync cruft check "${args[@]}"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -57,22 +68,31 @@ jobs:
         env:
           GH_TOKEN: ${{ "{{" }} github.token {{ "}}" }}
           BRANCH: template-update
+          RELEASE: ${{ "{{" }} steps.check.outputs.release {{ "}}" }}
         run: |
           if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
             echo "The branch $BRANCH already exists. Merge or close its pull request first."
             exit 0
           fi
           git switch -c "$BRANCH"
-          uv run --no-sync cruft update --skip-apply-ask
+          args=()
+          if [ -n "$RELEASE" ]; then
+            args=(--checkout "$RELEASE")
+          fi
+          uv run --no-sync cruft update --skip-apply-ask "${args[@]}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore: update from initi8 template"
+          git commit -m "chore: update from initi8 template${RELEASE:+ $RELEASE}"
           git push origin "$BRANCH"
           REJECTS=$(git ls-files "*.rej")
           {
             echo "initi8, the template this project was created from, has changed. This PR applies the changes with cruft update."
             echo
+            if [ -n "$RELEASE" ]; then
+              echo "Template release: $RELEASE. Its CHANGELOG.md lists every change in it."
+              echo
+            fi
             echo "See What's new in the initi8 README for what changed and why: https://github.com/niklasskoldmark/initi8#whats-new"
             echo
             if [ -n "$REJECTS" ]; then
@@ -85,5 +105,5 @@ jobs:
               echo "Everything merged cleanly. Merge when CI is green."
             fi
           } > "$RUNNER_TEMP/body.md"
-          gh pr create --head "$BRANCH" --title "chore: update from initi8 template" --body-file "$RUNNER_TEMP/body.md"
+          gh pr create --head "$BRANCH" --title "chore: update from initi8 template${RELEASE:+ $RELEASE}" --body-file "$RUNNER_TEMP/body.md"
           gh workflow run ci.yml --ref "$BRANCH"
