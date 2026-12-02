@@ -138,7 +138,7 @@ jobs:
             echo "initi8, the template this project was created from, has a new release. This PR applies it with cruft update."
             echo
             if [ -n "$RELEASE" ]; then
-              echo "Template release: $RELEASE. Its CHANGELOG.md lists every change in it."
+              echo "Template release: [$RELEASE](https://github.com/niklasskoldmark/initi8/releases/tag/$RELEASE). Its release notes say what changed, why, and what to do."
               echo
             fi
             echo "See What's new in the initi8 README for what changed and why: https://github.com/niklasskoldmark/initi8#whats-new"
@@ -175,6 +175,9 @@ jobs:
           gh label create template-update --color 0e8a16 --description "A new initi8 template release" --force
           {
             echo "initi8, the template this project was created from, has a new release${RELEASE:+: $RELEASE}."
+            if [ -n "$RELEASE" ]; then
+              echo "Release notes: https://github.com/niklasskoldmark/initi8/releases/tag/$RELEASE"
+            fi
             echo "This workflow can't apply it by itself. GitHub's built-in token may not change workflow files, and most updates do."
             echo
             echo "Run the update on your machine:"

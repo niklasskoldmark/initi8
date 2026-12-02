@@ -46,6 +46,13 @@ repos:
         pass_filenames: false
         files: ^\.github/
 
+      - id: release-notes
+        name: What's new block from docs/releases
+        entry: uv run python .github/scripts/release_notes.py readme
+        language: system
+        pass_filenames: false
+        files: ^(docs/releases/.*\.md|README\.md)$
+
       - id: markdown-toc
         name: markdown table of contents
         entry: uv run python .github/scripts/markdown_toc.py --if-github --details --sections

@@ -29,6 +29,21 @@ def toc() -> ModuleType:
 
 
 @pytest.fixture(scope="session")
+def release_notes() -> ModuleType:
+  """Load .github/scripts/release_notes.py, a script like markdown_toc.py.
+
+  Returns:
+    The script as a module.
+  """
+  spec = importlib.util.spec_from_file_location("release_notes", ROOT / ".github" / "scripts" / "release_notes.py")
+  assert spec
+  assert spec.loader
+  module = importlib.util.module_from_spec(spec)
+  spec.loader.exec_module(module)
+  return module
+
+
+@pytest.fixture(scope="session")
 def template(tmp_path_factory: pytest.TempPathFactory) -> Path:
   """Copy the files git tracks to a clean folder, and use that as the template.
 

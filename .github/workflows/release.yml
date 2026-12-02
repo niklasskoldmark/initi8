@@ -1,0 +1,54 @@
+name: Release
+
+# Creates the GitHub Release for a version tag, like v0.22.0, when the tag is pushed.
+# Its notes come from docs/releases/<tag>.md, then every commit in the release, sorted by git-cliff.
+# Run it by hand with a tag to create or update the Release for an older tag.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "An existing tag, like v0.21.0"
+        required: true
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # create or edit the GitHub Release
+
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # every tag, to find the release before this one
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: false
+          python-version: "3.13"
+
+      # A tag push checks out the tag, which has its own notes file.
+      # A run by hand checks out main, which has the notes files for every older tag too.
+      - name: Release notes
+        run: |
+          uv sync
+          uv run python .github/scripts/release_notes.py notes "$TAG" > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md"
+
+      - name: Create or update the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --title "initi8 $TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$TAG" --title "initi8 $TAG" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
+          fi

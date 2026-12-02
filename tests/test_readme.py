@@ -24,6 +24,18 @@ def test_links_to_headings(anchors):
   assert not broken
 
 
+def test_whats_new_up_to_date(release_notes):
+  assert release_notes.update_readme(README) == README, "Run release_notes.py readme"
+
+
+def test_links_in_release_files():
+  for path in (ROOT / "docs" / "releases").glob("*.md"):
+    for link in LINK.findall(path.read_text(encoding="utf-8")):
+      target = link.split("#")[0]
+      if target and not link.startswith(("http://", "https://")):
+        assert (path.parent / target).exists(), f"{path.name}: {link}"
+
+
 def test_links_to_files():
   local = {link.split("#")[0] for link in LINK.findall(README) if not link.startswith(("#", "http://", "https://", "mailto:"))}
   missing = {link for link in local if not (ROOT / link).exists()}

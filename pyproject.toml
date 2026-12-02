@@ -101,10 +101,13 @@ tag = true
 tag_name = "v{new_version}"
 tag_message = "Release v{new_version}"
 message = "chore(release): v{new_version}"
+# docs/releases/unreleased.md becomes the new version's notes. Without notes, the release stops here.
 pre_commit_hooks = [
   "uv lock",
+  "uv run python .github/scripts/release_notes.py prepare {new_version}",
+  "uv run python .github/scripts/markdown_toc.py --details --sections README.md",
   "uv run git-cliff --tag v{new_version} --output CHANGELOG.md",
-  "git add CHANGELOG.md uv.lock",
+  "git add CHANGELOG.md uv.lock README.md docs/releases",
 ]
 
 [[tool.bumpversion.files]]
