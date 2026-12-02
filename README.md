@@ -50,10 +50,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
-  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
@@ -2417,10 +2416,9 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
-  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2431,7 +2429,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.27.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2454,10 +2452,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.27.0 — 2026-12-02**
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
-  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2495,10 +2492,9 @@ Existing projects: the update adds `AGENTS.md`. Put your own notes under Project
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - **v0.26.1 — 2026-12-02**
   - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
-  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2540,10 +2536,9 @@ Existing projects: the template update brings the new `wait_for_ci.sh` and the w
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
   - **v0.26.0 — 2026-12-02**
-  - [v0.25.1 — 2026-12-02](#v0251--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2557,47 +2552,6 @@ Existing projects: the template update brings the new `wait_for_ci.sh` and the w
 - Dependabot updates the Debian and uv images, and initi8's CI builds the container and runs the tests inside it.
 
 Existing projects: nothing changes. To get the dev container: `uvx cruft update --variables-to-update '{"use_devcontainer": "true"}'`.
-
-### v0.25.1 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Dev container](#dev-container)
-- [Coding assistants](#coding-assistants)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
-  - [v0.26.0 — 2026-12-02](#v0260--2026-12-02)
-  - **v0.25.1 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### Documentation
-
-- The README's Stack table lists the conventions (httpx, SQLModel, Pydantic) and the scripts.
-- The diagrams show the scripts: a project's lifetime, a commit and push, template updates, which file configures which tool, and initi8's releases.
-- Release workflow starts with `scripts/release.sh`. Checks for initi8 lists shellcheck and the shared script copies.
-
-Existing projects: nothing to do. Only initi8's README changed.
 
 <!-- releases end -->
 

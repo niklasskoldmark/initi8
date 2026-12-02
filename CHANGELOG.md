@@ -6,6 +6,12 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.27.0] - 2026-12-02
+
+### Added
+
+- AGENTS.md for coding assistants, in initi8 and in every project
+
 ## [0.26.1] - 2026-12-02
 
 ### Documentation
