@@ -62,7 +62,7 @@ These rules come from mistakes coding assistants often make. Follow them even wh
 
 **Know the project first.** Read `ARCHITECTURE.md` before you start. It says what the project does, its parts, the decisions behind them, and the lessons learned so far. The task tells you what to change. That file tells you what the change has to fit into.
 
-**Fit in.** Before you write, read the code next to where the change goes. Use its names, its structure and its patterns. A new function looks like its neighbours. A new file is named like the files beside it.
+**Fit in.** Before you write, read the code next to where the change goes. Use its names, its structure and its patterns. A new function looks like its neighbors. A new file is named like the files beside it.
 
 **Change as little as the task needs.** Don't refactor, rename, move or reformat code the task didn't ask about. If you think a bigger change is worth it, say so and ask first.
 

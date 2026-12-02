@@ -6,26 +6,73 @@ language: {{ cookiecutter.spell_languages }}
 ignorePaths:
   - .venv/**
   - uv.lock
+  - .cruft.json
   - "*.db"
   - private/**
 words:
   # Tools and libraries in this template
   - addopts
+  - apdisk
+  - artipacked
+  - Bbot
+  - Bitwarden
   - bumpversion
   - charliermarsh
+  - Codespaces
+  - conftest
+  - customise
+  - dataclasses
   - cruft
+  - deptry
+  - devcontainer
+  - devcontainers
+  - doctest
+  - doctests
+  - dotenv
+  - docstrings
+  - elif
   - endfor
+  - esac
+  - findall
+  - fseventsd
+  - gitleaks
   - hatchling
+  - htmlcov
+  - httpx
+  - initi8
   - isort
+  - keyring
   - mkdocs
   - mkdocstrings
+  - mypy
+  - pycache
+  - pydantic
   - pydocstyle
   - pymdownx
+  - pypa
+  - pypi
   - pyproject
   - pytest
   - pythonpath
+  - sqlalchemy
+  - sqlmodel
   - striptags
   - testpaths
+  - toplevel
   - topo
+  - trixie
   - venv
-  - Sköldmark
+  - zizmor
+  - zizmorcore
+  # Swedish examples in markdown_toc.py's doctests
+  - efternamn
+  - förnamn
+  - Förnamn
+  # The project's names, author and GitHub account
+  - {{ cookiecutter.project_slug }}
+  - {{ cookiecutter.package_name }}
+  - {{ cookiecutter.class_name }}
+{%- for word in cookiecutter.author_name.split() %}
+  - {{ word }}
+{%- endfor %}
+  - {{ cookiecutter.github_username }}

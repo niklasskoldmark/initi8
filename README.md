@@ -48,6 +48,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
@@ -2267,6 +2268,7 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
@@ -2280,6 +2282,48 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
+  - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
+  - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Spelling
+
+- The spell checker knows the template's own words: pypi, pycache, htmlcov, mypy, pydantic, sqlalchemy, conftest, deptry, zizmor and more. VS Code's Problems tab no longer fills up with them.
+- It skips `.cruft.json`, where names with letters like ö are written as escape codes.
+- The author's name and GitHub account come from your answers, instead of a fixed name.
+
+Existing projects: the update changes `cspell.config.yaml`.
+
 ### v0.34.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2304,6 +2348,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.34.0 — 2026-12-02**
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
@@ -2351,6 +2396,7 @@ Existing projects: the update changes `scripts/template-update.sh`, `scripts/REA
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - **v0.33.0 — 2026-12-02**
   - [v0.32.0 — 2026-12-02](#v0320--2026-12-02)
@@ -2403,6 +2449,7 @@ Existing projects: the update adds `CONTRIBUTING.md`, and changes `AGENTS.md`. A
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.34.0 — 2026-12-02](#v0340--2026-12-02)
   - [v0.33.0 — 2026-12-02](#v0330--2026-12-02)
   - **v0.32.0 — 2026-12-02**
