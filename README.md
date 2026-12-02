@@ -48,10 +48,9 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
-  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
 - [TODO](#todo)
   - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
 - [Maintaining this template](#maintaining-this-template)
@@ -2212,10 +2211,9 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
-  - [Unreleased](#unreleased)
+  - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
-  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2226,7 +2224,7 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
-### Unreleased
+### v0.25.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
 <details name="toc">
@@ -2247,10 +2245,9 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - **Unreleased**
+  - **v0.25.0 — 2026-12-02**
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
-  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2286,10 +2283,9 @@ Existing projects: after the update, run `uv run ruff check`. It lists any `impo
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - **v0.24.0 — 2026-12-02**
   - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
-  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2327,10 +2323,9 @@ Existing projects: the scripts arrive with this update. From the next release on
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
-  - [Unreleased](#unreleased)
+  - [v0.25.0 — 2026-12-02](#v0250--2026-12-02)
   - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
   - **v0.23.0 — 2026-12-02**
-  - [v0.22.2 — 2026-12-02](#v0222--2026-12-02)
 - [TODO](#todo)
 - [Maintaining this template](#maintaining-this-template)
 
@@ -2346,41 +2341,6 @@ Existing projects: the scripts arrive with this update. From the next release on
 - TODO: accepted issues that follow the repo, and zizmor without the Security tab wait.
 
 Existing projects: nothing to do.
-
-### v0.22.2 — 2026-12-02
-
-<!-- TOC section: generated. Edit the headings, not this list. -->
-<details name="toc">
-<summary>Contents</summary>
-
-- [Contents](#contents)
-- [Stack](#stack)
-- [How it fits together](#how-it-fits-together)
-- [Usage](#usage)
-- [Project layout](#project-layout)
-- [Checks in a generated project](#checks-in-a-generated-project)
-- [Private folder](#private-folder)
-- [Integration tests](#integration-tests)
-- [Spell checking](#spell-checking)
-- [License](#license)
-- [Table of contents](#table-of-contents)
-- [Commit messages](#commit-messages)
-- [Release workflow](#release-workflow)
-- [Staying in sync with the template](#staying-in-sync-with-the-template)
-- [What's new](#whats-new)
-  - [Unreleased](#unreleased)
-  - [v0.24.0 — 2026-12-02](#v0240--2026-12-02)
-  - [v0.23.0 — 2026-12-02](#v0230--2026-12-02)
-  - **v0.22.2 — 2026-12-02**
-- [TODO](#todo)
-- [Maintaining this template](#maintaining-this-template)
-
-</details>
-<!-- TOC end -->
-
-#### A release without notes stops before it starts
-
-- `bump-my-version` checks for notes in `docs/releases/unreleased.md` before it changes the version. A refused release leaves nothing to undo.
 
 <!-- releases end -->
 

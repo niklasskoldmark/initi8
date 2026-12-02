@@ -6,6 +6,12 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
+## [0.25.0] - 2026-12-02
+
+### Added
+
+- Conventions for generated projects, and ruff stops import requests
+
 ## [0.24.0] - 2026-12-02
 
 ### Added
