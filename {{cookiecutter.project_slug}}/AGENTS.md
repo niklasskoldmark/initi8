@@ -2,7 +2,9 @@
 
 Instructions for coding assistants working on {{cookiecutter.project_slug}}. People are welcome to read it too.
 `README.md` says what the project does. This file says how to work on it.
+The template keeps the marked blocks current. Add your own text outside them, under Project notes at the end. To keep a block as your own, replace its two markers with `<!-- initi8:own <name> -->`.
 
+<!-- initi8:begin layout -->
 ## Layout
 
 - `src/{{cookiecutter.package_name}}/` is the package. `__init__.py` holds the public API.
@@ -12,6 +14,9 @@ Instructions for coding assistants working on {{cookiecutter.project_slug}}. Peo
 
 `ARCHITECTURE.md` has the parts, how they work together, and the decisions behind them.
 
+<!-- initi8:end layout -->
+
+<!-- initi8:begin commands -->
 ## Commands
 
 ```bash
@@ -23,6 +28,9 @@ uv run pytest
 `scripts/check.sh` runs every check: ruff, ty, pytest, deptry, gitleaks and zizmor. Run it before you call a change done.
 Add packages with `uv add <package>`, never by editing `uv.lock`.
 
+<!-- initi8:end commands -->
+
+<!-- initi8:begin how-to-write -->
 ## How to write
 
 - 2-space indent, in every language. Lines up to 140 characters.
@@ -31,6 +39,9 @@ Add packages with `uv add <package>`, never by editing `uv.lock`.
 - Type hints on every function. ty checks them.
 - Commit messages are Conventional Commits, like `feat: add a parser`. git-cliff writes the changelog from them. No `Co-Authored-By` or other trailers.
 
+<!-- initi8:end how-to-write -->
+
+<!-- initi8:begin prefer-what-exists -->
 ## Prefer what already exists
 
 Use the standard library, or a well-known and maintained package, before writing code of your own.
@@ -42,6 +53,9 @@ Code you write is code someone has to maintain.
 
 `CONTRIBUTING.md`'s Conventions section lists the choices already made: httpx for HTTP, SQLModel for stored data, Pydantic at the edges, dataclasses for small internal values.
 
+<!-- initi8:end prefer-what-exists -->
+
+<!-- initi8:begin working-style -->
 ## Working style
 
 These rules come from mistakes coding assistants often make. Follow them even when another way looks smarter.
@@ -79,6 +93,9 @@ These rules come from mistakes coding assistants often make. Follow them even wh
 
 **Suggest a cleanup, don't start one.** When you see duplicates, dead code, or parts that drifted apart, don't fix them in the middle of another task. Add them to Cleanup candidates in `ARCHITECTURE.md`, and mention them at the end of your answer. When that list has grown, or a few features have landed since the last pass, suggest a cleanup pass over the whole project: refactor, consolidate and streamline, as a task of its own.
 
+<!-- initi8:end working-style -->
+
+<!-- initi8:begin done-checklist -->
 ## A change is done when
 
 1. `scripts/check.sh` passes. Every behavior the task asked for has a test. Coverage stays at 80% or more.
@@ -88,15 +105,22 @@ These rules come from mistakes coding assistants often make. Follow them even wh
 5. Comments at the top of each workflow and script still say what it does.
 6. New packages are in `pyproject.toml`, through `uv add`, so deptry finds them.
 
+<!-- initi8:end done-checklist -->
+
+<!-- initi8:begin files-from-the-template -->
 ## Files from the template
 
 This project came from the initi8 template, and `scripts/template-update.sh` brings in its updates.
-Files that came from the template merge on every update. A change to them here can conflict later.
+Most files that came from the template merge on every update. A change to them here can conflict later.
+`README.md`, `ARCHITECTURE.md` and `CHANGELOG.md` are the project's own: updates skip them. In `AGENTS.md`, updates only replace the marked blocks.
 
-- Never edit `.cruft.json` by hand.
+- Never edit `.cruft.json` by hand, except its `skip` list.
 - Don't edit `CHANGELOG.md`. git-cliff writes it.
 - A fix that every project needs belongs in initi8, not here.
 
+<!-- initi8:end files-from-the-template -->
+
+<!-- initi8:begin boundaries -->
 ## Boundaries
 
 **Always:** run `scripts/check.sh` before you call a change done.
@@ -108,6 +132,8 @@ Files that came from the template merge on every update. A change to them here c
 - Never put secrets in the repo, in `.env`, in examples or in tests. Use obviously fake values. Secrets live outside the project folder: the keychain, `~/.config/{{cookiecutter.project_slug}}/`, or a password manager.
 - Never commit `.DS_Store`, `._*`, `Thumbs.db` or other system files.
 - Never use `pull_request_target` in a workflow.
+
+<!-- initi8:end boundaries -->
 
 ## Project notes
 

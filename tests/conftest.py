@@ -13,34 +13,42 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 
-@pytest.fixture(scope="session")
-def toc() -> ModuleType:
-  """Load .github/scripts/markdown_toc.py. It's a script, not a package, so it can't be imported by name.
+def load(path: str, name: str) -> ModuleType:
+  """Load a script as a module. Scripts aren't in a package, so they can't be imported by name.
+
+  Args:
+    path: The script's path, from the repo's root.
+    name: The name to give the module.
 
   Returns:
     The script as a module.
   """
-  spec = importlib.util.spec_from_file_location("markdown_toc", ROOT / ".github" / "scripts" / "markdown_toc.py")
+  spec = importlib.util.spec_from_file_location(name, ROOT / path)
   assert spec
   assert spec.loader
   module = importlib.util.module_from_spec(spec)
   spec.loader.exec_module(module)
   return module
+
+
+@pytest.fixture(scope="session")
+def toc() -> ModuleType:
+  """Load .github/scripts/markdown_toc.py.
+
+  Returns:
+    The script as a module.
+  """
+  return load(".github/scripts/markdown_toc.py", "markdown_toc")
 
 
 @pytest.fixture(scope="session")
 def release_notes() -> ModuleType:
-  """Load .github/scripts/release_notes.py, a script like markdown_toc.py.
+  """Load .github/scripts/release_notes.py.
 
   Returns:
     The script as a module.
   """
-  spec = importlib.util.spec_from_file_location("release_notes", ROOT / ".github" / "scripts" / "release_notes.py")
-  assert spec
-  assert spec.loader
-  module = importlib.util.module_from_spec(spec)
-  spec.loader.exec_module(module)
-  return module
+  return load(".github/scripts/release_notes.py", "release_notes")
 
 
 @pytest.fixture(scope="session")

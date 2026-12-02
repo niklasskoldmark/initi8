@@ -238,7 +238,8 @@ sequenceDiagram
   else a GitHub App or a token is set up
     W->>C: cruft update --checkout the release
     C->>T: render the old and the new template version
-    C->>P: apply the difference on the branch template-update
+    C->>P: apply the difference on the branch template-update, except skipped files
+    W->>P: template_blocks.py: update the marked blocks in skipped files, like AGENTS.md
     W->>P: commit, push, open a pull request. CI starts by itself
     P-->>You: pull request, listing any file that didn't merge
     You->>P: review, fix those files, merge
@@ -304,7 +305,7 @@ flowchart LR
 - **A GitHub App or a token for template updates.** GitHub's built-in token can't change workflow files, and most template updates do.
 - **No Jinja in YAML that Dependabot reads.** Dependabot can't parse it. The post-generation hook cuts optional parts out instead.
 - **Secrets outside the project folder.** Coding assistants can read the whole project, ignore files or not. Settings come from environment variables, `~/.config/` and the keychain, through pydantic-settings and keyring, instead of code of our own.
-- **The template owns whole files, never text a project rewrote.** It writes the README once, then the project owns it. What the template keeps current goes in files it owns, like `CONTRIBUTING.md`, or in a marked part, like the end of `AGENTS.md` above Project notes.
+- **The template owns whole files or marked blocks, never text a project rewrote.** It writes the README and `ARCHITECTURE.md` once, then the project owns them. What the template keeps current goes in files it owns, like `CONTRIBUTING.md`, or in marked blocks, like the sections of `AGENTS.md`. cruft merges whole files, so the blocks have their own small script.
 - **One script, two copies.** Scripts a project also needs are copied into the template. CI checks that the copies match.
 
 ## Lessons learned

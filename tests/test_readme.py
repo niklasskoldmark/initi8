@@ -61,7 +61,8 @@ def test_links_to_files():
 def working_style(path):
   text = path.read_text(encoding="utf-8")
   start = text.index("## Working style")
-  return text[start : text.index("\n## ", start + 1)]
+  section = text[start : text.index("\n## ", start + 1)]
+  return "\n".join(line for line in section.splitlines() if not line.startswith("<!-- initi8:")).strip()
 
 
 def test_agents_files_share_the_working_style():

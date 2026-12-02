@@ -45,6 +45,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
+  - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
   - [Unreleased](#unreleased)
@@ -234,7 +235,7 @@ The diagrams that show how the parts work together are in [ARCHITECTURE.md](ARCH
 
 ```bash
 # with cruft (recommended — tracks template updates)
-uvx cruft create --skip CHANGELOG.md --skip README.md https://github.com/niklasskoldmark/initi8
+uvx cruft create --skip CHANGELOG.md --skip README.md --skip ARCHITECTURE.md --skip AGENTS.md https://github.com/niklasskoldmark/initi8
 
 # with cookiecutter
 uvx cookiecutter https://github.com/niklasskoldmark/initi8
@@ -244,12 +245,16 @@ uvx cookiecutter https://github.com/niklasskoldmark/initi8
 
 - `CHANGELOG.md`: the template only ships an empty starting changelog, and git-cliff writes the rest.
 - `README.md`: the template writes a starting README, and after that it's yours. What the template keeps up to date, like the scripts and the conventions, is in `CONTRIBUTING.md` instead.
+- `ARCHITECTURE.md`: a skeleton to fill in. After that it describes your project, not the template.
+- `AGENTS.md`: the template still keeps its marked blocks current. See [Template blocks](#template-blocks).
 
-`scripts/new-project.sh` skips both. For a project created without them, add the names to `"skip"` in its `.cruft.json`:
+`scripts/new-project.sh` skips all four. For a project created without them, add the names to `"skip"` in its `.cruft.json`:
 
 ```json
-"skip": ["CHANGELOG.md", "README.md"],
+"skip": ["AGENTS.md", "ARCHITECTURE.md", "CHANGELOG.md", "README.md"],
 ```
+
+Add `AGENTS.md` only once the project has a version with the markers, from v0.34.0 on. Before that, the blocks have nothing to update.
 
 ### Variables
 
@@ -1971,6 +1976,7 @@ No API tokens needed.
 - **Staying in sync with the template**
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
+  - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
 - [TODO](#todo)
@@ -2008,6 +2014,7 @@ cruft compares that commit with the newest one in initi8, and turns the differen
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
   - **Automatically, every week**
   - [By hand](#by-hand)
+  - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
 - [TODO](#todo)
@@ -2090,6 +2097,7 @@ Good to know:
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
   - [Automatically, every week](#automatically-every-week)
   - **By hand**
+  - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
 - [TODO](#todo)
@@ -2140,6 +2148,58 @@ Good to know:
 - `uvx cruft diff` doesn't preview an update. It shows how your project differs from the template version it is on now.
 - See [What's new](#whats-new) for what an update brings, and why.
 
+### Template blocks
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+  - [Automatically, every week](#automatically-every-week)
+  - [By hand](#by-hand)
+  - **Template blocks**
+  - [Turning on an option](#turning-on-an-option)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+A file can be the project's own and still have parts the template keeps current. In `AGENTS.md`, the template's sections are marked:
+
+```markdown
+<!-- initi8:begin working-style -->
+## Working style
+...
+<!-- initi8:end working-style -->
+```
+
+The file is on the project's skip list, so cruft never merges it. Instead, after each update, `.github/scripts/template_blocks.py` renders the template with the project's answers, and replaces only the text inside each marked block:
+
+- Text outside the blocks is never changed. Write your own under Project notes, or anywhere between blocks.
+- A block that is new in the template is added after the block before it.
+- A block the template no longer has is kept, and the script says so.
+- To keep a block as your own, replace its two markers with one line: `<!-- initi8:own working-style -->`. Updates then leave it alone.
+
+`scripts/template-update.sh` and the weekly Template update workflow both run it. GitHub doesn't show the markers, since they're HTML comments.
+
 ### Turning on an option
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2165,6 +2225,7 @@ Good to know:
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
+  - [Template blocks](#template-blocks)
   - **Turning on an option**
 - [What's new](#whats-new)
 - [TODO](#todo)
@@ -2260,7 +2321,14 @@ A project gets a release through the Template update workflow, or by hand with `
 - `scripts/template-update.sh --enable <option>` turns on a template option in an existing project, as a pull request of its own. It stays on the project's current release, so the pull request holds only that option. Like `use_settings` or `use_devcontainer`. See [Turning on an option](#turning-on-an-option).
 - `--continue` works for both kinds of branch, `template-update` and `enable-<option>`, with a commit message to match.
 
-Existing projects: the update changes `scripts/template-update.sh`, `scripts/README.md` and `CONTRIBUTING.md`.
+#### Template blocks
+
+- A file can now be the project's own and still have parts the template keeps current. `AGENTS.md` marks each template section with `<!-- initi8:begin name -->` and `<!-- initi8:end name -->`. After an update, `.github/scripts/template_blocks.py` replaces only the text inside the blocks, in files on the skip list. See [Template blocks](#template-blocks).
+- Text outside the blocks never changes. A new block is added after the one before it. A block the template dropped is kept and reported. `<!-- initi8:own name -->` keeps a block as your own.
+- New projects skip `AGENTS.md` and `ARCHITECTURE.md` on updates too, besides `README.md` and `CHANGELOG.md`.
+- `scripts/template-update.sh` and the weekly Template update workflow both run the block sync.
+
+Existing projects: the update changes `scripts/template-update.sh`, `scripts/README.md`, `CONTRIBUTING.md` and the Template update workflow, and adds the markers to `AGENTS.md`. After that update, add `"AGENTS.md"` and `"ARCHITECTURE.md"` to `"skip"` in `.cruft.json`.
 
 ### v0.33.0 — 2026-12-02
 

@@ -8,6 +8,7 @@
 # Usage: scripts/template-update.sh --continue
 #   After you fixed the files that didn't merge: runs the checks, commits, pushes, opens the pull request, waits for CI and merges.
 # If a file doesn't merge, the first two stop and list it. Fix it, then run --continue.
+# Files the project skips on updates, like AGENTS.md, only get their marked blocks updated, by .github/scripts/template_blocks.py.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 1
 # shellcheck source=scripts/steps.sh
@@ -70,6 +71,7 @@ case "${1:-}" in
       'git pull --ff-only' \
       'git switch -c "$BRANCH"' \
       'GIT_PAGER=cat uv run cruft update --checkout "$release" --skip-apply-ask --variables-to-update "{\"$option\": \"true\"}"' \
+      'uv run python .github/scripts/template_blocks.py --checkout "$release"' \
       'test -n "$(git status --porcelain)" || { echo "Nothing changed. Is $option an option of initi8 $release, and is it off now?"; git switch -q main; git branch -q -D "$BRANCH"; false; }' || exit 1
     stop_on_conflicts
     ;;
@@ -89,7 +91,8 @@ case "${1:-}" in
       'test -z "$(git status --porcelain)" || { echo "Commit or stash these changes first:"; git status --short; false; }' \
       'git pull --ff-only' \
       'git switch -c "$BRANCH"' \
-      'GIT_PAGER=cat uv run cruft update --checkout "$release" --skip-apply-ask' || exit 1
+      'GIT_PAGER=cat uv run cruft update --checkout "$release" --skip-apply-ask' \
+      'uv run python .github/scripts/template_blocks.py --checkout "$release"' || exit 1
     stop_on_conflicts
     ;;
   *)

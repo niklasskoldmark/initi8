@@ -121,6 +121,8 @@ jobs:
             args=(--checkout "$RELEASE")
           fi
           uv run --no-sync cruft update --skip-apply-ask "${args[@]}"
+          # Files the project skips on updates, like AGENTS.md, only get their marked blocks updated.
+          uv run --no-sync python .github/scripts/template_blocks.py "${args[@]}"
           if [ "$MODE" = "app" ]; then
             git config user.name "$APP_SLUG[bot]"
             git config user.email "$(gh api "/users/$APP_SLUG%5Bbot%5D" --jq .id)+$APP_SLUG[bot]@users.noreply.github.com"
