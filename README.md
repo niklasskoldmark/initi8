@@ -53,6 +53,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Template blocks](#template-blocks)
   - [Turning on an option](#turning-on-an-option)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
@@ -2050,6 +2051,7 @@ ref = "main"                      # a branch, tag or commit. Default: the repo's
 - **A target must be inside the project.** `..`, an absolute path or `.git/` stops the run with a message.
 - **Public repos** work with the built-in token.
 - **A private repo** needs the GitHub App for template updates, installed on that repo too. The workflow reads the sources with an App token that can only read. It pushes the branch with a second token, for this repo only.
+- cspell skips the list: its first line is `# cspell:disable`, since the paths hold other repos' names and IDs, not words.
 - `.github/scripts/sync_files.py` does the copying, with `gh api`. Run it locally with `python3 .github/scripts/sync_files.py`, to try a new entry.
 
 ## Spell checking
@@ -2691,6 +2693,7 @@ The options you can turn on: `use_mkdocs`, `use_integration_tests`, `markdown_to
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
@@ -2704,6 +2707,47 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [File sync](#file-sync)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
+  - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
+  - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Spelling skips the File sync list
+
+- `.github/sync-files.toml` starts with `# cspell:disable`. Its paths hold other repos' names and media IDs, like `tccjzplr`, which cspell flagged as unknown words.
+
+Existing projects: the update adds the line at the top of `.github/sync-files.toml`. Your entries are at the bottom, so it merges cleanly. If you added `.github/sync-files.toml` to `ignorePaths` in `cspell.config.yaml`, you can remove it.
+
 ### v0.37.1 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2729,6 +2773,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.37.1 — 2026-12-02**
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
@@ -2773,6 +2818,7 @@ Existing projects: the update adds `exclude_type_checking_imports = true` to `[t
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - **v0.37.0 — 2026-12-02**
   - [v0.36.0 — 2026-12-02](#v0360--2026-12-02)
@@ -2854,6 +2900,7 @@ Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.37.1 — 2026-12-02](#v0371--2026-12-02)
   - [v0.37.0 — 2026-12-02](#v0370--2026-12-02)
   - **v0.36.0 — 2026-12-02**

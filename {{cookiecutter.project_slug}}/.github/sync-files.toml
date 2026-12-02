@@ -1,3 +1,4 @@
+# cspell:disable -- the paths below hold other repos' names and IDs, not words.
 # Files this project copies from other repos. The File sync workflow keeps the copies up to date,
 # and opens a pull request when one changed. Empty by default. Add one [[file]] entry per file or folder:
 #

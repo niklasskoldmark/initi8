@@ -341,6 +341,8 @@ def fake_contents(files):
 def test_sync_list_is_empty_in_a_new_project(generate):
   text = (generate() / ".github" / "sync-files.toml").read_text(encoding="utf-8")
   assert sync_files.entries(text) == []
+  # Paths in the list hold other repos' names and media IDs. cspell would flag them in every project with a real list.
+  assert text.startswith("# cspell:disable")
 
 
 @pytest.mark.parametrize("target", ["../outside.json", "/etc/passwd", ".git/hooks/pre-commit"])
