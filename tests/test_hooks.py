@@ -155,6 +155,15 @@ def test_agents_md(generate):
   assert agents.rstrip().endswith("decisions an assistant should know about.")
 
 
+def test_architecture_md(generate):
+  project = generate(project_slug="my-tool", project_description="Looks things up")
+  architecture = (project / "ARCHITECTURE.md").read_text(encoding="utf-8")
+  assert "What my-tool is made of" in architecture
+  assert "Looks things up" in architecture
+  assert "`src/my_tool/core.py`" in architecture
+  assert "Read `ARCHITECTURE.md` before you start." in (project / "AGENTS.md").read_text(encoding="utf-8")
+
+
 def test_template_readme_keeps_the_tag():
   # initi8's own TOC hook and workflow must skip the template folder. A generated list there would end up in every project.
   readme = (Path(__file__).resolve().parent.parent / "{{cookiecutter.project_slug}}" / "README.md").read_text(encoding="utf-8")

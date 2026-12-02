@@ -50,6 +50,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
@@ -106,7 +107,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
 |  | **Pydantic** (convention) | For data at the edges: API payloads and files the project reads. pydantic-settings for configuration from the environment and `.env`. | [Docs](https://docs.pydantic.dev) · [GitHub](https://github.com/pydantic/pydantic) · [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/) |
 |  | **EditorConfig** | Tells any editor the basic file rules: 2-space indent, UTF-8, a newline at the end. VS Code reads it with the EditorConfig extension. JetBrains and many others read it by themselves. | [Home](https://editorconfig.org) · [GitHub](https://github.com/editorconfig/editorconfig) · [Wikipedia](https://en.wikipedia.org/wiki/EditorConfig) |
 |  | **cSpell** | Spell checks code and comments in VS Code. English, or English and Swedish. | [Home](https://cspell.org) · [GitHub](https://github.com/streetsidesoftware/cspell) |
-|  | **AGENTS.md** | Instructions for coding assistants: the commands, the code style, what a finished change includes, and what never to do. Claude Code, Codex, Copilot, Cursor and most others read it by themselves. A Project notes section at the end is for your own. See [Coding assistants](#coding-assistants). | [Home](https://agents.md) · [GitHub](https://github.com/agentsmd/agents.md) |
+|  | **AGENTS.md** and **ARCHITECTURE.md** | `AGENTS.md` tells coding assistants how to work: the commands, the code style, what a finished change includes, and what never to do. Claude Code, Codex, Copilot, Cursor and most others read it by themselves. `ARCHITECTURE.md` gives them, and you, the overview: purpose, parts, flows and decisions. See [Coding assistants](#coding-assistants). | [AGENTS.md](https://agents.md) · [GitHub](https://github.com/agentsmd/agents.md) · [ARCHITECTURE.md](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) |
 |  | **GitHub Copilot** (optional) | Writes a commit message from your staged changes when you click the sparkle button in Source Control. With `copilot_commit_messages=true` it follows Conventional Commits. See [Commit messages](#commit-messages). | [Docs](https://docs.github.com/copilot) · [Wikipedia](https://en.wikipedia.org/wiki/GitHub_Copilot) |
 | Test | **pytest** | Runs the tests in `tests/` and the examples in docstrings (doctests). | [Home](https://pytest.org) · [Docs](https://docs.pytest.org) · [GitHub](https://github.com/pytest-dev/pytest) · [Wikipedia](https://en.wikipedia.org/wiki/Pytest) |
 |  | **pytest-cov** | Measures how much of the code the tests run (coverage). Fails under 80%. | [Docs](https://pytest-cov.readthedocs.io) · [GitHub](https://github.com/pytest-dev/pytest-cov) · [Wikipedia: code coverage](https://en.wikipedia.org/wiki/Code_coverage) |
@@ -232,7 +233,7 @@ flowchart TB
     cj[".cruft.json"]:::file
     wf[".github/"]:::file
     scr["scripts/"]:::file
-    agm["AGENTS.md"]:::file
+    agm["AGENTS.md<br>ARCHITECTURE.md"]:::file
     dcf[".devcontainer/<br>optional"]:::file
   end
 
@@ -342,7 +343,7 @@ flowchart LR
   wfs[".github/workflows/"]:::file --> actions{{"GitHub Actions"}}:::service
   dpb[".github/dependabot.yml"]:::file --> dep{{"Dependabot"}}:::service
   dcj[".devcontainer/"]:::file --> devc{{"Docker, VS Code<br>and Codespaces"}}:::service
-  agm["AGENTS.md"]:::file --> agents("coding assistants:<br>Claude Code, Codex, Copilot, Cursor"):::tool
+  agm["AGENTS.md<br>ARCHITECTURE.md"]:::file --> agents("coding assistants:<br>Claude Code, Codex, Copilot, Cursor"):::tool
   scr["scripts/"]:::file --> steps("check, ship, release,<br>template update"):::tool
 
   classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
@@ -814,6 +815,7 @@ mypackage/
 ├── uv.lock                 exact versions, written by uv
 ├── README.md
 ├── AGENTS.md               instructions for coding assistants
+├── ARCHITECTURE.md         purpose, parts, flows and decisions
 ├── LICENSE
 ├── SECURITY.md             how to report a vulnerability privately
 ├── CHANGELOG.md            written by git-cliff
@@ -1804,12 +1806,22 @@ uvx cruft update --variables-to-update '{"use_devcontainer": "true"}'
 </details>
 <!-- TOC end -->
 
-Every project gets an `AGENTS.md`. It tells a coding assistant how to work on the project:
+Every project gets an `AGENTS.md` and an `ARCHITECTURE.md`.
+
+`ARCHITECTURE.md` is the overview: what the project is for, a code map of its parts, how data moves through them, the decisions behind them, and references to the standards it follows. A task tells an assistant what to change. This file tells it what the change has to fit into. It starts as a skeleton. Fill it in as the project grows, together with the assistants. It also keeps a list of cleanup candidates.
+
+`AGENTS.md` tells a coding assistant how to work on the project:
 
 - the folders, and the commands that check a change;
 - the code style: 2-space indent, short sentences, Google docstrings, Conventional Commits;
 - to use the standard library or a maintained package before writing code of its own;
-- a working style, against the mistakes assistants often make: fit in with the names and patterns already there, change only what the task needs, keep one way to do each thing and delete what it replaces, prefer readable code over clever code, and document briefly, with a short `README.md` per folder;
+- a working style, against the mistakes assistants often make:
+  - read `ARCHITECTURE.md` first, and fit in with the names and patterns already there;
+  - change only what the task needs, and keep one way to do each thing, deleting what it replaces;
+  - a test for every behavior a task asks for, so the next change knows what earlier tasks required. Never delete or weaken a test to make a change pass;
+  - readable code over clever code;
+  - document briefly, with a short `README.md` per folder;
+  - note cleanup candidates instead of fixing them mid-task, and suggest a cleanup pass over the whole project now and then;
 - what a finished change includes: tests, docstrings, the README, its diagrams, and the comments at the top of each file;
 - which files came from the template, and why to change them in initi8 instead;
 - boundaries in three levels: what to always do, what to ask about first, like a new dependency or moving files, and what never to do.
@@ -2419,6 +2431,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
@@ -2432,6 +2445,49 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
+  - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
+  - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Architecture overview and tests as requirements
+
+- Every project gets an `ARCHITECTURE.md`: purpose, a code map, flows, decisions, cleanup candidates and references. It starts as a skeleton to fill in as the project grows. See [Coding assistants](#coding-assistants).
+- `AGENTS.md` asks assistants to read `ARCHITECTURE.md` first, and to keep it up to date.
+- Tests record what was asked: every behavior a task asks for gets a test named after it. An assistant reads a function's tests before changing it, and never deletes or weakens one to make a change pass.
+- Assistants note cleanup candidates in `ARCHITECTURE.md` instead of fixing them mid-task, and suggest a cleanup pass over the whole project now and then.
+- initi8 has its own `ARCHITECTURE.md`, with two real cleanup candidates.
+
+Existing projects: the update adds `ARCHITECTURE.md` and changes `AGENTS.md`. Fill in `ARCHITECTURE.md` for your project, or ask an assistant to draft it from the code for you to check.
+
 ### v0.28.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2455,6 +2511,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.28.0 — 2026-12-02**
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
@@ -2496,6 +2553,7 @@ Existing projects: the update changes `AGENTS.md`. If you added your own lines a
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - **v0.27.0 — 2026-12-02**
   - [v0.26.1 — 2026-12-02](#v0261--2026-12-02)
@@ -2536,6 +2594,7 @@ Existing projects: the update adds `AGENTS.md`. Put your own notes under Project
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.28.0 — 2026-12-02](#v0280--2026-12-02)
   - [v0.27.0 — 2026-12-02](#v0270--2026-12-02)
   - **v0.26.1 — 2026-12-02**
@@ -2603,7 +2662,6 @@ For both, 1 is the one to pick first: most important, or quickest.
 | 2 | 2 | Create the GitHub App from a manifest: a small script that opens the form with the permissions filled in, and stores the App's client ID and key as repo variables and secrets with `gh` | Today the App is created by hand, see [Automatically, every week](#automatically-every-week). With a manifest it's a few clicks, for you and for anyone else who uses initi8. |
 | 2 | 2 | Push a template release to every project at once: after an initi8 release, a workflow lists the repos the App is installed on, and starts their Template update workflow | Projects get a release the same day, not on the next Monday. Needs the App. |
 | 2 | 2 | Sync files from other repos: a list in the project, empty by default, of files to copy from other repos, like sweidentipy's test files from spar-upstream. Opens a pull request when one changes | Copies stay up to date without anyone remembering them. Private sources need the App or a token. |
-| 2 | 2 | `docs/PROJECT.md`: purpose, features, architecture, decisions and references to standards and documentation. `AGENTS.md` points to it | One description of the project, written together with the assistants over time. Every tool, and every person, starts from the same picture. `AGENTS.md` is done. |
 | 2 | 2 | Secrets outside the project folder: a guide and a starting point for keeping keys, certificates and passwords in `~/.config/<project>/`, the macOS Keychain or 1Password, and loading them when the program runs. `.env` holds only paths and names | Anything in the project folder can be read by a coding assistant, ignore files and instructions or not. Out of the folder is the only reliable place. |
 | 3 | 1 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. With the GitHub App, the release it creates also starts the Publish workflow. One made with the built-in token doesn't. |
 | 3 | 1 | `CONTRIBUTING.md` in generated projects | Tells others how to contribute, before the project goes public. `SECURITY.md` is done. |

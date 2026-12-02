@@ -10,6 +10,8 @@ Instructions for coding assistants working on {{cookiecutter.project_slug}}. Peo
 - `scripts/` runs the common jobs: `check.sh`, `ship.sh`, `release.sh` and `template-update.sh`.
 - `private/` is for local files. It's kept out of git.
 
+`ARCHITECTURE.md` has the parts, how they work together, and the decisions behind them.
+
 ## Commands
 
 ```bash
@@ -44,11 +46,15 @@ The README's Conventions section lists the choices already made: httpx for HTTP,
 
 These rules come from mistakes coding assistants often make. Follow them even when another way looks smarter.
 
+**Know the project first.** Read `ARCHITECTURE.md` before you start. It says what the project does, its parts, and the decisions behind them. The task tells you what to change. That file tells you what the change has to fit into.
+
 **Fit in.** Before you write, read the code next to where the change goes. Use its names, its structure and its patterns. A new function looks like its neighbours. A new file is named like the files beside it.
 
 **Change as little as the task needs.** Don't refactor, rename, move or reformat code the task didn't ask about. If you think a bigger change is worth it, say so and ask first.
 
 **One way to do each thing.** Before you write a function, search for one that already does it, and extend that one. When new code replaces old code, delete the old code and move every caller over, in the same change. Never leave a `_v2`, a `new_` or a near copy next to the original.
+
+**Tests record what was asked.** Every behavior a task asks for gets a test. Name the test after the behavior, like `test_rejects_a_hyphen_in_the_package_name`. When you change a function, read its tests first. They hold what earlier tasks required of it. Never delete or weaken a test to make a change pass. If a requirement really changed, ask first, then update the test in the same change.
 
 **Readable over clever.** This code runs scripts and integrations, not a search engine. Spend some CPU to make it easy to read:
 
@@ -67,13 +73,16 @@ These rules come from mistakes coding assistants often make. Follow them even wh
 - A folder with more than a few files has a `README.md`: one or two sentences on what the folder is for, then one line per file. Update it when you add, rename or remove a file there.
 - No walls of text. If a README section grows past a screen, split it or cut it.
 
+**Suggest a cleanup, don't start one.** When you see duplicates, dead code, or parts that drifted apart, don't fix them in the middle of another task. Add them to Cleanup candidates in `ARCHITECTURE.md`, and mention them at the end of your answer. When that list has grown, or a few features have landed since the last pass, suggest a cleanup pass over the whole project: refactor, consolidate and streamline, as a task of its own.
+
 ## A change is done when
 
-1. `scripts/check.sh` passes, and new code has tests. Coverage stays at 80% or more.
-2. Docstrings describe what changed, with an example where it helps.
-3. `README.md` still matches: usage examples, and any diagram or table that the change touches.
-4. Comments at the top of each workflow and script still say what it does.
-5. New packages are in `pyproject.toml`, through `uv add`, so deptry finds them.
+1. `scripts/check.sh` passes. Every behavior the task asked for has a test. Coverage stays at 80% or more.
+2. `ARCHITECTURE.md` still matches: a new part is in the code map, a changed flow is described, and a decision with a reason is under Decisions.
+3. Docstrings describe what changed, with an example where it helps.
+4. `README.md` still matches: usage examples, and any diagram or table that the change touches.
+5. Comments at the top of each workflow and script still say what it does.
+6. New packages are in `pyproject.toml`, through `uv add`, so deptry finds them.
 
 ## Files from the template
 
