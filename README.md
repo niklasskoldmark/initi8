@@ -47,6 +47,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
   - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
@@ -2117,6 +2118,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [Unreleased](#unreleased)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
   - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
@@ -2130,6 +2132,42 @@ What a change means for your project, and what to do about it. Newest first.
 A project gets a release through the Template update workflow, or by hand with `uvx cruft update`.
 
 <!-- releases start: generated from docs/releases/. Edit those files, not this block. -->
+### Unreleased
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **Unreleased**
+  - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
+  - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
+  - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+#### Release fixes
+
+- A Release made by hand for an older tag no longer takes the Latest mark. Only the newest tag gets it.
+- `.github/scripts/wait_for_ci.sh` waits for the workflow run of the commit you are on, instead of guessing with `sleep`. The release command in [Releasing initi8](#releasing-initi8) uses it.
+
 ### v0.22.0 — 2026-12-02
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -2151,6 +2189,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - **v0.22.0 — 2026-12-02**
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
   - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
@@ -2204,6 +2243,7 @@ A project gets a release through the Template update workflow, or by hand with `
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - **v0.21.0 — 2026-12-02**
   - [v0.20.0 — 2026-12-02](#v0200--2026-12-02)
@@ -2244,6 +2284,7 @@ Existing projects: nothing to do for the issue level. For pull requests, set up 
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [Unreleased](#unreleased)
   - [v0.22.0 — 2026-12-02](#v0220--2026-12-02)
   - [v0.21.0 — 2026-12-02](#v0210--2026-12-02)
   - **v0.20.0 — 2026-12-02**
@@ -2638,10 +2679,10 @@ Projects only get released versions. A release is a tag, like `v0.22.0`.
 **To release,** push the last change, wait for CI, then bump and push the tag:
 
 ```bash
-git push
-sleep 5
-gh run watch "$(gh run list --workflow ci.yml --branch main --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status && git pull && uv run bump-my-version bump minor && git push --follow-tags
+git push && .github/scripts/wait_for_ci.sh && git pull && uv run bump-my-version bump minor && git push --follow-tags && .github/scripts/wait_for_ci.sh release.yml && gh release view
 ```
+
+`wait_for_ci.sh` finds the run for the exact commit you are on, waits for it, and fails if it fails. Each `&&` only goes on when the step before it worked, so a red CI stops the release.
 
 `bump-my-version` then:
 
@@ -2655,7 +2696,7 @@ The tag push starts the **Release** workflow. It creates the GitHub Release: the
 The next Monday, every project's Template update workflow brings the release in, and links to its Release page.
 
 The notes live in the repo, because GitHub's Releases aren't part of git: a clone or a move to another host doesn't bring them. Tags and `docs/releases/` do. The GitHub Release is only a view of them.
-To create or update the Release for an older tag, run the workflow by hand: `gh workflow run release.yml -f tag=v0.21.0`.
+To create or update the Release for an older tag, run the workflow by hand: `gh workflow run release.yml -f tag=v0.21.0`. Only the newest tag is marked Latest.
 
 ```mermaid
 flowchart LR

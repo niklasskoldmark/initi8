@@ -46,9 +46,15 @@ jobs:
       - name: Create or update the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+        # Only the newest tag is marked Latest. Otherwise a Release made by hand for an older tag would take the mark.
         run: |
+          newest=$(git tag --list "v*" --sort=-v:refname | head -1)
+          latest=false
+          if [ "$TAG" = "$newest" ]; then
+            latest=true
+          fi
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release edit "$TAG" --title "initi8 $TAG" --notes-file "$RUNNER_TEMP/notes.md"
+            gh release edit "$TAG" --title "initi8 $TAG" --notes-file "$RUNNER_TEMP/notes.md" --latest="$latest"
           else
-            gh release create "$TAG" --title "initi8 $TAG" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
+            gh release create "$TAG" --title "initi8 $TAG" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag --latest="$latest"
           fi
