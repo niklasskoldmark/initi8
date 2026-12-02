@@ -11,4 +11,9 @@
 - pre-commit now stops a commit with conflict markers left in it, or a TOML or YAML file that no longer parses, like a duplicate key in `pyproject.toml`. Both happened in sweidentipy after template updates. initi8 checks its own files the same way.
 - Two more lessons learned in `ARCHITECTURE.md`, with what guards them now.
 
+## Roadmap IDs
+
+- Every idea in `ROADMAP.md` has an ID, like R7, to refer to it in conversations, issues and commits. IDs never change or get reused. A test checks that they're unique, and that the table stays sorted.
+- The meta branch for issues that follow the repo moved to the ice box, priority 5.
+
 Existing projects: the update changes `cspell.config.yaml` and `.pre-commit-config.yaml`. pre-commit installs the new hooks on the next commit.

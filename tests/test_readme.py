@@ -67,3 +67,11 @@ def working_style(path):
 
 def test_agents_files_share_the_working_style():
   assert working_style(ROOT / "AGENTS.md") == working_style(ROOT / "{{cookiecutter.project_slug}}" / "AGENTS.md")
+
+
+def test_roadmap_ids_are_unique_and_rows_sorted():
+  rows = [line.split(" | ") for line in (ROOT / "ROADMAP.md").read_text(encoding="utf-8").splitlines() if re.match(r"\| R\d+ \|", line)]
+  ids = [row[0].removeprefix("| ") for row in rows]
+  assert len(ids) == len(set(ids)), "an ID is used twice"
+  order = [(int(row[1]), int(row[2])) for row in rows]
+  assert order == sorted(order), "sort the ideas by priority, then effort"

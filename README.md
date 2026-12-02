@@ -2327,6 +2327,11 @@ A project gets a release through the Template update workflow, or by hand with `
 - pre-commit now stops a commit with conflict markers left in it, or a TOML or YAML file that no longer parses, like a duplicate key in `pyproject.toml`. Both happened in sweidentipy after template updates. initi8 checks its own files the same way.
 - Two more lessons learned in `ARCHITECTURE.md`, with what guards them now.
 
+#### Roadmap IDs
+
+- Every idea in `ROADMAP.md` has an ID, like R7, to refer to it in conversations, issues and commits. IDs never change or get reused. A test checks that they're unique, and that the table stays sorted.
+- The meta branch for issues that follow the repo moved to the ice box, priority 5.
+
 Existing projects: the update changes `cspell.config.yaml` and `.pre-commit-config.yaml`. pre-commit installs the new hooks on the next commit.
 
 ### v0.34.0 — 2026-12-02
@@ -2514,7 +2519,7 @@ Changes from before the first release are in [before-v0.19.0.md](docs/releases/b
 </details>
 <!-- TOC end -->
 
-The ideas for later, with priority and effort, are in [ROADMAP.md](ROADMAP.md). So are the notes on the bigger ones: project sizes, a shared environment, deployment, other platforms and publishing targets.
+The ideas for later, with an ID like R7, priority and effort, are in [ROADMAP.md](ROADMAP.md). So are the notes on the bigger ones: project sizes, a shared environment, deployment, other platforms and publishing targets.
 
 ## Maintaining this template
 

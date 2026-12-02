@@ -93,7 +93,7 @@ Go through every point. Most of them are easy to forget, because nothing fails w
    - the Variables table, for a new option;
    - the Stack table, with links to the tool's home, docs and GitHub;
    - Project layout, for new files or folders;
-   - the ideas table in `ROADMAP.md`: remove a row that's done, adjust rows it changes, keep it sorted by priority, then effort.
+   - the ideas table in `ROADMAP.md`: remove a row that's done, adjust rows it changes, keep it sorted by priority, then effort. A new row gets the next free ID, one higher than any ID used before. Never renumber or reuse one.
 5. **Every Mermaid diagram,** not just the one nearest the change. Most are in `ARCHITECTURE.md`. Read each one and ask whether the change belongs in it:
    - The layers;
    - Which file configures which tool;
