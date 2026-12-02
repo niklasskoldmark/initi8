@@ -146,6 +146,7 @@ uv run python private/try_this.py
 ```
 
 ruff, ty, pytest and cSpell skip the folder.
+VS Code runs a script in its own folder, so output files land next to it, not in the project root.
 It only exists on your machine, so put conclusions that matter to others in the repo.
 
 ## Integration tests
@@ -233,6 +234,7 @@ A generated project gets these changes with `uvx cruft update`.
 ### 2026-12-02 — private folder
 
 - **`private/`** for one-off scripts and notes. Only its README is committed. See [Private folder](#private-folder).
+- **VS Code runs a script in its own folder**, so output files land next to the script.
 
 ### 2026-12-02 — checks and security
 

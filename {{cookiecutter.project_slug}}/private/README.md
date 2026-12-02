@@ -26,6 +26,22 @@ In VS Code, open the file and use Run Python File. VS Code uses `.venv` from `.v
 
 ruff, ty, pytest and cSpell skip this folder, so rough code is fine here.
 
+## Output files
+
+VS Code's Run Python File starts the script in the script's own folder.
+That's `python.terminal.executeInFileDir` in `.vscode/settings.json`.
+So `open("output.txt", "w")` writes next to the script, not in the project root.
+
+`uv run` in the terminal starts in the folder you are in.
+To always write next to the script, build the path from the script's location:
+
+```python
+from pathlib import Path
+
+HERE = Path(__file__).parent
+(HERE / "output.txt").write_text("result")
+```
+
 ## Keep in mind
 
 - This folder only exists on your machine. It isn't backed up with the repo, and a fresh clone only has this README.
