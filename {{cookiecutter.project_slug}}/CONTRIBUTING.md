@@ -26,7 +26,7 @@ The scripts in `scripts/` run the common jobs. Each one stops at the first step 
 | `scripts/github-app.sh` | Creates the GitHub App for template updates, or connects the one you made before, and stores it in this repo |
 | `scripts/check.sh` | Every check on all files, like CI |
 | `scripts/ship.sh` | Pushes main, and waits for CI on that commit |
-| `scripts/release.sh [patch\|minor\|major]` | Waits for CI, raises the version, writes `CHANGELOG.md`, pushes the tag and creates the GitHub release. The release starts the Publish workflow, which uploads to PyPI |
+| `scripts/release.sh [patch\|minor\|major]` | Waits for CI, raises the version, writes `CHANGELOG.md` and pushes the tag. The tag starts the Release workflow, which creates the GitHub release, and the Publish workflow, which uploads to PyPI |
 | `scripts/template-update.sh` | Brings in the newest initi8 release through a pull request. If a file doesn't merge, it stops and lists it. Fix it, then run `scripts/template-update.sh --continue` |
 | `scripts/template-update.sh --enable <option>` | Turns on a template option, like `use_settings`, through a pull request of its own |
 

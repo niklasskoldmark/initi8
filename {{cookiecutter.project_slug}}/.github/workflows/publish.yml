@@ -1,10 +1,11 @@
 name: Publish to PyPI
 
-# Builds the package and uploads it to PyPI when a GitHub release is published. scripts/release.sh creates the release.
+# Builds the package and uploads it to PyPI when a version tag, like v0.2.0, is pushed. scripts/release.sh pushes the tag.
+# The Release workflow creates the GitHub Release from the same push.
 # No password or token: PyPI trusts this workflow through OIDC. See "PyPI trusted publishing setup" in the initi8 README.
 on:
-  release:
-    types: [published]
+  push:
+    tags: ["v*"]
 
 jobs:
   publish:

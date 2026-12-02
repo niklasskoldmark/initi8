@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2016,SC2034  # steps are single-quoted on purpose: run_steps expands their variables when it runs them
-# Releases the project: waits for CI on main, bumps the version, pushes the tag and creates the GitHub release.
-# The GitHub release starts the Publish workflow, which uploads to PyPI.
+# Releases the project: waits for CI on main, bumps the version, pushes the tag, and waits for the Release workflow.
+# The tag push starts two workflows: Release creates the GitHub release with git-cliff's notes, and Publish uploads to PyPI.
 # Usage: scripts/release.sh [patch|minor|major]. The default is patch.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 1
@@ -23,5 +23,6 @@ run_steps \
   'git pull --ff-only' \
   "uv run bump-my-version bump $part" \
   'git push --follow-tags' \
-  'tag=$(git describe --tags --abbrev=0) && gh release create "$tag" --generate-notes --verify-tag' \
-  'echo "Released $tag. Follow the upload to PyPI with: gh run list --workflow publish.yml"'
+  '.github/scripts/wait_for_ci.sh release.yml' \
+  'gh release view --json tagName,url --jq "\"Released \(.tagName): \(.url)\""' \
+  'echo "The upload to PyPI runs on its own. Follow it with: gh run list --workflow publish.yml"'

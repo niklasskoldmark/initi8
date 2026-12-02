@@ -72,6 +72,7 @@ flowchart TB
     tu{{"Template update<br>workflow"}}:::service
     dep{{"Dependabot"}}:::service
     pub{{"Publish workflow"}}:::service
+    relw{{"Release workflow"}}:::service
     toc{{"Markdown TOC<br>workflow"}}:::service
   end
 
@@ -82,7 +83,7 @@ flowchart TB
   proj -- "git push" --> gh
   dep -- "pull request" --> proj
   tu -- "pull request" --> proj
-  pub -- "on a GitHub release" --> pypi
+  pub -- "on a version tag" --> pypi
 
   classDef tool fill:#dbeafe,stroke:#1e40af,color:#0b1220
   classDef file fill:#fef9c3,stroke:#a16207,color:#0b1220
@@ -148,7 +149,7 @@ flowchart TB
   write["3. Write code<br>VS Code shows problems as you type"]:::step
   commit["4. Commit<br>pre-commit runs the checks"]:::step
   push["5. Push<br>scripts/ship.sh: push, then wait for CI"]:::step
-  release["6. Release<br>scripts/release.sh: bump-my-version, git-cliff, gh release create"]:::step
+  release["6. Release<br>scripts/release.sh: bump-my-version, git-cliff, push the tag"]:::step
   pypi{{"PyPI"}}:::service
 
   create --> setup --> write --> commit --> push
@@ -217,7 +218,8 @@ sequenceDiagram
   end
   GH-->>You: green or red mark on the commit
 
-  You->>GH: scripts/release.sh: bump, push the tag, gh release create
+  You->>GH: scripts/release.sh: bump, push the tag
+  GH->>GH: Release workflow: the GitHub release, with git-cliff's notes
   GH->>PyPI: Publish workflow uploads the new version
 ```
 

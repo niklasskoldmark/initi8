@@ -1971,12 +1971,11 @@ It needs a GitHub Copilot subscription and the Copilot Chat extension, which VS 
 scripts/release.sh patch
 ```
 
-The script checks that you're on `main` with nothing uncommitted, pushes, and waits for CI. Then it runs the three release commands, and stops at the first step that fails. The same commands by hand:
+The script checks that you're on `main` with nothing uncommitted, pushes, and waits for CI. Then it runs the two release commands, waits for the Release workflow, and stops at the first step that fails. The same commands by hand:
 
 ```bash
 uv run bump-my-version bump patch
 git push --follow-tags
-gh release create v0.1.1 --generate-notes
 ```
 
 1. `bump-my-version bump` raises the version: `patch` for 0.1.0 → 0.1.1, `minor` for 0.2.0, `major` for 1.0.0. Before it commits, it runs its `pre_commit_hooks` from `pyproject.toml`:
@@ -1984,8 +1983,9 @@ gh release create v0.1.1 --generate-notes
    - `git-cliff --tag v<new version>`, so `CHANGELOG.md` gets a section for this release;
    - `git add` for both files.
    Then it commits everything as `chore(release): v<new version>`, and tags the commit.
-2. `git push --follow-tags` pushes the commit and the tag.
-3. `gh release create` makes a GitHub release from the tag. That starts the Publish workflow, which uploads to PyPI.
+2. `git push --follow-tags` pushes the commit and the tag. The tag push starts two workflows:
+   - **Release** creates the GitHub release. Its notes are git-cliff's section for that tag, the same as in `CHANGELOG.md`.
+   - **Publish** builds the package, runs the tests, and uploads it to PyPI.
 
 The tagged commit holds its own changelog entry. `git checkout v0.1.1` shows the changelog as it was at that release.
 The release commit is a `chore`, so it passes the commit message check and doesn't show up in the changelog itself.
@@ -2411,7 +2411,13 @@ A project gets a release through the Template update workflow, or by hand with `
 - The spelling hook prints only the words it doesn't know, not a summary for every batch of files.
 - `scripts/setup.sh` ends by saying what to do with NOT AVAILABLE steps, not only FALSE and MANUAL ones.
 
-Existing projects: the update changes `.pre-commit-config.yaml` and `scripts/setup.sh`.
+#### The release from a tag push (R5)
+
+- A pushed version tag now does the rest. A new Release workflow creates the GitHub release, with git-cliff's notes for that tag. The Publish workflow starts from the tag push too, instead of from the GitHub release. See [Release workflow](#release-workflow).
+- `scripts/release.sh` no longer runs `gh release create`. It waits for the Release workflow, and shows the release.
+- The publish no longer depends on who created the release. A release made with GitHub's own token never started the Publish workflow.
+
+Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it.
 
 ### v0.36.0 — 2026-12-02
 

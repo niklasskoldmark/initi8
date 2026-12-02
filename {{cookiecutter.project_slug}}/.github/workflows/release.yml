@@ -1,0 +1,40 @@
+name: Release
+
+# Creates the GitHub Release when a version tag, like v0.2.0, is pushed. scripts/release.sh pushes the tag.
+# The notes are git-cliff's section of CHANGELOG.md for that tag: the commits since the release before, sorted by type.
+# The Publish workflow starts from the same tag push, and uploads the package to PyPI.
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # create the GitHub Release
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # every tag, to find the release before this one
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          enable-cache: false
+          python-version: "{{ cookiecutter._python_newest }}"
+
+      - name: Release notes
+        run: |
+          uv sync --only-group dev
+          uv run git-cliff --latest --strip all > "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md"
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ "{{" }} github.token {{ "}}" }}
+          TAG: ${{ "{{" }} github.ref_name {{ "}}" }}
+        run: gh release create "$TAG" --title "{{ cookiecutter.project_slug }} $TAG" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag

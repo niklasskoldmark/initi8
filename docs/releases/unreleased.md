@@ -5,4 +5,10 @@
 - The spelling hook prints only the words it doesn't know, not a summary for every batch of files.
 - `scripts/setup.sh` ends by saying what to do with NOT AVAILABLE steps, not only FALSE and MANUAL ones.
 
-Existing projects: the update changes `.pre-commit-config.yaml` and `scripts/setup.sh`.
+## The release from a tag push (R5)
+
+- A pushed version tag now does the rest. A new Release workflow creates the GitHub release, with git-cliff's notes for that tag. The Publish workflow starts from the tag push too, instead of from the GitHub release. See [Release workflow](../../README.md#release-workflow).
+- `scripts/release.sh` no longer runs `gh release create`. It waits for the Release workflow, and shows the release.
+- The publish no longer depends on who created the release. A release made with GitHub's own token never started the Publish workflow.
+
+Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it.
