@@ -48,8 +48,8 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
   - [2026-12-01 — fixes](#2026-12-01--fixes)
 - [TODO](#todo)
-  - [Notes on the bigger ideas](#notes-on-the-bigger-ideas)
-- [Maintaining this template](#maintaining-this-template)
+  - [Notes on the bigger ideas [TOC]](#notes-on-the-bigger-ideas-toc)
+- [Maintaining this template [TOC]](#maintaining-this-template-toc)
 
 </details>
 <!-- TOC end -->
