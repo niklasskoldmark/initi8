@@ -625,7 +625,7 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 | 3 | Migration paths from a smaller size to a bigger one | A project that starts small can grow without starting over. See [Growing a project](#growing-a-project). Depends on project sizes. |
 | 3 | Deployment options: Docker, and Kubernetes or other targets | Services, like a FastAPI app, need an image and a way to run it. See [Deployment](#deployment). |
 | 3 | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
-| 4 | A FastAPI option | Once sweidentipy has shown which layout works. |
+| 4 | A FastAPI service option: app factory, settings from `.env`, health endpoint, uvicorn setup, API tests and an OpenAPI schema check | The skeleton every API service needs, whatever it does. Build the first real API in a project (sweidentipy's SPAR API), then move only the generic parts here. Builds on project sizes and Docker deployment. |
 | 4 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
 
 ### Notes on the bigger ideas
@@ -656,7 +656,7 @@ A `deployment` choice of none, docker or kubernetes:
 - **docker:** a `Dockerfile` that builds with uv in two stages, a `compose.yaml` for local runs, and a workflow that builds the image, scans it and pushes it to a registry.
 - **kubernetes:** the docker files, plus manifests or a Helm chart.
 
-This fits best after the FastAPI option, since a service is what usually gets deployed.
+This fits best together with the FastAPI service option, since a service is what usually gets deployed.
 
 #### Other platforms
 
