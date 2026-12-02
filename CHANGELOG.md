@@ -6,7 +6,7 @@ For what a change means for your project, and what to do about it, see What's ne
 
 Projects created from initi8 get each release through the Template update workflow.
 
-## [Unreleased]
+## [0.19.0] - 2026-12-02
 
 ### Added
 
@@ -27,6 +27,7 @@ Projects created from initi8 get each release through the Template update workfl
 - Commit message check, Python 3.14 and 3.15, py.typed and .editorconfig
 - Package check in CI, changelog inside the release commit
 - Package_name, Python versions from python_requires, cruft update test
+- Initi8 releases, and template updates that follow them
 
 ### Fixed
 
