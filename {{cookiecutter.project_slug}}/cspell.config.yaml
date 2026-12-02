@@ -23,26 +23,27 @@ words:
   - charliermarsh
   - Codespaces
   - conftest
+  - cruft
   - customise
   - dataclasses
-  - cruft
   - deptry
   - devcontainer
   - devcontainers
+  - docstrings
   - doctest
   - doctests
   - dotenv
-  - docstrings
   - elif
   - endfor
   - esac
   - findall
   - fseventsd
   - gitleaks
+  - gitsubmodule
   - hatchling
-  - importlinter
   - htmlcov
   - httpx
+  - importlinter
   - initi8
   - isort
   - keyring

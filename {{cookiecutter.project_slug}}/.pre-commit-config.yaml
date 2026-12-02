@@ -52,6 +52,14 @@ repos:
         language: system
         files: \.md$
 
+      # Git submodules only get updates when .github/dependabot.yml has a gitsubmodule entry. Stops the commit that adds one without it.
+      - id: dependabot-submodules
+        name: submodules in Dependabot
+        entry: bash -c 'test ! -f .gitmodules || grep -q "^  - package-ecosystem. .gitsubmodule" .github/dependabot.yml || { echo "This project has git submodules. Remove the hash signs in front of the gitsubmodule entry in .github/dependabot.yml."; exit 1; }'
+        language: system
+        pass_filenames: false
+        files: ^(\.gitmodules|\.github/dependabot\.yml)$
+
       - id: import-linter
         name: import rules
         entry: uv run lint-imports

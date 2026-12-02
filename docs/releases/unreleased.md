@@ -15,4 +15,8 @@
 
 - import-linter checks the imports between the package's modules, in pre-commit and CI. Every project starts with one rule: no import cycles. A bigger project can add layers. See [Import rules](../../README.md#import-rules).
 
+## Git submodules (R9)
+
+- `.github/dependabot.yml` has a `gitsubmodule` entry, commented out, and a pre-commit hook stops a commit that adds a `.gitmodules` file while the entry is still off. See [Git submodules](../../README.md#git-submodules).
+
 Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it.

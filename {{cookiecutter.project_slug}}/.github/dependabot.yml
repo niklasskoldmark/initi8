@@ -32,6 +32,16 @@ updates:
     cooldown:
       default-days: 7
 
+  # Git submodules: once the project has a .gitmodules file, remove the # in front of these lines.
+  # The pre-commit hook "submodules in Dependabot" reminds you.
+  # - package-ecosystem: "gitsubmodule"
+  #   commit-message:
+  #     prefix: "chore"
+  #     include: "scope"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+
   - package-ecosystem: "docker"
     commit-message:
       prefix: "chore"

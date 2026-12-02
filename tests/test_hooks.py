@@ -140,7 +140,8 @@ def test_devcontainer(generate, enabled):
   project = generate(use_devcontainer=str(enabled).lower(), spell_languages="en,sv")
   dependabot = (project / ".github" / "dependabot.yml").read_text(encoding="utf-8")
   assert ('package-ecosystem: "docker"' in dependabot) is enabled
-  assert dependabot.endswith("default-days: 7\n")
+  assert dependabot.endswith("\n")
+  assert not dependabot.endswith("\n\n")
   if enabled:
     config = json.loads((project / ".devcontainer" / "devcontainer.json").read_text(encoding="utf-8"))
     assert config["customizations"]["vscode"]["extensions"] == vscode(project, "extensions")["recommendations"]
@@ -207,6 +208,23 @@ def test_import_rules_forbid_cycles_in_the_package(generate):
   assert config["root_package"] == "my_tool"
   assert config["contracts"][0]["type"] == "acyclic_siblings"
   assert config["contracts"][0]["ancestors"] == ["my_tool"]
+
+
+def test_submodules_need_a_dependabot_entry(generate):
+  project = generate()
+  config = (project / ".pre-commit-config.yaml").read_text(encoding="utf-8")
+  entry = config.split("id: dependabot-submodules")[1].split("entry: bash -c '")[1].split("'\n")[0]
+
+  def passes() -> bool:
+    return subprocess.run(["bash", "-c", entry], cwd=project, capture_output=True, check=False).returncode == 0  # noqa: S603, S607 - the hook's own command
+
+  assert passes()
+  (project / ".gitmodules").write_text('[submodule "x"]\n', encoding="utf-8")
+  assert not passes()
+  dependabot = project / ".github" / "dependabot.yml"
+  turned_on = dependabot.read_text(encoding="utf-8").replace("  # - package-ecosystem", "  - package-ecosystem")
+  dependabot.write_text(turned_on, encoding="utf-8")
+  assert passes()
 
 
 def test_template_readme_keeps_the_tag():

@@ -25,6 +25,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -567,6 +568,7 @@ Its advice on code still holds: avoid circular imports, hidden coupling and glob
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -644,6 +646,7 @@ Run all of them by hand with `uv run pre-commit run --all-files`, or with `scrip
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -706,6 +709,7 @@ A project that really needs a banned package removes its line there, or adds `# 
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -757,6 +761,7 @@ A function that raises needs `Raises:`.
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -807,6 +812,7 @@ If a module needs an optional dependency that isn't installed, add its path to `
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -859,6 +865,7 @@ Doctests count too, so a high number doesn't prove the important code is tested.
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -911,6 +918,7 @@ If gitleaks stops a commit, remove the secret from the file. Don't commit it and
   - **Workflow security**
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -966,6 +974,7 @@ The template follows its advice:
   - [Workflow security](#workflow-security)
   - **Dependabot**
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1026,6 +1035,7 @@ A CI step fails the Dependabot PR until the two versions match, and says what to
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - **Import rules**
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1066,6 +1076,57 @@ type = "layers"
 layers = ["mypackage.interface", "mypackage.domain", "mypackage.persistence"]
 ```
 
+### Git submodules
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+  - [Conventions](#conventions)
+  - [Docstrings](#docstrings)
+  - [Doctests](#doctests)
+  - [Coverage floor](#coverage-floor)
+  - [Secret scanning](#secret-scanning)
+  - [Workflow security](#workflow-security)
+  - [Dependabot](#dependabot)
+  - [Import rules](#import-rules)
+  - **Git submodules**
+  - [Dependency check](#dependency-check)
+  - [macOS and Windows files](#macos-and-windows-files)
+  - [Security policy](#security-policy)
+  - [Commit message check](#commit-message-check)
+  - [Package check](#package-check)
+  - [Python versions](#python-versions)
+  - [Typed package](#typed-package)
+  - [Editor settings](#editor-settings)
+- [Dev container](#dev-container)
+- [Coding assistants](#coding-assistants)
+- [Secrets](#secrets)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+Dependabot can keep git submodules up to date, but only with a `gitsubmodule` entry in `.github/dependabot.yml`. Without a `.gitmodules` file, that entry would fail every week, so the template ships it commented out, with a note above it.
+
+The pre-commit hook "submodules in Dependabot" stops a commit that has a `.gitmodules` file while the entry is still commented out. Remove the `#` in front of its lines, and commit again.
+
 ### Dependency check
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1086,6 +1147,7 @@ layers = ["mypackage.interface", "mypackage.domain", "mypackage.persistence"]
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - **Dependency check**
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1140,6 +1202,7 @@ Fix by adding or removing the dependency, with `uv add` or `uv remove`. For a fa
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - **macOS and Windows files**
   - [Security policy](#security-policy)
@@ -1194,6 +1257,7 @@ For every repo on your Mac, including ones not made from initi8, also list them 
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - **Security policy**
@@ -1247,6 +1311,7 @@ GitHub offers it for public repos only. In a private repo, the people who can se
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1323,6 +1388,7 @@ To fix a bad message:
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1380,6 +1446,7 @@ A broken package then fails on the push that broke it, not at the release.
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1434,6 +1501,7 @@ When a new Python version comes out, change it there. The next template update a
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -1485,6 +1553,7 @@ hatchling puts it in the wheel by itself.
   - [Workflow security](#workflow-security)
   - [Dependabot](#dependabot)
   - [Import rules](#import-rules)
+  - [Git submodules](#git-submodules)
   - [Dependency check](#dependency-check)
   - [macOS and Windows files](#macos-and-windows-files)
   - [Security policy](#security-policy)
@@ -2499,6 +2568,10 @@ A project gets a release through the Template update workflow, or by hand with `
 #### Import rules (R8)
 
 - import-linter checks the imports between the package's modules, in pre-commit and CI. Every project starts with one rule: no import cycles. A bigger project can add layers. See [Import rules](#import-rules).
+
+#### Git submodules (R9)
+
+- `.github/dependabot.yml` has a `gitsubmodule` entry, commented out, and a pre-commit hook stops a commit that adds a `.gitmodules` file while the entry is still off. See [Git submodules](#git-submodules).
 
 Existing projects: the update changes `.pre-commit-config.yaml`, `scripts/setup.sh`, `scripts/release.sh` and the Publish workflow, and adds the Release workflow. The update also adds import-linter to the dev dependencies, and `[tool.importlinter]` to `pyproject.toml`. If the project has an import cycle, the check names the import to remove. PyPI's trusted publisher still matches: it checks the workflow's file name, not what starts it.
 
