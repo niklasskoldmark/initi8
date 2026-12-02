@@ -564,8 +564,51 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 | 3 | cspell in CI and pre-commit | Spelling is only checked in VS Code today. |
 | 3 | Let Dependabot update the gitleaks version | The pre-commit hook and the CI checksum are updated by hand today. |
 | 3 | Template update workflow: copy answers for new variables from a settings file | New variables get defaults in automatic updates today. |
+| 3 | Project sizes: a `project_size` choice of simple, medium or complex | A small package shouldn't carry the structure of a big application, and a big one needs more than a small package. See [Project sizes](#project-sizes). |
+| 3 | Migration paths from a smaller size to a bigger one | A project that starts small can grow without starting over. See [Growing a project](#growing-a-project). Depends on project sizes. |
+| 3 | Deployment options: Docker, and Kubernetes or other targets | Services, like a FastAPI app, need an image and a way to run it. See [Deployment](#deployment). |
+| 3 | Other Git platforms: GitLab, Azure Repos, Bitbucket | Not every organization uses GitHub. See [Other platforms](#other-platforms). |
 | 4 | A FastAPI option | Once sweidentipy has shown which layout works. |
 | 4 | API reference from the docstrings with mkdocstrings, and a docs build in CI | The Google docstrings are already there. |
+
+### Notes on the bigger ideas
+
+#### Project sizes
+
+One choice that decides the structure, not the quality bar.
+All sizes keep the same checks: ruff, ty, tests, gitleaks and the rest.
+
+- **simple:** one package, one module, tests. For a small library or a tool.
+- **medium:** subpackages, an integration test folder and docs. Like sweidentipy today.
+- **complex:** layers for domain, services and API, settings handling, deployment files and more CI jobs.
+
+The post-gen hook already removes files for options that are off. The sizes would work the same way.
+
+#### Growing a project
+
+cruft can already do half of this.
+`uvx cruft update --variables-to-update '{"project_size": "medium"}'` renders the template with the new answer, so the new structure's files arrive as a normal template update.
+What cruft can't do is move your own code into the new structure, because it only knows the template's files.
+That part needs a migration script per step, for example `simple → medium`, that moves modules and fixes imports.
+Each script would be tested in initi8's own CI, on a generated project of the smaller size.
+
+#### Deployment
+
+A `deployment` choice of none, docker or kubernetes:
+
+- **docker:** a `Dockerfile` that builds with uv in two stages, a `compose.yaml` for local runs, and a workflow that builds the image, scans it and pushes it to a registry.
+- **kubernetes:** the docker files, plus manifests or a Helm chart.
+
+This fits best after the FastAPI option, since a service is what usually gets deployed.
+
+#### Other platforms
+
+A `git_platform` choice of github, gitlab, azure or bitbucket.
+Each needs its own versions of the CI, security, publish and template update pipelines.
+Renovate could replace Dependabot, since it works on all four platforms.
+zizmor only checks GitHub workflows, so the other platforms need another way to lint their pipelines.
+The release, PyPI publishing and pull request steps also differ per platform.
+This is the biggest of the four. Start with the platform that is actually needed.
 
 ## Maintaining this template
 
