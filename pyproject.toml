@@ -15,6 +15,8 @@ dev = [
   "cookiecutter>=2.6",
   "cruft>=2.16",
   "pre-commit>=4.6",
+  "pytest>=9.1",
+  "pytest-cov>=6.0",
   "ruff>=0.15",
   "ty>=1.0",
   "zizmor>=1.33",
@@ -45,6 +47,14 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 ".github/scripts/*" = ["INP001"]  # standalone scripts, not a package
 "hooks/*" = ["INP001"]            # cookiecutter hooks, not a package
+"tests/*" = [
+  "INP001",   # tests don't need __init__.py
+  "ANN001",   # no type annotations in tests
+  "ANN201",   # no return type annotations in tests
+  "D103",     # no function docstring in test functions
+  "S101",     # assert is correct in tests
+  "PLR2004",  # magic values fine in tests
+]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
@@ -61,4 +71,15 @@ quote-style = "double"
 # Only initi8's own Python. The template's files have Jinja in them until rendered.
 # ==============================================================================
 [tool.ty.src]
-include = ["hooks", ".github/scripts"]
+include = ["hooks", ".github/scripts", "tests"]
+
+# ==============================================================================
+# TESTING — pytest
+# The hooks run in cookiecutter's own process, so coverage only measures markdown_toc.py.
+# ==============================================================================
+[tool.pytest.ini_options]
+testpaths = ["tests", ".github/scripts"]
+addopts   = "--doctest-modules --cov=.github/scripts --cov-report=term-missing"
+
+[tool.coverage.report]
+fail_under = 90

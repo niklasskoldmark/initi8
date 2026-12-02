@@ -26,6 +26,12 @@ repos:
         language: system
         pass_filenames: false
 
+      - id: pytest
+        name: pytest
+        entry: uv run pytest -q
+        language: system
+        pass_filenames: false
+
       - id: zizmor
         name: zizmor
         entry: uv run zizmor --offline .github

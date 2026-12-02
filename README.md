@@ -44,6 +44,7 @@ Cookiecutter template for Python packages — Niklas Sköldmark's canonical stac
   - [Automatically, every week](#automatically-every-week)
   - [By hand](#by-hand)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -1882,6 +1883,7 @@ Good to know:
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - **What's new**
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -1913,6 +1915,59 @@ Good to know:
 Newest first.
 A generated project gets these changes with `uvx cruft update`, or with the Template update workflow.
 
+### 2026-12-02 — tests for initi8 itself
+
+<!-- TOC section: generated. Edit the headings, not this list. -->
+<details name="toc">
+<summary>Contents</summary>
+
+- [Contents](#contents)
+- [Stack](#stack)
+- [How it fits together](#how-it-fits-together)
+- [Usage](#usage)
+- [Project layout](#project-layout)
+- [Checks in a generated project](#checks-in-a-generated-project)
+- [Private folder](#private-folder)
+- [Integration tests](#integration-tests)
+- [Spell checking](#spell-checking)
+- [License](#license)
+- [Table of contents](#table-of-contents)
+- [Commit messages](#commit-messages)
+- [Release workflow](#release-workflow)
+- [Staying in sync with the template](#staying-in-sync-with-the-template)
+- [What's new](#whats-new)
+  - **2026-12-02 — tests for initi8 itself**
+  - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
+  - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
+  - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
+  - [2026-12-02 — package check and release order](#2026-12-02--package-check-and-release-order)
+  - [2026-12-02 — project layout](#2026-12-02--project-layout)
+  - [2026-12-02 — commit message check, Python 3.14 and 3.15](#2026-12-02--commit-message-check-python-314-and-315)
+  - [2026-12-02 — CI for initi8 itself](#2026-12-02--ci-for-initi8-itself)
+  - [2026-12-02 — mirror checklist](#2026-12-02--mirror-checklist)
+  - [2026-12-02 — publishing ideas](#2026-12-02--publishing-ideas)
+  - [2026-12-02 — one Contents box open at a time](#2026-12-02--one-contents-box-open-at-a-time)
+  - [2026-12-02 — Contents box under every heading](#2026-12-02--contents-box-under-every-heading)
+  - [2026-12-02 — zizmor-action](#2026-12-02--zizmor-action)
+  - [2026-12-02 — tags at the end of headings](#2026-12-02--tags-at-the-end-of-headings)
+  - [2026-12-02 — table of contents](#2026-12-02--table-of-contents)
+  - [2026-12-02 — license choice](#2026-12-02--license-choice)
+  - [2026-12-02 — Copilot commit messages](#2026-12-02--copilot-commit-messages)
+  - [2026-12-02 — template updates and diagrams](#2026-12-02--template-updates-and-diagrams)
+  - [2026-12-02 — private folder](#2026-12-02--private-folder)
+  - [2026-12-02 — checks and security](#2026-12-02--checks-and-security)
+  - [2026-12-02 — Swedish spell checking](#2026-12-02--swedish-spell-checking)
+  - [2026-12-02 — Python 3.11, docstrings, doctests, Dependabot](#2026-12-02--python-311-docstrings-doctests-dependabot)
+  - [2026-12-01 — fixes](#2026-12-01--fixes)
+- [TODO](#todo)
+- [Maintaining this template](#maintaining-this-template)
+
+</details>
+<!-- TOC end -->
+
+- `tests/` in initi8: the hooks, through cookiecutter, and `markdown_toc.py`. 66 tests, run by pre-commit and CI. See [Checks for initi8 itself](#checks-for-initi8-itself).
+- A note in [Maintaining this template](#maintaining-this-template): never edit the placeholder `.cruft.json` in the template folder.
+
 ### 2026-12-02 — changelog sections, TOC workflow race
 
 <!-- TOC section: generated. Edit the headings, not this list. -->
@@ -1934,6 +1989,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - **2026-12-02 — changelog sections, TOC workflow race**
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -1988,6 +2044,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - **2026-12-02 — class name from the import name**
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2041,6 +2098,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - **2026-12-02 — package names, Python versions, update test**
@@ -2099,6 +2157,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2154,6 +2213,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2209,6 +2269,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2266,6 +2327,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2321,6 +2383,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2372,6 +2435,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2424,6 +2488,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2475,6 +2540,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2527,6 +2593,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2579,6 +2646,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2630,6 +2698,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2682,6 +2751,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2738,6 +2808,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2790,6 +2861,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2846,6 +2918,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2898,6 +2971,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -2956,6 +3030,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -3007,6 +3082,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -3066,6 +3142,7 @@ A generated project gets these changes with `uvx cruft update`, or with the Temp
 - [Release workflow](#release-workflow)
 - [Staying in sync with the template](#staying-in-sync-with-the-template)
 - [What's new](#whats-new)
+  - [2026-12-02 — tests for initi8 itself](#2026-12-02--tests-for-initi8-itself)
   - [2026-12-02 — changelog sections, TOC workflow race](#2026-12-02--changelog-sections-toc-workflow-race)
   - [2026-12-02 — class name from the import name](#2026-12-02--class-name-from-the-import-name)
   - [2026-12-02 — package names, Python versions, update test](#2026-12-02--package-names-python-versions-update-test)
@@ -3132,7 +3209,6 @@ Ideas for later. Priority: 1 blocking, 2 important, 3 nice to have, 4 future.
 
 | Priority | Idea | Why |
 |----------|------|-----|
-| 2 | Tests for `hooks/post_gen_project.py` and `markdown_toc.py` | Both have logic of their own. The template CI only shows that the result works, not which part broke. |
 | 2 | Tag initi8 releases with versions, and generate a `CHANGELOG.md` with git-cliff | cruft can then update to a named version instead of a commit. What's new stays the human summary, and links to the changelog. |
 | 3 | README check in CI: tables of contents, links to headings, Mermaid diagrams | Done by hand before every change today. |
 | 3 | Run the release from a tag push: create the GitHub release with git-cliff's notes automatically | One command instead of three for a release. |
@@ -3391,6 +3467,9 @@ An OpenTofu module template would follow the registry's rules from the start: a 
 
 A new Python version: change `_python_newest` in `cookiecutter.json`. CI, the classifiers and the pre-generation check follow.
 
+Never edit `{{cookiecutter.project_slug}}/.cruft.json`. It's only a placeholder. `cruft create` writes the real one.
+If the template changes it, `cruft update` tries to patch every project's real `.cruft.json` and fails with a `.cruft.json.rej`. The update test in CI catches that.
+
 Once, after cloning: run `uv sync`. It installs initi8's own dev tools, and pre-commit runs them on every commit.
 
 When you change the template:
@@ -3438,7 +3517,8 @@ They run in two places.
 
 **On every commit**, through `.pre-commit-config.yaml` at the root:
 
-- ruff and ty on `hooks/post_gen_project.py` and `.github/scripts/markdown_toc.py`.
+- ruff and ty on the hooks, `.github/scripts/markdown_toc.py` and the tests.
+- pytest on the tests in `tests/`. See below.
 - zizmor on initi8's own workflows.
 - The tables of contents in this README.
 - A check that the two copies of `markdown_toc.py` are the same. One is for this README, the other ships in the template.
@@ -3446,7 +3526,7 @@ They run in two places.
 
 **On every push and pull request**, through `.github/workflows/ci.yml` at the root:
 
-- The same lint, type and copy checks.
+- The same lint, type, test and copy checks.
 - gitleaks on all of git history.
 - zizmor through zizmor-action. Findings show up in the Security tab.
 - The update job. It creates a project from the previous commit with `cruft create`, updates it to this commit with `cruft update`, and runs its checks. It runs twice: with the defaults, and with every option on. Any `.rej` file fails the job. So a change that existing projects can't take fails here, not in their Monday pull requests.
@@ -3471,6 +3551,18 @@ A new option gets a value in at least one row, both on and off. Add it to the ma
 Each row also uses a different Python version, so all supported versions get a test project.
 A `commits` job checks initi8's own commit messages, the same way as in a generated project.
 
+The tests in `tests/` check the parts with logic of their own:
+
+- `test_hooks.py` generates projects with cookiecutter, and checks what the hooks did:
+  - bad answers stop before any file is written, like a hyphen in `package_name`, `json` as a name, or `python_requires=>=3.10`;
+  - `project_slug`, `package_name` and `class_name` fit together, also with hyphens and dots;
+  - each option keeps or removes the right files, and changes the VS Code settings it should;
+  - each of the seven licenses gives the right `LICENSE` file and metadata;
+  - the Python versions in CI and the classifiers follow `python_requires`.
+- `test_markdown_toc.py` tests the table of contents script: anchors, code blocks, the boxes, `--restore`, `--check` and `--if-github`. Its doctests run too.
+
+Coverage must stay at 90% or more. It only measures `markdown_toc.py`. The hooks run inside cookiecutter, where coverage can't follow them, so the generated files are what the tests check.
+
 The template's own workflows aren't checked in initi8 directly. They have Jinja in them until a project is generated, so zizmor checks them in the test projects instead.
 
 Dependabot keeps three things up to date: initi8's own actions, its dev tools in `uv.lock`, and the actions pinned in the template's workflows. Every generated project inherits those pins. If Dependabot can't read the template folder because of the braces in its name, remove that entry in `.github/dependabot.yml`.
@@ -3492,7 +3584,7 @@ flowchart LR
   ci --> cr
   cr -- "generates" --> old
   up -- "updates, no .rej allowed" --> old
-  ci -- "ruff, ty, zizmor" --> own
+  ci -- "ruff, ty, pytest, zizmor" --> own
   ci -- "all of git history" --> gl
   ci --> cc
   cc -- "generates" --> gen

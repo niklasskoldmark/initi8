@@ -1,0 +1,142 @@
+"""Tests for the cookiecutter hooks: the answers they reject, and the files they keep, change or remove."""
+
+import json
+from pathlib import Path
+import tomllib
+
+from cookiecutter.exceptions import FailedHookException
+import pytest
+
+COOKIECUTTER = json.loads((Path(__file__).resolve().parent.parent / "cookiecutter.json").read_text(encoding="utf-8"))
+NEWEST = int(COOKIECUTTER["_python_newest"].split(".")[1])
+
+LICENSES = {
+  "MIT": "MIT License",
+  "Apache-2.0": "Apache License",
+  "BSD-3-Clause": "BSD 3-Clause License",
+  "MPL-2.0": "Mozilla Public License Version 2.0",
+  "GPL-3.0-or-later": "GNU GENERAL PUBLIC LICENSE",
+  "EUPL-1.2": "EUROPEAN UNION PUBLIC LICENCE",
+  "Proprietary": "All rights reserved.",
+}
+
+
+# Files that are only in a project with the option on. .ruff.toml and .licenses never reach a project.
+OPTIONAL = ["mkdocs.yml", "docs", ".github/workflows/docs.yml", "tests/integration", ".github/workflows/integration.yml"]
+OPTIONAL += [".ruff.toml", ".licenses"]
+PYTHON_CLASSIFIER = "Programming Language :: Python :: 3."
+
+
+def pyproject(project):
+  return tomllib.loads((project / "pyproject.toml").read_text(encoding="utf-8"))
+
+
+def vscode(project, name):
+  return json.loads((project / ".vscode" / f"{name}.json").read_text(encoding="utf-8"))
+
+
+# ------------------------------------------------------------------------------
+# pre_gen_project.py — bad answers stop before any file is written
+# ------------------------------------------------------------------------------
+@pytest.mark.parametrize(
+  "context",
+  [
+    {"project_slug": "My_Package"},
+    {"project_slug": "my--package"},
+    {"project_slug": "-package"},
+    {"package_name": "my-package"},
+    {"project_slug": "import"},
+    {"project_slug": "json"},
+    {"project_slug": "test"},
+    {"project_slug": "tests"},
+    {"class_name": "My.Package"},
+    {"class_name": "class"},
+    {"python_requires": ">=3.10"},
+    {"python_requires": ">=3.99"},
+    {"python_requires": "~=3.11"},
+    {"python_requires": ">=3.11,<4"},
+  ],
+)
+def test_rejects(generate, tmp_path, context):
+  with pytest.raises(FailedHookException):
+    generate(**context)
+  assert not any(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize(
+  ("slug", "package", "class_name"),
+  [("mypackage", "mypackage", "Mypackage"), ("my-package", "my_package", "MyPackage"), ("my.pkg", "my_pkg", "MyPkg")],
+)
+def test_names(generate, slug, package, class_name):
+  project = generate(project_slug=slug)
+  assert project.name == slug
+  assert pyproject(project)["project"]["name"] == slug
+  assert (project / "src" / package / "py.typed").is_file()
+  assert f"class {class_name}:" in (project / "src" / package / "core.py").read_text(encoding="utf-8")
+
+
+def test_nothing_left_unrendered(generate):
+  project = generate(use_mkdocs="true", use_integration_tests="true")
+  for path in project.rglob("*"):
+    if path.is_file() and path.name != ".cruft.json":
+      assert "cookiecutter." not in path.read_text(encoding="utf-8"), path
+
+
+# ------------------------------------------------------------------------------
+# post_gen_project.py — optional parts
+# ------------------------------------------------------------------------------
+def test_defaults_remove_the_optional_parts(generate):
+  project = generate()
+  for gone in OPTIONAL:
+    assert not (project / gone).exists(), gone
+
+
+def test_mkdocs(generate):
+  project = generate(use_mkdocs="true")
+  assert (project / "mkdocs.yml").is_file()
+  assert (project / "docs" / "index.md").is_file()
+  assert (project / ".github" / "workflows" / "docs.yml").is_file()
+
+
+def test_integration_tests(generate):
+  project = generate(use_integration_tests="true")
+  assert (project / "tests" / "integration" / "test_example.py").is_file()
+  assert (project / ".github" / "workflows" / "integration.yml").is_file()
+
+
+@pytest.mark.parametrize(("languages", "swedish"), [("en", False), ("en,sv", True)])
+def test_spell_languages(generate, languages, swedish):
+  project = generate(spell_languages=languages)
+  assert ("streetsidesoftware.code-spell-checker-swedish" in vscode(project, "extensions")["recommendations"]) is swedish
+  assert ("editor.unicodeHighlight.allowedCharacters" in vscode(project, "settings")) is swedish
+
+
+@pytest.mark.parametrize("enabled", [True, False])
+def test_copilot_commit_messages(generate, enabled):
+  project = generate(copilot_commit_messages=str(enabled).lower())
+  assert ("github.copilot.chat.commitMessageGeneration.instructions" in vscode(project, "settings")) is enabled
+  assert ("github.copilot-chat" in vscode(project, "extensions")["recommendations"]) is enabled
+
+
+@pytest.mark.parametrize(("spdx", "title"), LICENSES.items())
+def test_license(generate, spdx, title):
+  project = generate(license=spdx)
+  text = (project / "LICENSE").read_text(encoding="utf-8")
+  assert title in text
+  assert "{%" not in text
+  metadata = pyproject(project)["project"]
+  assert metadata["license"] == ("LicenseRef-Proprietary" if spdx == "Proprietary" else spdx)
+  assert ("Private :: Do Not Upload" in metadata["classifiers"]) is (spdx == "Proprietary")
+
+
+# ------------------------------------------------------------------------------
+# Python versions follow python_requires
+# ------------------------------------------------------------------------------
+@pytest.mark.parametrize("oldest", [11, 14])
+def test_python_versions(generate, oldest):
+  project = generate(python_requires=f">=3.{oldest}")
+  versions = [f"3.{minor}" for minor in range(oldest, NEWEST + 1)]
+  classifiers = [c.rsplit(" ", 1)[1] for c in pyproject(project)["project"]["classifiers"] if c.startswith(PYTHON_CLASSIFIER)]
+  assert classifiers == versions
+  ci = (project / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+  assert "python-version: [" + ", ".join(f'"{v}"' for v in versions) + "]" in ci

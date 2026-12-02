@@ -48,6 +48,10 @@ jobs:
       - name: Type check
         run: uv run ty check
 
+      # The hooks, through cookiecutter, and markdown_toc.py with its doctests.
+      - name: Test
+        run: uv run pytest -q
+
       # The script exists twice: for initi8's README, and in the template. Both copies must be the same.
       - name: Shared script in step
         run: diff .github/scripts/markdown_toc.py "{{cookiecutter.project_slug}}/.github/scripts/markdown_toc.py"
